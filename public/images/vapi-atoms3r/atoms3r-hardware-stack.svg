@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Annotated hardware diagram of the M5Stack AtomS3R clipped onto the Atomic Echo Base showing the 2 cm distance between speaker and mic">
+  <defs>
+    <style>
+      .bg { fill: #fafafa; }
+      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
+      .lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; fill: #475569; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="760" height="320" rx="10" class="bg"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">The $20 hardware stack: M5Stack AtomS3R + Atomic Echo Base</text>
+  <text x="24" y="48" class="sub">Two snap-together 24 x 24 mm modules. Tiny on a desk, brutal for acoustic echo.</text>
+
+  <!-- LEFT: CLEAN FRONT/SIDE STACK ILLUSTRATION (centered around x=230) -->
+  <!-- Subtle shadow -->
+  <ellipse cx="230" cy="272" rx="88" ry="12" fill="#e2e8f0" opacity="0.7"/>
+
+  <!-- Bottom module: Atomic Echo Base (dark slate) -->
+  <rect x="164" y="182" width="132" height="84" rx="12" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- Speaker grille slots on Echo Base -->
+  <g fill="#0f172a">
+    <rect x="186" y="210" width="88" height="5" rx="2.5"/>
+    <rect x="186" y="221" width="88" height="5" rx="2.5"/>
+    <rect x="186" y="232" width="88" height="5" rx="2.5"/>
+    <rect x="186" y="243" width="88" height="5" rx="2.5"/>
+  </g>
+  <!-- Small MIC port dot on Echo Base top rim -->
+  <circle cx="274" cy="195" r="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+  <text x="249" y="199" class="mono-sm" style="fill:#cbd5e1;font-size:8.5px;font-weight:700">MIC</text>
+  <!-- Label on Echo Base -->
+  <text x="186" y="199" class="mono-sm" style="fill:#94a3b8;font-size:8.5px">ES8311</text>
+
+  <!-- Pin header seam between top and bottom -->
+  <rect x="180" y="176" width="100" height="8" rx="2" fill="#64748b"/>
+
+  <!-- Top module: M5Stack AtomS3R (white cube with pressable green LCD screen) -->
+  <rect x="164" y="82" width="132" height="96" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Bezel -->
+  <rect x="178" y="96" width="104" height="68" rx="7" fill="#0f172a"/>
+  <!-- Active green Vapi screen -->
+  <rect x="184" y="102" width="92" height="56" rx="4" fill="#16a34a"/>
+  <text x="230" y="128" text-anchor="middle" class="badge" fill="#ffffff" style="font-size:11px">LISTENING</text>
+  <text x="230" y="144" text-anchor="middle" class="mono-sm" style="fill:#dcfce7;font-size:9px;font-weight:700">vapi.websocket</text>
+
+  <!-- 2 cm acoustic feedback arc on left side of Echo Base -->
+  <path d="M 160 226 C 122 226 122 195 160 195" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="64" y="200" width="60" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="94" y="215" text-anchor="middle" class="badge" fill="#b91c1c">2 cm</text>
+
+  <!-- CALLOUTS ON RIGHT (x=355 to 725) -->
+  <!-- Callout 1: AtomS3R -->
+  <line x1="296" y1="128" x2="348" y2="112" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="296" cy="128" r="3" fill="#64748b"/>
+  <rect x="352" y="82" width="380" height="60" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="366" y="103" class="lbl">M5Stack AtomS3R (top module)</text>
+  <text x="366" y="120" class="mono-sm">ESP32-S3 · WiFi · 0.85" screen doubles as the call button</text>
+  <text x="366" y="134" class="mono-sm" fill="#15803d">Press -> green screen -> 16 kHz PCM over websocket</text>
+
+  <!-- Callout 2: Atomic Echo Base -->
+  <line x1="296" y1="216" x2="348" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="296" cy="216" r="3" fill="#64748b"/>
+  <rect x="352" y="156" width="380" height="62" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="366" y="177" class="lbl">Atomic Echo Base (clipped underneath)</text>
+  <text x="366" y="194" class="mono-sm">ES8311 codec + MEMS mic + built-in speaker (1 W)</text>
+  <text x="366" y="208" class="mono-sm">Loops DAC reference into right mic channel for AEC</text>
+
+  <!-- Callout 3: The catch -->
+  <rect x="352" y="232" width="380" height="54" rx="7" fill="#fffbfa" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="366" y="244" width="66" height="18" rx="4" fill="#fee2e2"/>
+  <text x="399" y="257" text-anchor="middle" class="badge" fill="#b91c1c">THE CATCH</text>
+  <text x="442" y="257" class="lbl" style="font-size:11.5px;fill:#991b1b">Speaker sits 2 cm from the microphone</text>
+  <text x="366" y="275" class="mono-sm" style="fill:#7f1d1d">I sit 40 cm away -> echo is +8.8 dB over AEC ref.</text>
+</svg>

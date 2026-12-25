@@ -1,7 +1,8 @@
 ---
-title: "The Atomic Echo Base earned its name"
+title: "$20 personal voice assistant"
 description: "I put a Vapi voice assistant in a $20 M5Stack button. It worked, then it started interviewing itself, and the two knobs I reached for first could never have fixed that."
 pubDatetime: 2026-09-12T17:00:00-07:00
+modDatetime: 2026-12-25T12:00:00-08:00
 draft: false
 tags: ["vapi", "esp32", "voice", "hardware"]
 ---
@@ -10,6 +11,11 @@ tags: ["vapi", "esp32", "voice", "hardware"]
 of a browser tab: press it, talk, press again to hang up. The hardware is a $20 M5Stack
 AtomS3R with a speaker-and-mic board clipped underneath. That board is called the Atomic
 Echo Base. Hold that thought.
+
+<figure>
+  <img src="/images/vapi-atoms3r/atoms3r-hardware-stack.svg" alt="Annotated hardware diagram of the M5Stack AtomS3R clipped onto the Atomic Echo Base" />
+  <figcaption>The $20 two-piece stack: screen-button on top, ES8311 mic and speaker clipped 2 cm apart underneath.</figcaption>
+</figure>
 
 I figured the hard part would be the transport. Getting live audio off a microcontroller
 and into a voice API is the bit with protocols in it, and protocols are where afternoons go.
@@ -28,12 +34,13 @@ gateway, `staging-webrtc.vapi.ai`. I checked. It returns a Cloudflare 530 now, a
 `webrtc.vapi.ai` doesn't resolve. That firmware won't connect today.
 
 What's left is the `vapi.websocket` transport. One HTTPS POST creates the call and returns
-a websocket URL; after that, binary frames are raw 16 kHz PCM in both directions and text
-frames are JSON. No ICE, no DTLS, no SDP, no peer connection. It's uncompressed, so it's
-256 kbit/s each way, about 16x what Opus would cost. On WiFi that's nothing. The whole
-transport is one file, and it worked on the first real call: `POST /call` came back 201,
-the socket opened in 470 ms, the first audio landed at 570 ms, and every inbound frame was
-exactly 640 bytes, one 20 ms frame.
+a websocket URL; after that, binary frames carry raw 16 kHz PCM in both directions and text
+frames carry JSON. No ICE, no DTLS, no SDP, no peer connection. Uncompressed PCM runs
+256 kbit/s each way, about 16x what Opus would cost. On WiFi that's nothing.
+
+The whole transport is one file, and it worked on the first real call: `POST /call` came
+back 201, the socket opened in 470 ms, the first audio landed at 570 ms, and every inbound
+frame was exactly 640 bytes (20 ms of audio).
 
 Press the button. Green screen. The assistant says hello.
 
@@ -57,11 +64,12 @@ seconds, then said goodbye and hung up on itself.
 The Echo Base. I should have taken the hint.
 
 There is an acoustic echo canceller in the audio pipeline, and I'd assumed it was doing its
-job. The chip in the board even wires a copy of the speaker signal into the right channel of
-the mic stream specifically so the canceller has a reference to subtract. I read the
-register back off the chip: `0x44 = 0x58`, reference enabled. I played a tone and measured
-the reference channel: silent at rest, loud with the tone. The canceller was configured,
-fed, and running. And cancelling nothing.
+job. The chip on the board even loops a copy of the speaker signal into the right channel of
+the mic stream so the canceller has a reference to subtract.
+
+I checked it. Register `0x44` read back `0x58` (reference enabled), and when I played a
+test tone the reference channel was silent at rest and loud with the tone. The canceller was
+configured, fed, and running. And cancelling nothing.
 
 ## I reached for the wrong knobs, twice, then the right one, which also failed
 
@@ -69,15 +77,15 @@ My first theory was that the mic was clipping. A saturated signal is nonlinear a
 canceller can't subtract it. I stated this confidently, then measured it: the peak was
 25355 out of a possible 32767. Hot, not clipped. Theory one lasted about a minute.
 
-Then I measured the thing that mattered. With the speaker at its default volume, the echo
-arriving at the mic was **8.8 dB louder than the canceller's own reference signal.** A
-canceller can't converge on an echo that dominates the thing it's subtracting from it. That
-was real, and it pointed at a fix: the codec boots the mic at 30 dB of gain, which is a lot
-for a mic 2 cm from a speaker. I cut it to 18 dB. The echo vanished.
+Then I measured the thing that mattered. With the speaker at its default volume (85), the
+echo arriving at the mic was **8.8 dB louder than the canceller's own reference signal.** A
+canceller can't converge when the echo overpowers the reference it's trying to subtract.
+That was real, and it pointed at a fix: the codec boots the mic at 30 dB of gain, which is
+a lot for a mic 2 cm from a speaker. I cut it to 18 dB. The echo vanished.
 
 So did I. Vapi got nothing. The assistant said "Are you still there?" three times and gave
-up. Zero `user:` lines in the log. The speaker is 2 cm from the mic and I'm 40 cm from it,
-so cutting the mic's gain took far more off my voice than off the echo.
+up. Zero `user:` lines in the log. The speaker is 2 cm from the mic and I'm 40 cm away, so
+cutting the mic by 12 dB buried my voice below what speech-to-text could hear.
 
 Fine: put the level back *after* the canceller, where the echo has already been removed.
 12 dB of digital makeup gain, applied downstream. My voice came back. So did the echo, now
@@ -88,10 +96,10 @@ That was the moment the arithmetic finally landed. Sort the knobs by what they d
 speech-to-text cares about:
 
 | knob | echo | my voice | ratio |
-|---|---|---|---|
-| analog mic gain | down | down | unchanged |
-| digital makeup gain | down | down | unchanged |
-| speaker volume | down | same | better |
+|-|-|-|-|
+| analog mic gain (down) | down | down | unchanged |
+| digital makeup gain (up) | up | up | unchanged |
+| speaker volume (down) | down | same | better |
 | the canceller | down | same | better |
 
 **Both gain knobs scale the echo and my voice by exactly the same amount.** They can never
@@ -99,14 +107,19 @@ separate the two. They only trade absolute level against whether the canceller c
 and I'd spent two flashes and two billed calls turning them, with the table sitting right
 there.
 
+<figure>
+  <img src="/images/vapi-atoms3r/echo-geometry-and-gain.svg" alt="Diagram showing the 2 cm speaker-to-mic loop and why analog mic gain and digital makeup gain leave the echo-to-voice ratio unchanged" />
+  <figcaption>Both gain knobs sit after the mic combines echo and voice, so neither can ever change their ratio.</figcaption>
+</figure>
+
 So, the one knob left that I controlled: speaker volume, 85 down to 60. That's 12.5 dB less
 echo reaching the mic and no change to how loudly I'm speaking. This one had to work.
 
 The next call transcribed the assistant's own voice as the caller again. Just quieter.
 
-Which settles it. If 12.5 dB of ratio isn't enough, the canceller's residual on this board
-is too shallow for any setting to hide, and the answer isn't to cancel the echo better. It's
-to stop listening while the echo is happening.
+Which settles it. If 12.5 dB of ratio isn't enough, the cancellation on this board is too
+shallow for any setting to hide what's left, and the answer isn't to cancel the echo better.
+It's to stop listening while the echo is happening.
 
 ## The API that always said zero
 
@@ -126,22 +139,29 @@ fifo 0 ms (max 0)
 fifo 0 ms (max 0)
 ```
 
-Every call. Zero. The gate had no idea when anything would play, so it muted from the
-moment a frame arrived, for a fixed hangover, then opened again while the speaker was still
+Every call. Zero. The gate had no idea when anything would play, so it muted the moment a
+frame arrived, held for a fixed 400 ms tail, and opened again while the speaker was still
 mid-sentence. Across a call it was shut anywhere between 12% and 99% of frames with no
 relationship to whether the assistant was speaking. A correct design, aimed at the wrong
 moment, looks exactly like a wrong design.
 
 ## I know when the speaker will speak, because I fed it
 
-The fix needs no API at all. I hand the speaker bytes and I know the sample rate, so I can
-keep a clock: the wall-clock time at which everything queued so far will have finished
-playing. Each new frame starts at the later of that clock and now, and advances it by the
-frame's duration. If the frame is loud, the mic stays muted until that clock plus a tail.
-Bytes written and the sample rate are enough to know exactly when a sound comes out.
+The fix needs no API at all. I'm the one feeding bytes to the speaker and I know the sample
+rate (16 kHz, so each 640-byte frame is 20 ms), which is enough to keep my own playout
+clock: the wall-clock time when everything queued so far will finish playing.
+
+When a new frame arrives, it starts playing either right now (if the queue already drained)
+or right after the previous frame finishes, and it pushes the clock forward by 20 ms. If the
+frame carries speech, the mic stays muted until that new end time plus a 400 ms tail.
 
 That clock reports a lead of 142 to 300 ms on this board. Which is the real number the
 library function was reporting as zero.
+
+<figure>
+  <img src="/images/vapi-atoms3r/fifo-vs-playout-clock.svg" alt="Timeline comparing the broken FIFO level API reporting 0 ms against the byte-counted playout clock with 142 to 300 ms lead" />
+  <figcaption>Muting on arrival reopens mid-sentence; tracking queued bytes shifts the gate onto the actual playback window.</figcaption>
+</figure>
 
 ```
 gate: shut 101/101 | playout lead 177 ms | mic pk POST-gate 0     <- assistant speaking
@@ -162,14 +182,14 @@ It misheard my name. It did not mishear its own.
 
 ## What it can't do
 
-You can't interrupt it. While the assistant is speaking the mic is dead, so talking over
-it does nothing. You tap the button to cut it off. On hardware where the speaker sits 2 cm
-from the mic and the canceller is this weak, echo-free and interruptible are not both on
-the menu, and I'd rather have a device that hears me than one I can interrupt.
+I can't interrupt it. While the assistant is speaking the mic is dead, so talking over it
+does nothing. I tap the button to cut it off. On hardware where the speaker sits 2 cm from
+the mic and the canceller is this weak, echo-free and interruptible are not both on the
+menu, and I'd rather have a device that hears me than one I can interrupt.
 
-The mute is the fix. The gain work still matters at the edges, for the fraction of a
-second where the gate is opening and the canceller is the only thing between the speaker
-and the transcript, so the final setup is a 24 dB mic, 6 dB of makeup gain applied after
+The mute is the fix. The gain work still matters at the edges, during the fraction of a
+second while the gate is opening and the canceller is all that sits between the speaker
+and the transcript. The final setup is 24 dB on the mic, 6 dB of makeup gain applied after
 the canceller, and the speaker at 90. All of it measured, none of it guessed, and the boot
 probe that produced the numbers is in the repo for the next enclosure.
 

@@ -1,126 +1,161 @@
 ---
 title: "Recalling is harder than I thought: qwen3 vs bge-m3"
-description: "recall searches your Claude Code and Codex sessions locally, with an embedding model. A newer drop-in model showed up, and finding out whether it was actually better meant writing my own answer key and catching my own benchmark cheating."
-pubDatetime: 2026-09-12T09:00:00-07:00
-modDatetime: 2026-09-12T15:45:00-07:00
+description: "A drop-in embedding model showed up for recall. Finding out whether it actually beat bge-m3 meant writing my own answer key and catching my own benchmark rigging the test."
+pubDatetime: 2026-05-31T09:00:00-07:00
+modDatetime: 2026-12-25T11:50:00-08:00
 draft: false
 tags: ["recall", "embeddings", "claude-code"]
 ---
 
-[recall](https://github.com/ramsrib/recall-cli) searches your old Claude Code and Codex
-sessions. You type something like "that time we argued about sqlite vs a vector db" and it
-finds the session, even though those exact words probably aren't in the transcript. It does
-that with a local embedding model: text goes in, a vector comes out, and things that *mean*
-the same thing land near each other whether or not they share any words.
+[recall](https://github.com/ramsrib/recall-cli) searches my old Claude Code and Codex
+sessions locally. I type something half-remembered, like "that sqlite vs vector db
+argument," and it pulls up the transcript even when none of those exact words appear in it.
+Under the hood is a local embedding model: text goes in, a 1024-number vector comes out,
+and chunks that *mean* the same thing land near each other whether or not they share any
+words.
 
-A newer embedding model showed up that was a drop-in. Same 1024 dimensions as the one I was
-using, newer architecture, smaller on disk. Switching would be a re-index and nothing else.
-The only question was whether it was actually better, and I figured that would be the easy
-part.
+I'd been running `bge-m3`. Then `qwen3-embedding:0.6b` showed up as a drop-in: same 1024
+dimensions, newer architecture, 4x the context window, and about half the size on disk.
+Because recall runs brute-force cosine math in Go over every stored vector, staying at
+1024 dimensions is the whole game. Bigger Qwen variants would bloat the index and slow
+every scan. `0.6b` meant a re-index and nothing else.
+
+The only question was whether it actually searched better, and I figured checking would be
+the easy part.
 
 It was not the easy part.
 
 ## The obvious way to check is worthless
 
-The obvious move is to run a few searches with each model and look. I did this. It looked fine. It also looked fine with the old
-one. That's the problem with looking: you pick queries you already know the answer to, you
-see what you expect to see, and the differences that actually separate two decent models
-are too small to notice by eye. "Feels better" isn't a measurement.
+The obvious move is to run a handful of searches on each model and look at the results. I
+did that. The new model looked fine. The old one also looked fine.
 
-What you need is a number. Same test, same scoring, both models, and one of them wins or
-they tie.
+That's the problem with eyeballing search: I reach for queries I already remember, I see
+what I expect to see, and the small ordering differences that separate two decent models
+are too subtle to spot by eye. "Feels sharper" isn't a measurement.
+
+What I needed was a number. Same corpus, same queries, same scoring, both models, and
+either one wins or they tie.
 
 ## The answer key is the actual work
 
-A retrieval benchmark needs three things: the documents (I have ~213 sessions, ~11k
-chunks), a set of queries, and, for each query, which session is the right answer. The
-third one is the whole difficulty. Without an answer key you can run all the searches you
-want and still can't say anything scored "right."
+A retrieval benchmark needs three things: the documents (I had roughly 213 sessions, about
+11,000 chunks), a set of queries, and an answer key saying which session is right for each
+query. The third piece is all of the work. Without an answer key I can run searches all
+afternoon and still have no way to score anything as right.
 
-And for your own private data, nobody has written that key. There is no public dataset of
-*my* sessions. So I wrote it: 22 queries, each aimed at a session I knew was in there.
-Deliberately paraphrased, so the query says "rust cargo metadata failure" and the session
-is titled "Fix cargo metadata error in iOS build." If the words matched, grep would pass
-the test, and then what would I even be measuring.
+Nobody has published a benchmark of *my* private transcripts. So I wrote one: 22 queries,
+each aimed at a real session I knew was in the index, deliberately paraphrased so exact
+keywords wouldn't bail the model out. A query asks for "rust cargo metadata failure" when
+the session is titled "Fix cargo metadata error in iOS build." If the words matched
+cleanly, grep would pass, and then what would I even be measuring.
 
-There's a tempting shortcut here that I want to call out because it's genuinely seductive.
-recall logs every search, including which sessions came back. Why not use those as the
-labels? Because that's the model grading its own homework. Whatever it returned is, by
-definition, what it returned. Every model scores 100% on the test of "did you find what you
-found." Labels have to come from *outside* the thing you're testing. That means either a
-human judging results blind, or, the version I haven't built yet, logging which result you
-actually *open* after a search. That click is a label, and it's how the big search engines
-do it. Someday.
+There's a shortcut here that is genuinely seductive. recall logs every search I run,
+including which sessions came back. Why not use those logged results as the answer key?
 
-## Two numbers
+Because that's the model grading its own homework. Whatever it returned is, by definition,
+what it returned. Every model scores 100% on the test of "did it find what it found."
+Labels have to come from *outside* the model being tested. That means either a human
+judging results blind, or the version I haven't built yet: logging which result I actually
+*open* after a search. That click is a real label, and it's how production search engines
+do it without burning a weekend. Someday.
 
-Run a query, get a ranked list. Where did the right session land?
+## Only two numbers mattered here
 
-**Recall@k** is the fraction of queries where the right answer showed up in the top *k*.
-Recall@1 is "was it the first result." Recall@5 is "was it on the shortlist." They matter
-for different reasons: if an agent is going to act on the first hit, Recall@1 is
-everything; if a human is scanning a list, Recall@5 is plenty.
+Each query returns a ranked list of sessions, and I only cared about two ways to grade
+where the right one landed.
 
-**MRR** (mean reciprocal rank) turns the rank into a score: 1 for first place, 1/2 for
-second, 1/3 for third, 0 for missing, averaged over all the queries. It's dominated by the
-gap between first and second, so when MRR goes up, answers are climbing toward the top of
-the list.
+**Recall@k** is the fraction of queries where the right session showed up in the top *k*.
+Recall@1 asks if it was the first hit; Recall@5 asks if it made the shortlist. They match
+two different ways I actually use recall. When an agent acts on the top hit, Recall@1 is
+everything. When I'm scanning a list myself, Recall@5 is plenty.
 
-That's it. There's a fancier one (nDCG) for when some answers are more right than others,
-but my labels are yes/no, so it would add nothing.
+**MRR** (mean reciprocal rank) turns the exact position into a score: 1 for first place,
+1/2 for second, 1/3 for third, 0 for a miss, averaged across all 22 queries. The drop from
+first to second is steep, so MRR climbs when the right answers move to the top. My labels
+are plain yes/no, so fancier graded metrics like nDCG wouldn't tell me anything extra.
 
 ## My benchmark almost lied to me
 
-Here's the part I'm glad I caught before I published a number.
+Before I ran the eval, I caught a bug that would have quietly rigged the whole comparison.
 
-Embedding models want their input in a specific shape. bge-m3, the old model, wants a
-prefix: `search_document:` on stored text, `search_query:` on queries. qwen3 wants
-documents bare and queries wrapped in an instruction. recall had the bge prefixes
-hardcoded for every model. So qwen3 was being fed the wrong format, any comparison would
-have quietly handicapped it, and the benchmark would have "proven" the old model was better
-with total confidence.
+Embedding models expect their input in a specific shape. `bge-m3` expects static prefixes:
+`search_document:` on stored chunks and `search_query:` on queries. `qwen3-embedding:0.6b`
+expects documents completely bare, with no prefix at all, and queries wrapped in an
+instruction block (`Instruct: <task>\nQuery: ...`).
 
-A benchmark can be unfair before it's wrong. I fixed the conditioning so each model gets
-its own recipe, and only then ran the thing.
+recall had the `bge-m3` prefixes hardcoded for every model. Left alone, the benchmark would
+have fed `qwen3` the wrong format on every chunk and every query, quietly handicapping it
+and "proving" with total confidence that the old model was better.
 
-## Results
+<figure>
+  <img src="/images/recall-may/prompt-conditioning-trap.svg" alt="Diagram showing hardcoded bge-m3 prefixes handicapping qwen3 before switching to model-aware conditioning" />
+  <figcaption>A mismatched prompt prefix never throws an error; it just quietly drags down one model's scores.</figcaption>
+</figure>
 
-Both models indexed over the same sessions, into separate databases, driven through the
-real `recall` binary rather than some reimplementation, so what I measured is what I'd
-actually get.
+**A benchmark can be unfair long before anything throws an error.** Nothing breaks when a
+prompt prefix is wrong; the vectors just get slightly worse. I updated recall to pick the
+prompt recipe per model, re-indexed cleanly, and only then ran the comparison.
+
+## Same shortlist, better first guess
+
+Both models indexed the same sessions into separate databases, driven through the real
+`recall` binary rather than a standalone script, so what I measured is what I'd actually
+get day to day.
 
 | model | mode | Recall@1 | Recall@5 | Recall@10 | MRR |
-|---|---|---|---|---|---|
-| bge-m3 | semantic | 0.73 | 0.91 | 0.95 | 0.793 |
-| **qwen3-embedding:0.6b** | semantic | **0.82** | 0.91 | 0.95 | **0.869** |
-| bge-m3 | hybrid | 0.73 | 0.91 | 0.95 | 0.808 |
-| **qwen3-embedding:0.6b** | hybrid | **0.77** | 0.91 | 0.95 | **0.825** |
+|-|-|-|-|-|-|
+| `bge-m3` | semantic | 0.73 | 0.91 | 0.95 | 0.793 |
+| **`qwen3-embedding:0.6b`** | semantic | **0.82** | 0.91 | 0.95 | **0.869** |
+| `bge-m3` | hybrid | 0.73 | 0.91 | 0.95 | 0.808 |
+| **`qwen3-embedding:0.6b`** | hybrid | **0.77** | 0.91 | 0.95 | **0.825** |
 
-Both models get the right session into the top 5 exactly as often. qwen3 gets it to *#1*
-more often, 82% vs 73%, and its MRR is higher to match. So the new model isn't finding
-more; it's ordering better. Hybrid mode (embeddings blended with keyword search) narrows
-the gap, because BM25 carries some of the load either way.
+<figure>
+  <img src="/images/recall-may/qwen3-vs-bge-m3-card.svg" alt="Side-by-side chart of retrieval quality and local cost for bge-m3 vs qwen3-embedding:0.6b" />
+  <figcaption>Same top-5 and top-10 shortlist; qwen3's edge is purely in ranking the right session first.</figcaption>
+</figure>
 
-Cost: qwen3 indexes at about half the speed (~4.9 chunks/s vs ~9.7), which is a one-time
-hit. Query latency is the same, since both are 1024 dims and the cosine math is identical.
-And it's smaller on disk, 639 MB vs 1.2 GB.
+Recall@5 and Recall@10 are identical across every row. Both models get the right session
+onto the shortlist equally often. **qwen3 isn't finding more; it's ordering better.** In
+semantic search it puts the right session at #1 82% of the time vs 73% for `bge-m3`, and
+MRR rises from 0.793 to 0.869. Hybrid mode, which blends embeddings with BM25 keyword
+search, narrows that edge because keywords carry part of the load either way.
 
-I switched.
+Both models even shared the exact same miss: a query about broken Homebrew formula
+upgrades didn't put the target session in the top 30 for either one. When two different
+embedders whiff the same query, the ambiguity lives in the query or the corpus, not the
+model.
+
+The tradeoff is indexing speed. `qwen3-embedding:0.6b` runs at ~4.9 chunks/s on this Mac
+vs ~9.7 chunks/s for `bge-m3`, about half the speed, which worked out to roughly 21
+minutes for a full re-index. Since indexing is a one-time hit and incremental per file
+after that, I can live with it. Query latency is a wash (~240 to 275 ms p50 vs ~250 to
+300 ms) because both models emit 1024-dim vectors and run the same brute-force cosine
+scan. And `qwen3` takes about half the disk space: 639 MB vs 1.2 GB.
+
+I switched the default.
 
 ## What this is actually worth
 
-Twenty-two queries. The Recall@1 gap is two queries flipping. Claude wrote the queries from
-session content, which means there's a chance the phrasing subtly favors one model. I gave
-qwen3 its proper prompt recipe and left bge on its defaults, so I haven't proven bge
-couldn't do better bare. No significance test. And nobody, including you, can reproduce
-these numbers, because the answer key is session IDs from my private transcripts. Against
-your index, every query scores zero.
+Twenty-two queries is small. That 9-point Recall@1 lead in semantic search is two queries
+flipping. Claude helped draft the queries from session content, so there's a real chance
+the phrasing subtly favors one model over the other. I gave `qwen3` its recommended
+instruction recipe and left `bge-m3` on the shipped prefixes, so I haven't proven `bge-m3`
+couldn't do better on bare text. No significance test. And nobody else can reproduce these
+numbers, because the answer key is session IDs from my private transcripts. Against anyone
+else's index, every query scores zero.
 
-So read it as: I checked, on my data, it pointed one way, and that way matches the public
-benchmarks. That's what a benchmark on your own stuff is worth. It's still a lot more than
-vibes.
+Still, it changed how I think about swapping local models. Checking the plumbing took more
+skepticism than reading the final table, and a small, imperfect benchmark on my own data
+beat guessing by a mile. It pointed the same way as the public benchmarks with no latency
+penalty, which is enough to switch now and re-test properly on a larger set of real logged
+queries later.
 
-The method is reusable even if the numbers aren't. If you run recall and want to do this on
-your own sessions, the
-[eval script and fixture format are in the repo](https://github.com/ramsrib/recall-cli/tree/main/eval).
-Write your own 22 queries. That's the work.
+The method is reusable even if my numbers aren't. If you run recall and want to try this
+on your own sessions, the
+[eval script and fixture format are in the repo](https://github.com/ramsrib/recall-cli/tree/main/eval),
+and `--model bge-m3` is still one flag away.
+
+*Update (December 2026): I later rebuilt the search pipeline and re-tested four local
+models and two GPU rerankers on 58 real queries in
+[Giving recall selective amnesia: embeddinggemma vs qwen3](https://sriramb.com/posts/recall-selective-amnesia/).*

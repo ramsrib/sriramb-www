@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="Hybrid quality vs latency scatter plot comparing embedding models and GPU reranker">
+  <defs>
+    <style>
+      .bg { fill: #fafafa; }
+      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
+      .axis { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #64748b; }
+      .lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .lbl-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #475569; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="410" rx="10" class="bg"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">Hybrid quality vs. search latency (58 real queries, RTX 3060)</text>
+  <text x="24" y="48" class="sub">Top-left is better: faster queries and higher MRR. embeddinggemma dominates every Qwen config.</text>
+
+  <!-- Plot area: x from 78 (1200ms) to 588 (1800ms) => 510px / 600ms = 0.85 px/ms -->
+  <!-- y from 82 (0.945) to 322 (0.890) => 240px / 0.055 = 4363.6 px/unit -->
+  <!-- y(mrr) = 322 - (mrr - 0.890) * 4363.6 -->
+  <!-- 0.940 -> 103.8, 0.930 -> 147.5, 0.920 -> 191.1, 0.910 -> 234.7, 0.900 -> 278.4, 0.890 -> 322 -->
+
+  <!-- Sweet-spot subtle highlight in top-left -->
+  <rect x="78" y="82" width="165" height="100" rx="6" fill="#f0fdf4" opacity="0.65"/>
+  <text x="88" y="98" class="lbl-sub" style="fill:#15803d;font-weight:700">FASTER + BETTER</text>
+
+  <!-- Gridlines -->
+  <line x1="78" y1="104" x2="588" y2="104" class="grid"/>
+  <line x1="78" y1="148" x2="588" y2="148" class="grid"/>
+  <line x1="78" y1="191" x2="588" y2="191" class="grid"/>
+  <line x1="78" y1="235" x2="588" y2="235" class="grid"/>
+  <line x1="78" y1="278" x2="588" y2="278" class="grid"/>
+  <line x1="78" y1="322" x2="588" y2="322" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Vertical gridlines: 1200(78), 1350(205.5), 1500(333), 1650(460.5), 1800(588) -->
+  <line x1="78" y1="82" x2="78" y2="322" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="206" y1="82" x2="206" y2="322" class="grid"/>
+  <line x1="333" y1="82" x2="333" y2="322" class="grid"/>
+  <line x1="461" y1="82" x2="461" y2="322" class="grid"/>
+  <line x1="588" y1="82" x2="588" y2="322" class="grid"/>
+
+  <!-- Y axis labels -->
+  <text x="68" y="108" text-anchor="end" class="axis">0.940</text>
+  <text x="68" y="152" text-anchor="end" class="axis">0.930</text>
+  <text x="68" y="195" text-anchor="end" class="axis">0.920</text>
+  <text x="68" y="239" text-anchor="end" class="axis">0.910</text>
+  <text x="68" y="282" text-anchor="end" class="axis">0.900</text>
+  <text x="68" y="326" text-anchor="end" class="axis">0.890</text>
+  <text x="20" y="202" text-anchor="middle" transform="rotate(-90 20 202)" class="axis" style="font-weight:700">Hybrid MRR</text>
+
+  <!-- X axis labels -->
+  <text x="78" y="342" text-anchor="middle" class="axis">1,200 ms</text>
+  <text x="206" y="342" text-anchor="middle" class="axis">1,350 ms</text>
+  <text x="333" y="342" text-anchor="middle" class="axis">1,500 ms</text>
+  <text x="461" y="342" text-anchor="middle" class="axis">1,650 ms</text>
+  <text x="588" y="342" text-anchor="middle" class="axis">1,800 ms</text>
+  <text x="333" y="368" text-anchor="middle" class="axis" style="font-weight:700">Hybrid median latency (p50 ms, lower is faster)</text>
+
+  <!-- Points:
+    embeddinggemma:    (1286, 0.927) -> x = 78 + 86*0.85 = 151,  y = 322 - 0.037*4363.6 = 161
+    qwen4b@512:        (1296, 0.897) -> x = 78 + 96*0.85 = 160,  y = 322 - 0.007*4363.6 = 291
+    qwen06b:           (1332, 0.904) -> x = 78 + 132*0.85 = 190, y = 322 - 0.014*4363.6 = 261
+    qwen4b@1024:       (1481, 0.902) -> x = 78 + 281*0.85 = 317, y = 322 - 0.012*4363.6 = 270
+    gemma + mxbai rrf: (1719, 0.935) -> x = 78 + 519*0.85 = 519, y = 322 - 0.045*4363.6 = 126
+  -->
+
+  <!-- Dashed arrow from embeddinggemma (151, 161) to gemma+mxbai (519, 126) -->
+  <path d="M 162 160 Q 335 144 507 127" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="242" y="96" width="194" height="36" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="339" y="111" text-anchor="middle" class="lbl-sub" style="fill:#92400e;font-weight:700">+1 query (50 -> 51/58)</text>
+  <text x="339" y="125" text-anchor="middle" class="lbl-sub" style="fill:#92400e">+433 ms + CUDA daemon</text>
+
+  <!-- Point: embeddinggemma (DEFAULT) -->
+  <circle cx="151" cy="161" r="11" fill="#16a34a" opacity="0.16"/>
+  <circle cx="151" cy="161" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <text x="165" y="179" class="lbl" fill="#15803d">embeddinggemma (300M)</text>
+  <text x="165" y="193" class="lbl-sub" style="fill:#166534">0.862 R@1 · 508 MB · Default</text>
+
+  <!-- Point: embeddinggemma + mxbai (rrf) -->
+  <circle cx="519" cy="126" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <text x="519" y="102" text-anchor="middle" class="lbl" fill="#92400e">+ mxbai reranker (rrf)</text>
+  <text x="519" y="115" text-anchor="middle" class="lbl-sub" style="fill:#b45309">0.879 R@1 · 0.935 MRR</text>
+
+  <!-- Point: qwen3-embedding:0.6b -->
+  <circle cx="190" cy="261" r="6.5" fill="#006cac" stroke="#ffffff" stroke-width="2"/>
+  <text x="190" y="232" text-anchor="middle" class="lbl" style="font-size:11px;fill:#006cac">qwen3-embedding:0.6b</text>
+  <text x="190" y="245" text-anchor="middle" class="lbl-sub">0.828 R@1 · 550 MB (old default)</text>
+
+  <!-- Point: qwen3-embedding:4b@1024 -->
+  <circle cx="317" cy="270" r="6.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+  <text x="330" y="272" class="lbl" style="font-size:11px;fill:#334155">qwen3-embedding:4b@1024</text>
+  <text x="330" y="285" class="lbl-sub">0.828 R@1 · 542 MB</text>
+
+  <!-- Point: qwen3-embedding:4b@512 -->
+  <circle cx="160" cy="291" r="6" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+  <text x="172" y="302" class="lbl" style="font-size:11px;fill:#334155">qwen3:4b@512</text>
+  <text x="172" y="315" class="lbl-sub">0.810 R@1 · 484 MB</text>
+
+  <!-- Right-edge broken-axis callout for Baseline v0 (12,137 ms, 0.928 MRR) -->
+  <line x1="600" y1="82" x2="600" y2="322" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="612" y="130" width="128" height="106" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="676" y="150" text-anchor="middle" class="lbl" style="font-size:11px;fill:#475569">Old Baseline v0</text>
+  <text x="676" y="166" text-anchor="middle" class="lbl-sub" style="font-weight:700;fill:#b91c1c">12,137 ms p50</text>
+  <text x="676" y="182" text-anchor="middle" class="lbl-sub">0.928 MRR</text>
+  <text x="676" y="196" text-anchor="middle" class="lbl-sub">0.879 R@1</text>
+  <text x="676" y="210" text-anchor="middle" class="lbl-sub">2,330 MB DB</text>
+  <text x="676" y="226" text-anchor="middle" class="lbl-sub" style="font-weight:700;fill:#475569">(9.4x slower)</text>
+
+  <!-- Off-chart arrow pointing right toward baseline -->
+  <line x1="588" y1="156" x2="610" y2="156" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+  <!-- Footer note -->
+  <text x="78" y="394" class="lbl-sub" style="fill:#64748b">All five new runs hit 1.000 Recall@5 (58/58) on the same 57,352 interactive chunks.</text>
+</svg>
