@@ -29,10 +29,6 @@ Vapi's WebRTC transport is Daily, and Daily has no embedded client: the SDKs are
 Kotlin, Python and Rust, and the core ships as a closed binary. There's no C client and no
 protocol document to write one from.
 
-Vapi's own 2025 workshop firmware for this exact board sidestepped that with an SDP
-gateway, `staging-webrtc.vapi.ai`. I checked. It returns a Cloudflare 530 now, and
-`webrtc.vapi.ai` doesn't resolve. That firmware won't connect today.
-
 What's left is the `vapi.websocket` transport. One HTTPS POST creates the call and returns
 a websocket URL; after that, binary frames carry raw 16 kHz PCM in both directions and text
 frames carry JSON. No ICE, no DTLS, no SDP, no peer connection. Uncompressed PCM runs
