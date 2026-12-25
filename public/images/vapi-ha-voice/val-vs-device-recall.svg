@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-label="Grouped bar chart comparing synthetic validation recall against unseen device channel 1 recall across v1, v2, and v3">
+  <defs>
+    <style>
+      .bg { fill: #fafafa; }
+      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
+      .axis { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #64748b; }
+      .x-lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .x-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #475569; }
+      .val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; }
+      .foot { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; fill: #64748b; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="370" rx="10" class="bg"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="title">Synthetic validation stayed above 90%. The real room disagreed.</text>
+  <text x="24" y="48" class="sub">Recall (%) at zero ambient false accepts per hour across v1, v2, and v3.</text>
+
+  <!-- Inline legend -->
+  <rect x="358" y="64" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="376" y="74" class="x-sub">Synthetic val (0 false/hr)</text>
+  <rect x="546" y="64" width="12" height="12" rx="2" fill="#0f766e"/>
+  <text x="564" y="74" class="x-sub" style="font-weight:700;fill:#0f766e">Unseen device ch1 (26)</text>
+
+  <!-- Plot area: x=68 to 728, y=94 (100%) to 284 (0%) => 190px height => 1.9 px per % -->
+  <!-- y(p) = 284 - p * 1.9 -->
+  <!-- 100%=94, 75%=141.5, 50%=189, 25%=236.5, 0%=284 -->
+  <line x1="68" y1="94" x2="728" y2="94" class="grid"/>
+  <line x1="68" y1="142" x2="728" y2="142" class="grid"/>
+  <line x1="68" y1="189" x2="728" y2="189" class="grid"/>
+  <line x1="68" y1="237" x2="728" y2="237" class="grid"/>
+  <line x1="68" y1="284" x2="728" y2="284" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Y labels -->
+  <text x="58" y="98" text-anchor="end" class="axis">100%</text>
+  <text x="58" y="146" text-anchor="end" class="axis">75%</text>
+  <text x="58" y="193" text-anchor="end" class="axis">50%</text>
+  <text x="58" y="241" text-anchor="end" class="axis">25%</text>
+  <text x="58" y="288" text-anchor="end" class="axis">0%</text>
+
+  <!-- GROUP 1: v1 (center x=175) -->
+  <!-- Bar A: 96.0% -> h=182.4, y=101.6 -->
+  <rect x="115" y="102" width="54" height="182" rx="4" fill="#94a3b8"/>
+  <text x="142" y="95" text-anchor="middle" class="val" fill="#475569">96.0%</text>
+  <!-- Bar B: n/a dashed outline -->
+  <rect x="177" y="246" width="54" height="38" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="204" y="269" text-anchor="middle" class="x-sub" fill="#64748b">n/a</text>
+  <text x="204" y="236" text-anchor="middle" class="x-sub" fill="#64748b">45% laptop</text>
+
+  <text x="173" y="306" text-anchor="middle" class="x-lbl">v1</text>
+  <text x="173" y="321" text-anchor="middle" class="x-sub">synthetic only</text>
+
+  <!-- GROUP 2: v2 (center x=395) -->
+  <!-- Bar A: 94.3% -> h=179.2, y=104.8 -->
+  <rect x="335" y="105" width="54" height="179" rx="4" fill="#94a3b8"/>
+  <text x="362" y="98" text-anchor="middle" class="val" fill="#475569">94.3%</text>
+  <!-- Bar B: 27% (7/26) -> h=51.3, y=232.7 -->
+  <rect x="397" y="233" width="54" height="51" rx="4" fill="#0f766e" opacity="0.72"/>
+  <text x="424" y="225" text-anchor="middle" class="val" fill="#0f766e">27%</text>
+  <text x="424" y="262" text-anchor="middle" class="badge" fill="#ffffff">7/26</text>
+
+  <!-- Amber callout pill for live room 12% -->
+  <rect x="398" y="182" width="138" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="467" y="197" text-anchor="middle" class="badge" fill="#92400e">12% live (13/108)</text>
+  <line x1="424" y1="204" x2="424" y2="213" stroke="#d97706" stroke-width="1.2"/>
+
+  <text x="393" y="306" text-anchor="middle" class="x-lbl">v2</text>
+  <text x="393" y="321" text-anchor="middle" class="x-sub">+22 laptop, 84 ch0 negs</text>
+
+  <!-- GROUP 3: v3 (center x=615) -->
+  <!-- Bar A: 90.3% -> h=171.6, y=112.4 -->
+  <rect x="555" y="112" width="54" height="172" rx="4" fill="#94a3b8"/>
+  <text x="582" y="105" text-anchor="middle" class="val" fill="#475569">90.3%</text>
+  <!-- Bar B: 88% (23/26) -> h=167.2, y=116.8 -->
+  <rect x="617" y="117" width="54" height="167" rx="4" fill="#0f766e"/>
+  <text x="644" y="109" text-anchor="middle" class="val" fill="#0f766e">88%</text>
+  <text x="644" y="142" text-anchor="middle" class="badge" fill="#ffffff">23/26</text>
+
+  <text x="613" y="306" text-anchor="middle" class="x-lbl">v3 (57 KB)</text>
+  <text x="613" y="321" text-anchor="middle" class="x-sub">+66 ch1, room negs</text>
+
+  <!-- Curved jump arrow from v2 teal (456, 232) to v3 teal (612, 130) -->
+  <path d="M 456 232 Q 530 220 608 134" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+  <rect x="408" y="138" width="134" height="22" rx="4" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.1"/>
+  <text x="475" y="153" text-anchor="middle" class="badge" fill="#0f766e">+61 pts on real ch1</text>
+
+  <!-- Footer -->
+  <text x="24" y="352" class="foot">v3 holds 0.000 false accepts/hr on 2h held-out dinner-party speech. Device ch1 recall is offline (fresh state per clip).</text>
+</svg>
