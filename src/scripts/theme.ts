@@ -8,8 +8,16 @@ function systemTheme(): string {
     : LIGHT;
 }
 
+function savedTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
 function getPreferredTheme(): string {
-  const stored = localStorage.getItem(THEME_KEY);
+  const stored = savedTheme();
   if (stored) return stored;
   return systemTheme();
 }
@@ -22,8 +30,12 @@ let themeValue: string =
 // Remember a choice only while it differs from the system. Toggling back to
 // what the system uses means "follow the system" again.
 function persist(): void {
-  if (themeValue === systemTheme()) localStorage.removeItem(THEME_KEY);
-  else localStorage.setItem(THEME_KEY, themeValue);
+  try {
+    if (themeValue === systemTheme()) localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, themeValue);
+  } catch {
+    // Storage is blocked: the choice lasts until the page is reloaded.
+  }
   reflect();
 }
 
@@ -71,7 +83,7 @@ document.addEventListener("astro:before-swap", event => {
 window
   .matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", ({ matches }) => {
-    if (localStorage.getItem(THEME_KEY)) return;
+    if (savedTheme()) return;
     themeValue = matches ? DARK : LIGHT;
     reflect();
   });

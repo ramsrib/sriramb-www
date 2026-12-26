@@ -26,7 +26,7 @@ import { mood } from "./mood";
 <script>
   const KEY = "snow";
   const GLYPHS = ["*", "*", ".", ".", ".", "+"];
-  const PAGE_WIDTH = 832; // the sheet in base.css
+  const PAGE_REM = 52; // the sheet in base.css, which shows from 56rem up
   const FADE = 30; // px over which flakes fade out beside the page
   const FRAME = 1000 / 30;
 
@@ -42,8 +42,27 @@ import { mood } from "./mood";
     speed: number;
     phase: number;
   };
+  const sheet = matchMedia("(width >= 56rem)");
+  let pageWidth = 0;
+  let drawnWidth = 0;
   let flakes: Flake[] = [];
-  let on = (localStorage.getItem(KEY) ?? canvas.dataset.default) === "on";
+
+  // Storage can be blocked; then the choice lasts until the page is reloaded.
+  function saved() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+  function save(value: string) {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      // Nothing to do.
+    }
+  }
+  let on = (saved() ?? canvas.dataset.default) === "on";
   let level = on ? 1 : 0; // eases between 0 and 1, so snow starts and stops gently
   const root = document.documentElement;
   let timer = 0;
@@ -57,6 +76,11 @@ import { mood } from "./mood";
     canvas.width = innerWidth * scale;
     canvas.height = innerHeight * scale;
     pen.setTransform(scale, 0, 0, scale, 0, 0);
+    const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    pageWidth = PAGE_REM * rem;
+    // A phone's address bar changes only the height; keep the same flakes then.
+    if (innerWidth === drawnWidth) return;
+    drawnWidth = innerWidth;
     const count = Math.round(Math.min(70, Math.max(16, innerWidth / 20)));
     flakes = Array.from({ length: count }, () => ({
       glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
@@ -71,8 +95,8 @@ import { mood } from "./mood";
   // 1 out in the margins, fading to 0 at the text. Small screens have no
   // margins, so there it is faint everywhere.
   function strength(x: number) {
-    if (innerWidth < PAGE_WIDTH + FADE * 2) return 0.15;
-    const gap = Math.abs(x - innerWidth / 2) - PAGE_WIDTH / 2;
+    if (!sheet.matches) return 0.15;
+    const gap = Math.abs(x - innerWidth / 2) - pageWidth / 2;
     return Math.min(1, Math.max(0, gap / FADE));
   }
 
@@ -126,7 +150,7 @@ import { mood } from "./mood";
   document.addEventListener("click", e => {
     if (!(e.target as Element).closest("[data-snow-toggle]")) return;
     on = !on;
-    localStorage.setItem(KEY, on ? "on" : "off");
+    save(on ? "on" : "off");
     label();
     run();
   });
@@ -141,7 +165,7 @@ import { mood } from "./mood";
     run();
   });
   new MutationObserver(run).observe(root, {
-    attributeFilter: ["data-reading"],
+    attributeFilter: ["data-reading", "data-theme"],
   });
   resize();
 </script>

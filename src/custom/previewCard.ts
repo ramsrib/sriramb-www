@@ -34,10 +34,11 @@ export function previewCard(card: {
       fontFamily: "Google Sans Code",
     },
     [
-      box({ flexDirection: "column" }, [
+      box({ flexDirection: "column", maxHeight: 330, overflow: "hidden" }, [
         box(
           {
-            fontSize: card.title.length > 60 ? 56 : 64,
+            fontSize:
+              card.title.length > 100 ? 44 : card.title.length > 60 ? 56 : 64,
             fontWeight: 700,
             lineHeight: 1.25,
             letterSpacing: "-0.02em",
