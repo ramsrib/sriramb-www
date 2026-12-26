@@ -1,0 +1,157 @@
+---
+// A cat typed in the site's own font. Awake by day, asleep in the dark theme.
+// Clicking it turns the snow on or off (see Snow.astro).
+import { mood } from "./mood";
+
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+{mood.cat && (
+  <button
+    type="button"
+    class:list={["cat", className]}
+    data-snow-toggle
+    aria-label="Snow"
+    title="Pet the cat"
+  >
+    <span aria-hidden="true">
+      <span class="row">{" /\\_/\\"}</span>
+      <span class="row">
+        {"( "}
+        <span class="eyes">
+          <span class="open">o.o</span>
+          <span class="shut">-.-</span>
+        </span>
+        {" )__"}
+      </span>
+      <span class="row">
+        {" (_ _)__)"}
+        <span class="tail">~</span>
+      </span>
+      <span class="zzz">z</span>
+    </span>
+  </button>
+)}
+
+<style>
+  .cat {
+    position: relative;
+    display: block;
+    width: 10ch;
+    font-size: 0.875rem;
+    line-height: 1.05;
+    text-align: left;
+    color: var(--muted-foreground);
+    transition: color 0.3s;
+  }
+  .cat:hover {
+    color: var(--foreground);
+  }
+  .row {
+    display: block;
+    white-space: pre;
+  }
+  .eyes {
+    display: inline-grid;
+  }
+  .eyes > span {
+    grid-area: 1 / 1;
+  }
+  .open {
+    animation: blink-open 6s steps(1) infinite;
+  }
+  .shut {
+    animation: blink-shut 6s steps(1) infinite;
+  }
+  .tail {
+    display: inline-block;
+    transform-origin: 0 60%;
+    animation: tail 5s ease-in-out infinite;
+  }
+  .zzz {
+    position: absolute;
+    top: -0.5em;
+    left: 7.5ch;
+    font-size: 0.75em;
+    opacity: 0;
+  }
+
+  /* Asleep in the dark, until someone comes near. */
+  :global([data-theme="dark"]) .cat:not(:hover, :focus-visible) {
+    .open {
+      animation: none;
+      opacity: 0;
+    }
+    .shut {
+      animation: none;
+      opacity: 1;
+    }
+    .tail {
+      animation: none;
+    }
+    .zzz {
+      animation: zzz 5s ease-out infinite;
+    }
+  }
+
+  @keyframes blink-open {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    94% {
+      opacity: 0;
+    }
+    97% {
+      opacity: 1;
+    }
+  }
+  @keyframes blink-shut {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    94% {
+      opacity: 1;
+    }
+    97% {
+      opacity: 0;
+    }
+  }
+  @keyframes tail {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0);
+    }
+    75% {
+      transform: rotate(-28deg);
+    }
+    88% {
+      transform: rotate(10deg);
+    }
+  }
+  @keyframes zzz {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0.4em);
+    }
+    35% {
+      opacity: 0.8;
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translate(0.7em, -0.9em);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cat * {
+      animation: none !important;
+    }
+    .shut {
+      opacity: 0;
+    }
+  }
+</style>
