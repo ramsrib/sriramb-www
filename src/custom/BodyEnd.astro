@@ -8,3 +8,10 @@ import Weather from "./Weather.astro";
 
 <Weather />
 <Pines />
+
+{/* Turns the cream paper of a chart (#FAF5EC) white, for manga.css. */}
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="white-paper" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1.03 0 0 0 0  0 1.05 0 0 0  0 0 1.09 0 0  0 0 0 1 0" />
+  </filter>
+</svg>

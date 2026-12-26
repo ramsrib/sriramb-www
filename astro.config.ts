@@ -19,6 +19,25 @@ import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import { inkPictures, rehypeInk } from "./src/custom/ink";
 import config from "./astro-paper.config";
 
+// Klee One is a Japanese font. Without this, every page would load all 242 files
+// of it (3.8 MB); only two of them hold the letters used here.
+const latinOnly = (
+  provider: ReturnType<typeof fontProviders.google>
+): typeof provider => ({
+  ...provider,
+  name: "google-latin", // its own name, or Astro reuses the plain one
+  async resolveFont(options) {
+    const found = await provider.resolveFont(options);
+    return (
+      found && {
+        fonts: found.fonts.filter(f =>
+          f.unicodeRange?.some(r => /^U\+0{1,4}-0{0,2}FF$/i.test(r))
+        ),
+      }
+    );
+  },
+});
+
 export default defineConfig({
   site: config.site.url,
   integrations: [
@@ -69,7 +88,7 @@ export default defineConfig({
     {
       name: "Klee One",
       cssVariable: "--font-read",
-      provider: fontProviders.google(),
+      provider: latinOnly(fontProviders.google()),
       fallbacks: ["sans-serif"],
       weights: [400, 600],
       styles: ["normal"],
