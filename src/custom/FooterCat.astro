@@ -8,7 +8,9 @@ import { mood } from "./mood";
 {mood.cat && (
   <div class="cat-walkway">
     <button type="button" class="walking-cat" aria-label="Wake the cat">
-      <span class="frames" />
+      <span class="frames">
+        <span class="nose-bubble" />
+      </span>
       <span class="zs" aria-hidden="true">
         <i>z</i>
         <i>z</i>
@@ -37,6 +39,23 @@ import { mood } from "./mood";
   const show = (cat: HTMLElement, frame: number) =>
     cat.style.setProperty("--frame", String(frame));
 
+  // Squash and stretch, from the ground up.
+  const bend = (el: HTMLElement, duration: number, frames: Keyframe[]) =>
+    el
+      .animate(frames, { duration, easing: "ease-out" })
+      .finished.catch(() => {});
+
+  function pop(body: HTMLElement) {
+    const bubble = body.querySelector<HTMLElement>(".nose-bubble")!;
+    const burst = document.createElement("span");
+    burst.className = "burst";
+    bubble.after(burst);
+    burst.animate([{ scale: 0.5 }, { scale: 1.3, opacity: 0 }], {
+      duration: 380,
+      easing: "ease-out",
+    }).onfinish = () => burst.remove();
+  }
+
   function settle(cat: HTMLElement) {
     cat.dataset.side = side;
     cat.style.removeProperty("translate");
@@ -61,14 +80,36 @@ import { mood } from "./mood";
     }
     busy = true;
     petted = false;
+    const body = cat.querySelector<HTMLElement>(".frames")!;
+    pop(body);
     cat.removeAttribute("data-asleep");
-    show(cat, DROWSY);
-    await wait(650);
+    // One eye opens, closes again, and then it gives in.
+    for (const [frame, ms] of [
+      [DROWSY, 520],
+      [ASLEEP, 420],
+      [DROWSY, 560],
+    ] as const) {
+      show(cat, frame);
+      await wait(ms);
+    }
     cat.dataset.facing = to;
     show(cat, STRETCH);
-    await wait(850);
+    await bend(body, 1500, [
+      { scale: "0.86 1.1" },
+      { scale: "1.07 0.92", offset: 0.38, easing: "ease-in-out" },
+      { scale: "1.09 0.9", offset: 0.46 },
+      { scale: "1.075 0.915", offset: 0.52 },
+      { scale: "1.095 0.895", offset: 0.58 },
+      { scale: "1.08 0.91", offset: 0.64 },
+      { scale: "1.09 0.9", offset: 0.72, easing: "ease-in" },
+      { scale: "0.95 1.03" },
+    ]);
     show(cat, STAND);
-    await wait(260);
+    await bend(body, 420, [
+      { scale: "0.93 1.08" },
+      { scale: "1.04 0.96", offset: 0.45 },
+      { scale: "1 1" },
+    ]);
 
     const room = cat.parentElement!.clientWidth;
     const gap = cat.offsetLeft;
@@ -98,8 +139,14 @@ import { mood } from "./mood";
     if (!cat.isConnected) return;
     show(cat, STAND);
     await wait(260);
+    // Flop down, look around once, and drift off.
     show(cat, DROWSY);
-    await wait(700);
+    await bend(cat.querySelector<HTMLElement>(".frames")!, 450, [
+      { scale: "0.97 1.08" },
+      { scale: "1.06 0.92", offset: 0.4 },
+      { scale: "1 1" },
+    ]);
+    await wait(600);
     // Unless it was clicked again just now.
     if (!busy) settle(cat);
   }
