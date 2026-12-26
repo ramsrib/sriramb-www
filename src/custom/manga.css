@@ -330,7 +330,7 @@ body:has([data-layout="index"]) header > div {
 }
 
 /* A white pen line around the little ones, so whiskers show in the dark. */
-[data-theme="dark"] :is(.cutout, .more img, .the-end img, .footer-cat img) {
+[data-theme="dark"] :is(.cutout, .more img, .the-end img, .frames) {
   filter: drop-shadow(0 0 0.7px #f0f0f0) drop-shadow(0 0 0.7px #f0f0f0);
 }
 
@@ -448,21 +448,159 @@ main h1 {
 .the-end img {
   width: 11rem;
 }
-.footer-cat {
+.friends {
+  position: relative;
   display: block;
-  transition: scale 0.15s;
-  width: 7rem;
-  margin-inline: auto 1rem;
-  margin-bottom: -4px;
 }
-.footer-cat:hover {
-  scale: 1.04;
+.friends:hover img {
+  rotate: -1.5deg;
 }
-.footer-cat:active {
-  scale: 1.06 0.94;
-  transform-origin: 50% 100%;
+.friends img {
+  transition: rotate 0.2s;
 }
-footer > div {
+.heart {
+  position: absolute;
+  top: 12%;
+  left: calc(50% - 11px);
+  width: 22px;
+  pointer-events: none;
+}
+.heart path {
+  fill: #111;
+  stroke: #f0f0f0;
+  stroke-width: 1.5;
+}
+[data-theme="dark"] .heart path {
+  fill: #f0f0f0;
+}
+
+/* The cat on the footer line (FooterCat.astro) */
+.cat-walkway {
+  position: relative;
+  height: 6rem;
+}
+.walking-cat {
+  position: absolute;
+  bottom: -5px;
+  width: 9.5rem;
+}
+.walking-cat[data-side="left"] {
+  left: 0.5rem;
+}
+.walking-cat[data-side="right"],
+.walking-cat:not([data-side]) {
+  right: 0.5rem;
+}
+.frames {
+  display: block;
+  aspect-ratio: var(--cat-shape, 1.5);
+  background: url("/ink-art/cat-frames.png") calc(var(--frame, 0) * 12.5%)
+    100% / 900% 100% no-repeat;
+}
+.walking-cat[data-facing="left"] .frames,
+.walking-cat:not([data-facing]) .frames {
+  transform: scaleX(-1);
+}
+
+/* Asleep: slow breaths, and a z now and then */
+.zs {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.zs i {
+  position: absolute;
+  font: 800 1.1rem var(--font-hand);
+  color: var(--foreground);
+  -webkit-text-stroke: 4px var(--background);
+  paint-order: stroke fill;
+  opacity: 0;
+}
+.zs i:nth-child(2) {
+  font-size: 1.35rem;
+}
+.zs i:nth-child(3) {
+  font-size: 1.7rem;
+}
+.scene .zs,
+[data-asleep] .zs {
+  opacity: 1;
+}
+.walking-cat .zs {
+  top: 32%;
+  left: 22%;
+}
+.walking-cat[data-facing="right"] .zs {
+  left: 74%;
+}
+.scene .zs {
+  top: 74%;
+  left: 75%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-asleep] .frames {
+    animation: breathe 3.8s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  .zs i {
+    animation: z 6s ease-out infinite;
+  }
+  .zs i:nth-child(2) {
+    animation-delay: 0.7s;
+  }
+  .zs i:nth-child(3) {
+    animation-delay: 1.4s;
+  }
+  .more:hover img {
+    animation: wobble 0.7s ease-in-out;
+    transform-origin: 40% 100%;
+  }
+}
+@keyframes breathe {
+  50% {
+    scale: 1 1.035;
+  }
+}
+@keyframes z {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    translate: 26px -46px;
+    opacity: 0;
+  }
+}
+@keyframes wobble {
+  20% {
+    rotate: -5deg;
+  }
+  45% {
+    rotate: 4deg;
+  }
+  70% {
+    rotate: -2.5deg;
+  }
+}
+
+.weather-btn {
+  padding: 0.25rem;
+}
+.weather-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.weather-btn[aria-pressed="false"] {
+  opacity: 0.45;
+}
+.weather-btn:hover {
+  rotate: 8deg;
+}
+footer > div:not(.cat-walkway) {
   border-top-width: var(--rule) !important;
 }
 
@@ -481,6 +619,9 @@ footer > div {
   }
   .lettering {
     order: -1;
+  }
+  .scene .zs {
+    left: 56%;
   }
   #hero h1 {
     font-size: clamp(1.6rem, 8.6vw, 2.5rem);

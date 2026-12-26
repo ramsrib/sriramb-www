@@ -13,6 +13,54 @@ type Props = {
 
 <Reading />
 <div class="the-end">
-  <img src="/ink-art/robot-cat.png" alt="" />
+  <button type="button" class="friends" aria-label="Send some love">
+    <img src="/ink-art/robot-cat.png" alt="" />
+  </button>
   <span class="bubble">Thanks for reading!</span>
 </div>
+
+<script>
+  // Hearts for a click: they pop out of the two friends and float away.
+  const HEART =
+    "M12 20.500C5 15.500 2.500 12 2.500 8.500a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12z";
+  document.addEventListener("click", e => {
+    const friends = (e.target as Element).closest<HTMLElement>(".friends");
+    if (!friends) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    friends.animate(
+      [
+        { translate: "0 0", scale: "1.04 0.94" },
+        { translate: "0 -14px", scale: "0.98 1.03", offset: 0.4 },
+        { translate: "0 0", scale: "1.03 0.96", offset: 0.8 },
+        { translate: "0 0", scale: "1" },
+      ],
+      { duration: 480, easing: "ease-out" }
+    );
+    for (let i = 0; i < 4; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.innerHTML = `<svg viewBox="0 0 24 24"><path d="${HEART}"/></svg>`;
+      friends.append(heart);
+      const x = (Math.random() - 0.5) * 120;
+      const turn = (Math.random() - 0.5) * 50;
+      heart.animate(
+        [
+          { translate: "0 0", scale: 0, opacity: 1 },
+          {
+            translate: `${x * 0.6}px -45px`,
+            scale: 1,
+            opacity: 1,
+            offset: 0.35,
+          },
+          {
+            translate: `${x}px ${-95 - Math.random() * 40}px`,
+            scale: 0.9,
+            rotate: `${turn}deg`,
+            opacity: 0,
+          },
+        ],
+        { duration: 1500, delay: i * 90, easing: "ease-out", fill: "both" }
+      ).onfinish = () => heart.remove();
+    }
+  });
+</script>

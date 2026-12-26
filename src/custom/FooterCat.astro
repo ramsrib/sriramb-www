@@ -1,0 +1,119 @@
+---
+// The cat that sleeps on the footer line. Click it and it wakes up, stretches,
+// strolls over to the other end and curls up again. It stays there on the next
+// page too. Frames are side by side in cat-frames.png, all facing right.
+import { mood } from "./mood";
+---
+
+{mood.cat && (
+  <div class="cat-walkway">
+    <button type="button" class="walking-cat" aria-label="Wake the cat">
+      <span class="frames" />
+      <span class="zs" aria-hidden="true">
+        <i>z</i>
+        <i>z</i>
+        <i>z</i>
+      </span>
+    </button>
+  </div>
+)}
+
+<script>
+  const ASLEEP = 0;
+  const DROWSY = 1;
+  const STRETCH = 2;
+  const STAND = 3;
+  const STRIDE = [4, 5, 6, 7];
+  const YAWN = 8;
+  const SPEED = 115; // px a second
+  const STEP = 170; // ms for each walking frame
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+  let side: "left" | "right" = "right";
+  let busy = false;
+  let petted = false;
+
+  const show = (cat: HTMLElement, frame: number) =>
+    cat.style.setProperty("--frame", String(frame));
+
+  function settle(cat: HTMLElement) {
+    cat.dataset.side = side;
+    cat.style.removeProperty("translate");
+    cat.toggleAttribute("data-asleep", true);
+    show(cat, ASLEEP);
+  }
+
+  async function sit(cat: HTMLElement) {
+    show(cat, YAWN);
+    await wait(1100);
+    show(cat, STAND);
+    await wait(180);
+  }
+
+  async function stroll(cat: HTMLElement) {
+    const to = side === "right" ? "left" : "right";
+    if (calm.matches) {
+      side = to;
+      cat.dataset.facing = to;
+      settle(cat);
+      return;
+    }
+    busy = true;
+    petted = false;
+    cat.removeAttribute("data-asleep");
+    show(cat, DROWSY);
+    await wait(650);
+    cat.dataset.facing = to;
+    show(cat, STRETCH);
+    await wait(850);
+    show(cat, STAND);
+    await wait(260);
+
+    const room = cat.parentElement!.clientWidth;
+    const gap = cat.offsetLeft;
+    const far = side === "right" ? gap : room - gap - cat.offsetWidth;
+    // Now and then it stops for a yawn on the way.
+    let yawnAt = Math.random() < 0.5 ? far * (0.35 + Math.random() * 0.3) : far;
+    let gone = 0;
+    let last = performance.now();
+    let started = last;
+    // A new page takes the cat with it, so stop if it is gone.
+    while (gone < far && cat.isConnected) {
+      const now = await new Promise<number>(requestAnimationFrame);
+      gone = Math.min(far, gone + (Math.min(100, now - last) / 1000) * SPEED);
+      last = now;
+      const step = Math.floor((now - started) / STEP) % STRIDE.length;
+      show(cat, STRIDE[step]);
+      cat.style.translate = `${to === "left" ? -gone : gone}px 0`;
+      if (petted || (gone >= yawnAt && gone < far)) {
+        petted = false;
+        yawnAt = far;
+        await sit(cat);
+        last = started = performance.now();
+      }
+    }
+    side = to;
+    busy = false;
+    if (!cat.isConnected) return;
+    show(cat, STAND);
+    await wait(260);
+    show(cat, DROWSY);
+    await wait(700);
+    // Unless it was clicked again just now.
+    if (!busy) settle(cat);
+  }
+
+  document.addEventListener("click", e => {
+    const cat = (e.target as Element).closest<HTMLElement>(".walking-cat");
+    if (!cat) return;
+    if (busy) petted = true;
+    else stroll(cat);
+  });
+  document.addEventListener("astro:page-load", () => {
+    const cat = document.querySelector<HTMLElement>(".walking-cat");
+    if (!cat) return;
+    cat.dataset.facing = side === "right" ? "left" : "right";
+    settle(cat);
+  });
+</script>
