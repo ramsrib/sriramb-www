@@ -61,6 +61,16 @@ export default defineConfig({
       fallbacks: ["monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
+      formats: ["woff2"],
+    },
+    // Only for drawing the social preview images, which can't read woff2.
+    // Kept apart so browsers never download these larger files.
+    {
+      name: "Google Sans Code",
+      cssVariable: "--font-og-image",
+      provider: fontProviders.google(),
+      weights: [400, 700],
+      styles: ["normal"],
       formats: ["woff", "ttf"],
     },
   ],
