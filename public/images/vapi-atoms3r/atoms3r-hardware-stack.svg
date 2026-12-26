@@ -1,79 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Annotated hardware diagram of the M5Stack AtomS3R clipped onto the Atomic Echo Base showing the 2 cm distance between speaker and mic">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="476" viewBox="0 0 740 476" role="img" aria-label="The $20 hardware stack: M5Stack AtomS3R clipped onto the Atomic Echo Base. The speaker is 2 cm from the microphone. I sit 40 cm away and the echo is +8.8 dB over the AEC reference.">
+  <desc>Two 24 × 24 mm modules snap together. Pressing the 0.85" screen turns it green and starts 16 kHz PCM over websocket. The ESP32-S3 uses WiFi. The base has an ES8311 codec, MEMS mic and built-in 1 W speaker. The DAC reference loops into the right mic channel for AEC.</desc>
   <defs>
     <style>
-      .bg { fill: #fafafa; }
-      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
-      .lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
-      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; fill: #475569; }
-      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; }
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,d09GMgABAAAAACTMAA4AAAAAO+AAACR4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjQbHhyCXgZgAHQRCArkZM45C4FqAAE2AiQDg1AEIAWFKAcgG9YuM9KT2osHMtWZGOOG/vj159/PoLlydpO/C2yADjCPAAoAZcESqQqDJOz7Ersa1dxXU/vu/3n6KnbsgB2iBcSBJF6Ed99rVfZWdR2N0LCJZY80sh2G5YS3wfDfIxyed9v/uSyVIXuLAiKKoIYDkCU4AcG5K3dZmX2oDS3L1V6vbOzl6317o/ZbvbF7A/7h6bQ/9xVSXE3FtAs6WyrdD1H5Vub/1v5XReNHrIlHQoPUKPG/u4vN/aYzX+ehs/i8L2INsUSyJprYWXQW3UUlUa1rInm0UD2E8Gl0DZXQGqezyKaEicnfsSBao6QTDwUBwNBemsIHgkVYegkroFht+iFYwzooNrAHgn0cgeLzJMSgKunoGpiAAN5vhudFYHqMasM6uMPlrR2ubCFve+F4FzYiILW3TriQsJFcCg0aSffFrR4uLMHd3lhbgFLbe0vbsKM0+7BwIuDxEqeogRTQmUAAQQIUNiQPyDAubqLXNqYoxCBy0iIokt9BcLChQsA+KLpxAIo+HDIh4OTd4QXRgYlXwEGHA8p8WD4osLDEgGCWCRs+8bIMSEWGZMOL0C4UcsVJKmRihNExAri4ONwgOPKM3EAKQC/RGScT/S1BZlFGBAT/G+MpXcAP35P900NogZvWw+P/GcCbpMYFuc1R9p7ePd9MGLFCO1GAATzm/ergwOMcXuAdPruWG3bjblZaj8oLXDxnDAy5sTPw/nrPvUfe9T9Tf8b+jPzp+ZWtvibHMgHxPGhu5HH4v9qPAX0BsGeQKWctpJMCDiliaQI60gNoJnFYczAtWBOYRuhpyBZOpkXUKLomgrYqGPJCbNQ3MzQ9uj9fmahoXUKl6A/KgsByRE0JBWtSVV00mBYqzs/ID7DcoK4EDFFmalBTkhlinRxjQYPFw0pJVkmmHsuP5+drWswIh+NCXqwgXp/tdsWMiGIaEWYosaASEwriYrZsyOHCaEmGzEJqQoqnpWYlstNiOeWsxGFCKhMtM+y3zISZDPty4mJUVDSmKAoTBTGQbNVaqlnZ3MyF8J37lyKfyL3LPy4+uvwAF6QeQn+mXiVqKRYwuaIecRl9SD0awpasZZ9CPfbuaeuc6sCIF0+2qRL5pXYupl5huCa9pIeZUvvv/Ha6J/GHe9fXBpxiASv46dr+4oRiATt4bcePfY4mIvqUKvtC4RsB2hP11KMh+b2VmPHGav7a2gk3bLc10blnZS1TXBbfmdX1kdiPsHBEi7HA2Bfq2ndfgX/G136fKgnOO+cG5jfPcFW85xQb0B5ZDJBuQpd/WXRsQJONQPEvEjclHl39t36pYfI7Dw+0FHcF+AcH45QKSbNy4SrZbXMSXWTRsQnJH9vqsNLcxW8mzblL2wpp7gw83P0z9SpRS7GAyRX1Zefc5hp3Qfe1BrPRCJiigrV/1/6FlHoSnXNoN1mJM5w3ZpmGcOAqFRLcXHvwdiHBjLvV/MO1/a1Mcdk//aDiroD74vhErrrWCEg9eiWux2JUhqi47KuOgHTEiwUKEOCRxGGPJGbrHZdhRz31SGJxXkY+9TBTSrE6KiD1XLcMfTqF83dj0S1HLcVV0At+6tEoRoedYrNXexSxcxiOX/JoixZgPgSPejLE6IROT1APL0eZ4q7Y9X5IHkmcz37JnJP4wrRHD015VJiW+OIVNgL8/gb92FGOql0Bdx15l16LqTAt0bEBfZ8RoMlKzPjsNcUS7TNJMi3ROYnnoiN0Dp1TXAYoaQH5Dt/bwokWN0D/CjzySMrR42xuGQGarMTWDJ+8xk6iR3pqXQ/3F2f4+Q6kBevRCPxZl47z/dcE+K5XG2I0f5o7sHiORuJ6Gy4qdp/uKuMaiZEf9ySqKDoWfp/O8834r/mqAL9depa5A+ld/zcC/FtbZ+Glq/TIOec7JDq17RA+et6H2e7JfJZlrfHrHnl6F4gxo/iytW9c1V/6IAJIqVmwsu+Rleh4Z8MfxqSQ0NSPF+Ci4uIP65dPluEMncL53ZyvzsIJ6klcPlmGvkebEonnFzVJvDxA53Ce8x2H611U4y7kYr9r7q9CSoVz9pV/13PaC0liVgw46gio594jia2iU53lTrd71gRdKMXpfRum9EMx9bB43j3Ys2GC2Zd4nU7k+jy4Aqc4mBXwWrrhJpQbkKvTJYlvZpvdgo3QzX0oY482NfHyDV6LM+X/Jvozl3HdKdIajGJ3mTuQm9QehZfQOX7+GvjpXe2R2KNoQkGqDbGo8pd8NjC7023bG19jC4ml3JRfb4nlyAWk8guoGq6hjcLxPRLdizO81hgBD3XOlmcbVfcE/MN6J/F6WH1TXI8b5hT5sJrdeWyOf8lBB05433ukITjL0WnFsEFrj96wX7sXEyxaiVEt47wxAfhH6J4qnKDKKAQdditbEm2oRxMsWtnK1ht1VIA/5XkUwuB36iiMxLmQcgGUoo6AdMSnnmxJ+W7EAuI4F8de/C2FQrGYvHi7gYaSpaEjErMa3/3dl2yEl2693F2OYSdxvEenMFvPJ7tjjfI3kIuPNCup1hLFo27U8HqLWOOwy6/Ar3skR6cohKBK3FVHMVMs/szlPHiKT3gkndxT+3PGnfwiaF26EIanTPGgUZxNDEzgUoRLa3BeodOdM//L6wrQvgmqs/lZSMnaN25u+AZK2qOVUTQqWbogUBFEFU7z47ceFRLb/IoHzd5Jk9mvRCsvaHpiEgJI/Cb9GjPulo3hK+e3H44m/s9dsdcI6FOSFApJM5mz22y4NyfBaVzG1OmDWVPeg+u/5JfNXv+mT1Y6Xl1AfhsC83KXnZNoI/v1cMsp/sXrDWduwTNGe5QkSdIsJP+2NDIJg518h2vHa1lx4sOC9m0Y4rJj83ilPQ/Y2IWUPjCBezScw4y3drc28oclhtch6Gtw/FSGGF1RbAxo/VxZc0upcMiGwbJDS3dNCumF1aGe/vzJk2r/DIU/S8xmOj/ljypTER67x1p0737YkXMFX4PYDbkYLm/Ifr1yip6hHmb/57IRAurteqm94YAmG2rjt0FxWQsIDhrF0XyExQhD/NDa8FATMy4HJohc5BR3oK/rC36c0ldc1nqyrnWs+1S4FDYPFSp9vSP1KMTmvn0hzisuLwY15xSXTVAbHsZWqzjsolb2NEks1lxkwwQzLpvARZniDpR0IdBWFS6F2o+jYbxkbbSbybuoxvkO5OLHtBaEphzfJ5VPlEjnXHVSZGzurp0fuLzdkkhcdvxizGAVNvT9OMcz1XwHfiTvHr3l5o6A7302JD7YGJmiq/SopmWgV7L8dfjridNq/2K9JGcEvk8VuxQmWFO80SwaiN/lk+I3kE5FX0Nx/tcWV0733b6EdPr6Jn2s13JHTUApoMqw1p5v6h3x3u0IyMV06vYhbM1wvmo+ZQHCb4sAnIXUbBUu2D56d8uXrl7xjYHDeOhdVFwWMDijbiq8ES4FpzwaMaKj+MEbuOwc/2Sjyc+WBqjP4qqAm+Yrfxoil6uL1T1dnrkdIc4OhZreNJ0oHTB+MhpidX/KMxurip0xktfcuNA6B7QlXsUS/zzDP0HkfEUMgozEUzGtG9NNyOzRbUiVROJxVm5l68Mz9MgVhh8UPlQTg0iqZGwU49Kl7C3LKydGA8jddA0br9glKO3jDV5RHBxM1+0QVRHaSx69y7Nw5jrEn+W3g5getLKEwy3Fgw2xik209hSC3hEP6+Yb5krCO4dq9pVY50Qcy8eMSVkW0CibIHPbLyt9WrZ04bGLwcE/E1kN0LDa8EBtp6ZTc+OVfRYDqmBY/sVlxYGjCibgQAZlj0rpikkhBMdKhA9M0wURQLQnjrSGqPFfAZRI02kYbeWQR1v6qzTS4HoSkQxQsVLxnS2JEW3Cwq/EUl3+tpVxY7B1Q+VV9ohqvqtY3uYc6MjNj1FGuCbUHqcVj88OmkAEDSEC4TsCttyd1kaEKIaSpXBcU61uYyx/+K54mdQjvewsyf5SSiydgJPmmsiKT8WGz+Mpu+5nOfo0F2Ur425baPCER7xnwJg6r9gwvlAuyLhazZe5xO1EzwUsDlbdi6o0h7RHt4csRp9yQ+S0327rUtujirXUpyo3zM7agIuyiBQCJVYZ1Nw8XzR5J8MkkmIB/gFQH7KVHf00HQ3Ob3+ydYMrHquah6uZFzbs677806M5+0A+1VyHP/l16qEbmNtjUy5pzJjBieWB1qhPEp+tKf5hUk74PTuTHwN/6BoXStDBmzzXKe6Sb4w9TFvtw4R4IyhB71DA4ouAflhxbpW/ZscxSvASjAr6n/gfpw7G7hP6H/t3pSDXSJoghC4sAYw0hPRwKG4N/exTKLAlgJYEoQ0YTIi3ywB/2irqiZVhFGJod2nwpOyCT6ShscvgGwgdfBq8XxkSrgJrk7cG7wbuFQa2B3cCf6j0vhuLzKAm7gjwb5WM7Q/dZ9fwBXlbxAOHKZSiAP7HIztrGQOf7r3v0vjGFGOy4dAqfxGEDm63/YH6a31wwLPNTwkOUAbAxqAXGoIGGDtC0Bajn0IB/SkoQAseDu4O3DvrVD0BX2iVnzIwMNDoebw3yBoK7Bnbz2aDcpe/KhjAhG4Av2SwAsPF6ynQj2BC7KB8KEDXD6Hr05MB/HU9OsjyDmOGoYHG09G7ngxKT9C117NeymN0cHdAsWeM/vRiYE/owZOYjEsK+91z//3DdAG11OiTn3kPLfWFVlE09mj5Hl4ZYvpjq1NG0EHvemjNFzel5LFoQqDK3U+hNafoSNC3TNx5xpxQpV/9VLTMmlChX71TdLBLHnsm4qHQvnXDrLETR+mNocrIgtEjgtDdw4QKB0MZw0VDu4e2bw+KlAw8/KYHzt0tUEzoEr93uzXY6DcHg2hi7pnOTm/dnh2YEHONzLKX9e4IYcbElCPe6PGvuy3ZjgEI2hqkhfLsY3cB/2l0EH0VCrCH0EHPACj0hbYxV9WKcnm9W/3TkHS4Yk+VQUhJiBrgH43fqC1CBxNGbqukizF5rQXzdM6fH1Vb9od7kkBqLWde5Me9Cx158yVn4ow8rZIGykSsBEHYQC5XbCbWh4GKU+xygJhJ1GCFAnWFipcADiWjH7WjR+9TLHbZGvXleFT5nyoHOr8Untu7OMgkRdZiIOJXJIYJLxg9G18lxNFju35uTYswCURRlO8pGv3KCcvpvBg6DD2kHVfNimrG5ED7KNlx4Ni/1OFLnnA28t6u9DXOngwbAxRiuZmcDVVWCZ7MdIF/Y3dlQIu9U5WfH8qS+eyGCA5PjWUu5vxSmfEVLaL2oRxWzA7bnZIfo6jkbT2nztwdC+uBZXeHA5aXqMsNn33PPVvpGNGM2ihQ48z5XxobjyueKXnriGOxKkdVokU/vWmKIc6e1f6ElFUiz7dlzDGxays7zfnTi/N6LelZVmM6u4CprN6Bl6wFcx7rzG9GtVlFL+7b+4REF0GWU/7NN7wpvFO9607df1hQkJGbJTdl5hulKs8Mh63F4evDJEJuxwxLjPvNFeuPiR+0B2vukvp+u3W1UaIFZUtZCYKwgVyO/xUZoD/MmBFfYZ24cRtjJbHE/5xhQtctVuzZ6ymlYU6LbxUVZR4AUT+rh2016n5uNwY+aY3Uietepty711fCirglbaqoMB0G/58xwR2dUR+9wcZY+V4z97PbXDHn2i2RFUXP4BCYSxAGWD8Sb8IyxkxXb1755h8Th44XEcWJMAiNBrco4ZClPoE+ExqcdZlGmInoQhGAGo5oVfPFDaIFQjZhPxEUNupCJnPNLrxQjIl5YQXDl11QpFjaQ9P188lGCbGJBvw9/ylovyho6g/gDCLGMLJqpWHNMzb2H3p819l3Cd0oChvw9PPj6rsK9Nrcmpv00qOe+1dKJWoHsWyQ7F43nys7G+9ZUmZeCPSqeC0GRoH9MwvWys3IabYLpII3g+vrxEQ3DoUFEmgFhEbXRrEz6L7eaR2ppZq8N1SyYiuejDLM48qa94SK6pwTjdkv/62rJF6cVx32QoITperBM5te9IzW0cCMaUxbWuGYxsq70SxrKmqetarLropIijrYKa7rU5snfHn+Qh5RkodMNyZw/gUfx7VzP66k7me5otk6FMtH3+8kYchpryk2/qGUl2JkKxSrhMGkaUlg2idLs630TWJvSlXbnJWtpmjy7F4y6kSuPjduwXSWOcJIzxxbf9j+4KU+NvTQRfSw+mXgr4yWJ+bVPt+npdcuAAhmS6uBFZxd+qoniVrJwQRuZVOf/HTNUsNJnmAErvqwCbQrJI5zTfjseuSBZJxYXg0iprFD1KL+ARFWK0XJxz0CPMpYDkhh/HLZwXYgHqm2GEqrjYt7N8xF52y89j6rp7Nk+4cfJo/+QglSujrW1P2ef7cBV8ODwyvCkFuQCJQhRh3bAWwqm1ikLgCucFArWgOdIb1h/4FHrVjXn6eztBm9LSVbv2/PLQKMWe4G8huEIbeDhqo+lwfmbMYraAg5Pe4LUXz44Vq4hCf/hJEC5myIVFJ/JgrBCF7qte7RZcXhw2YbaUTVqOr6MsB8JkEHO7uzB5gWzoyhZ+s7tre1zaQPsROWb+1IBs/6/1xpgGvPwBkMXMToGXhiJlx8Evd2kx5OZ+L/GK0A4/kg/4HvxeYf87SGRJfwh4XE3sdptZkrTJwF3KKfRhqzr/S6cnX3OBCgpjCkiUc3HMMr5FHNuRNccaaBKFNZc0OD5MkVQtZo7LjUiGhSm9Lnj+5TG3laNekR4C+BVzHsM1/E915WUVFJWA4Rhq65J0rJU/ZW6NS+Rl9WnrpQ3iPg0aDv22225Y6Kgvmenjkmf/rBjRbN0xlqST+KifDVs/AkWfo55lg6gK1gslnm9M36UjheIG6fupM+q/vofLxSw+e9SDBz7c2DIqPCE9uKzzpARRJ7JmMkiWzteXAF8sN2QXm2Qn6RfG35PBNO7TQUv+/88/WwZdLskitvoA7YH546emlslkIn6lmdFIF5eqs/rwK71jqlnIfVILaCvCWZ+UyuMJxaHjep7X9/G62UioZ4NZalCxQqK3liu6Sk2r13M9j/NXsnaemJZMSm3NccwVLZo1eIDQf6lWvLo5LY4bElqpP7yWundjZJJQr87OC1mRrEFKDzfSraB69t883rnINc7WPKC1D5LCO5MKwv3TCs09wRduyFEfrheyZEv4X9QsPvI/8HpxMo+nQreLCgFXLIImdoCw79CN8UX2uDH7+NEWNVsktwpMZSrgKfkzNV2NSv6JeeAMewuiKOp4qKtIgZ3s5VPcU58yamWmOZVSdVc0RpMPM3HX+GeOTQhsXLf+R12zmcop6Tc62x8ycXVIA5s3KwswmQc3FCaimVJ6lpRczBqhlcePiPbW7MXMwy/P1YGnZJEJlEeUjksEHnvGgr6IK9WRJWzUMROdyI2gFkXhr4ft6vfFwEBbcMbsO73oatKK0qxb8j0ezYLgd558PU4ikcLbB35JBaq2j3yYw+fC38VLGrZoqu9C8+wYAVtK9Nz3K79ZP7Vk0UqCaJtEV1m/umHI4rZCINcVwSYAVBTvgm7DqKWoShpfBBi3PoFWVZRJyIHU2SrLtRD+XiAVjFqEFsDuh9XJbgRRK8C89scwTfcXaAUiaKyhaC4kscYht/OYC3Zkws+naeaBPD/g04MChYTVqA2gyjTeW+OFS4SnO1D5Y8sSV3eabbQuyTiQh5ksjGYqy9AJvUfsjV+/kJzHqvAsSPWLGVhV3NzXU2RGVzQLnR6U91ZRTNcc0XzOpvIVtY5Za3RZZc5vT01vQekFyPaqjMzMuhGCr8+XlGsXfrqFd6AnENahTRzunSGBAiknPVp6pLnlCbtLl/hfS8+WNX9iXwneauNbUhwomcVpa62LbQ3IJoTpvVlhKf1Ti/Xl8CfbjHz1M3b4p11SDzUBdyS15IR2Q/Sv94pPnTsraxIMVWpnBLsi6AqYy/pY2wOXNgH7NN7CJHlFditrqdFW12Y5lh0UAMbkh6zzOjuyAReS5dtb250B3bxYXtBxGDxhKFCP+aW6nMc8dL4qPyl7CKXR5/duqmdTlyORsd9kWw9/IGh9mutVrY3O1F+GLHSMALFAsHkNcpCTFONxxR6MPCK/i/HCJxBcjsbSUG13kCmRsCZ1eJDhC8k7K9FYWZhq2pY9UZ9S0+oVFTPy8Ot7/tOp6Wg9urapV7duQ6ojKU1ULIQaFDc8pwTiqIIkVP8103D3cf538XdTFuct07eTPRQi2lF2f+asLiGEukPXO9el5x3mExSF9N7UPW4TzLZLisSHuscCsi5tTn0WXDC8rnZmbtOUSjqei/QGLjJOpzyn0SbSbLzFrdZ1yrLWMSR9MPKu3ojfdQFgnjE/pKZIX6Ongl4hL+N23hUIptwSOJwcm9I91YuyW1onF62SCOj42k5TtmDpwqXGT3/I9zR3LjetN6U27voo9g9EcYC+r7wB9hxjZcml65K8UyToyfLuztTUjMyh4iHoPl0drFR7ip4PUwHEb8nITL1pSUNd/rpciou0k1rEOStBeGDVOZ90R8zPiWlhbcavIcGBU/yeQNWRDnlwe0WpM4XGOwX8LnLoTza+raiQf685Nv/GUERBeEBiGsmubgaKtS7zVGFsI8atKOBEKhJDZTGOiA2VsAqJKyn8V37bupXxRN/h5NQyXPPXAhOUT/Fiz/XbND/Blx00NmlYbnpKpPg6w2BLEgwiyXFQPVxMgu9TjCYKiiRTbmnK/IBr36GA6DHUkkDYCvHIDJwazEVJnBngQGN7xwCTuzfgVZMClS/VLjBakPlc7wCMgCBJFfMTVweqC58n72ks+ml/QWRvddyC9JSTIWDeRTpcNS/3sg2xKdQNcPySO0/OrmwOWZ8y+3oS/fuK+PpjUiCx4gSbJJw9sAXWmdPFnX9C6miRz2JmJCgWex0pxEa0lg/YdlXC4WSfJL+iYDyiNwXmdJ4yD52I+TebE8+Sa9s6xtq2mplXcwBo/p1tUJxv76tUfl8MUXZjrBkbvayrTSHI8h/FAy2vPXamK6O5cU/g+O9eXRXJ7IF93GNG/P6SkyR+1eP3exRQ7OXKtx++xcVHe4uJlXzrOOcuWjfhag425XU34nsgUluF2w8pKvvBjW/mQsbPObBcAcndLa4TbMb+6atfv95kaoYAL6dqLXk+9LnKjgUut5TQq6/VuEfXdZkjuQ6Gz99whYnhn2jVJHFLNxPyBQ+2mJ86jHyBx0JWwZgZnQzatnlvLQfuorEoeH2keD1ztVLtDYQ/pRKo36wFRrIDkGWMifEpnh2HSzgEjVtkhx6aC1k/SjVBr14eR/rRAcGkiMxs0Yx42HhLnFscYkGfWJhChfGy/KQc9zfoMpAkFlnIKUdiDD6jA01PEqc0hsYTl+/hryayI9e1TAx0NGhOtKSUV1Mi+8yyl4lvbigrJsD5DujaIqxOzwl4cbMJXKT5wuolgvMKeb5y/5WlWAGL8BKgAr+yZ9HeWedK4hPU/ujLdtizbupM7rVScKWELYzK+mSN9HCvXx/YRfibQy2N1WBydLmoo84QVOHnqQPIwTOCZwtdaCmWxWs2+yhCEI6470NCGjEjTeRFRZE2WMygRPH9jLFl2oWLCuMlg4WWFQmfMK5FpffLY+L8os75VvBZeA6Cq4qXR/RmSJTxQjpRunaDriGgpX3ujuHlWcdE29IQounf7FuiizDtQwYXD4Oo0OmSMwTNQccBsCbXV9py98dYVkBD5p2N3IpN6EjzjhhuOKmMwRY4nXlMZANFsKwfZ+0EDCEejuMByFnDsvTBhNTHGkIY3u+ASXnHqdXGiZCHRL3Za2epmQuJK80SyesDj5wxTa+xS31zzTKxTJZOhMdqY8+dNyfNExN0h/SCAS7oDfORD1TDecJ2a9FxLPxxB+jLB6uq4ok8izUa/808QJQHZ6iP1exkTm9HE3ktguPQGzrJG6j8yX2yj0bXTqZkUjucditwnjv2a6VoS1gKaxyIeYiJgWsunuHW6X4YGYWM+v7f2I4O0RjW5ruJGFdCUc4DvRYBoQpYdvI15kfI9dm7isV2h/IH8usBJZbjtyOPJxJLcjaX50U6mQ/IOseONnMN6/YOh8wTLK+LoDYg/XPevjkrT6nBb+dDwzr5Vn/DS5+J3UQpCF1oHikGBHDKi7gwtguLtSojuDUSWJpssti5ZNpxCmyy8/yjgoyvvr88xIkxaM+5di42IUsC8PSjN3NNnSnjFb3TS8850NHSHnmW87PowgUZzfj1jV+UlXJzFLwQcqFQYTsyOX/NzKMrSK2ZXcCd5yJW+hFpVKI5fTxnPL6SSTMDYJI8KKsUa7yHW7d+Nnk/CsVtVh8PB2xzE8te+26y8CC3SyFCBOyWQ0KXN/fSkaF7nScF+I0S9SYvOtkCZFiCSXc3S0+895Sk+ZXsAsJqisSVk/LwFZw3gEgd+enTVJP0LIyxBbMfx2h1hXlJowE/Re13yVT7UnKhIdjuwMJyWNWRcpMINblHDIUv/Y6Qe1mJiAk6ISnGxCZD2I+/hB8d8j5tc6YHiM70Z8L1oaz+PT3CaBJJ6F74mooJ06YPvP1yGsZdg0prZl6bWr/6ml/cJP9ssZirMkbvXk4wTBIiY73FInG4OELiqFqoUG0HDU90cOgeExvjuyDx20UZwDpPyztxkRSeFcukjWwc/PinaZQWYY7ifhdcK8J+DUyoLJJ/5aJR+1kRhrbj3//bG5QYBD8Fvx3MzEaDtd8/lPmTFrDWMUnOlLJJzUjzVMYXVDDjbLylDcTeeX0C4meu0rBJHJ4MexaqsoYZzboMDSboeMybt58mQ5eneBy3e2oluAF3PW37OYoKqKJIaYRUg2fbLu4rUWOIZoAPeWOXs387U3UouWsznhvDthA/EUoD+kSGPwRj55ARXYf+dW2r9MpunaqTGknCHVXpD72siuISTJ6k2iSJEtGtTaEig++RJdru1RMvtH4fyNq/cTIspIOUOxS3Rg9Tv3BQ5DIIqQP8iq0M7mui9wZBBT/iCrNfH1Ah9RveL02Ks4/J/7LP5zcPUTiSknLr8sNTFnFwfLxcrPySwuXbew5/b8MFP+MTmFOTezZq1Izw896Fjve/7O3NqZc3JLb2jNqt1Sdn0j31xXcUtcflpO0vOBzD/TLmfr+8jq8gtc/S93F2y2n8xYu+6yGLejqKZt6rzx9E2vOn6lby9mvwHzf3PEXb7+hE82x1avrfk4vGvtuWNZRXZGpjTdEDvxV4bF8pg4rZuKzLvBk8/bp6vgCZ4xmw2aznk5/6ewSq05d8oZsFS4vwf9a55qTjz0wLgLozOVeLIrlXe+8PThbdHVi3z/mcglvkxL7XEP+jdsYjdOM24HmM5daZD28S2HwirAw6MaVxb5dlizzakU2GE9Zc6iDHSxOR1Pq0/aYM7Bbf+rcXM6lm3rZHMuRUjrzbm0YvSKucAO2//pOHMaXvtfhczZtJslqjWvUGI/aopsmyL9zEPmIvLs37RHr9ESflrn6GXq7X841+xjnxf+jxtMkNm2rTP0MQ7b1v56jUL7Nx2k1/HwlA5RJpZp5SzzF7/U6cTj1e6Y0M6Ujt9jEyJCjVkvtF//zcrmppf//yT8dMTZkek1jP29D9CUyPTfAPc64qX/PwkfHnH2r3n9gnz+7/OXwJ8sVw2WnsGtf+kwh1Fp0qniciytoEPD+HU6lfoYN89SrdPx8CYtugpLD1OiIfL1OgV6mDLthUdX4dJJuPUjaboFS2MUEcJPiFYdT77pYEQnU6Fx3MaHWyFy9S+txkOF3sOjeynXXnZYH2PpdVr4lmWaxG0SqFGQArOWBpNJubGo0CfUm5Oo05N49RwuvY6MD7epp9P0U2Q2U6R7ydS/eFVDpy4nT2VYmqTd+CnhfYp0NHk6nzIdTq6OJE8nkqk+svQALbqccj6mnm/t83QRlYrHaa6mTI8zW6fh0PWU6yWKdQjVOoQWbSJGJ1Ook8nQS+TqYcp0Fem6nhKtpZWbqdYiLJNGPiFK9B5unqbW5NBkltBkcrH0DR0KUqAdOHU5Hh6kjPex5MevGhqNnxbjZ6dJIkonk2UA3UQyAoLsIAYAAcCMxtL7a2StyDjgSN2/S4CCXF0OCVCQrDNhTAQd2tIx0ntOlIA1JhofjReWTCPQT5Ag47RTQw1TdDHJAOPN+VNUM1WbP0w1Y+DWRw0rWcAyVhEgiDlyF0MsIsAo3VSxhp6m3TTDBJhkAz1NCHzkMUZxUEc1tdTSgN9ha3EcNGLI/YwRpAubsqc1v5oWalvyCAGG6PG266WaYQbYTb2DTTOnVhqopw0/juLY9RJgmiBj9DfDRy0HZeyJ7FLbaKSaemqpoo4uWmikHAdVDOOgdRM+yZqobYUvBKQ5wL2zhY398L2qu+hjIfNw/cGuRefeQsnrWcpGVhS61WJr4qAJfIqjJc9ljHH2YWKfEqFw2FUIyOjMOrdrR8DwjfP76GEKrB4GCKoIAoFwQdVrzmIc3/1eTaz2xvKfkwOdLdl3UM8Y)}
+      text {font-family:"Patrick Hand";font-weight:400;font-size:19px;color:#24201C;fill:currentColor}
+      .title,.bold,.label {stroke:currentColor;stroke-width:.5px;paint-order:stroke;stroke-linejoin:round}
+      .title {font-size:28px;stroke-width:.9px}
+      .label {font-size:23px}
+      .note {color:#61574D}
+      .pine {color:#24634A}
+      .orange {color:#A84A17}
+      .light {color:#FAF5EC}
+      .ink {fill:none;stroke:#24201C;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.35}
+      .paint {filter:url(#wash);opacity:.86}
+      .sand {fill:#E8CDAD}
+      .shade {fill:#DFC9A6}
     </style>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .66" numOctaves="3" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .34  0 0 0 0 .30  .11 0 0 0 -.049"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .085" numOctaves="4" seed="2" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".46" result="edge"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .53 0 0 0 .68"/>
+      <feComposite in="edge" operator="in"/>
+    </filter>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" seed="19" result="tooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="tooth" scale=".89" xChannelSelector="G" yChannelSelector="B"/>
+    </filter>
   </defs>
-
-  <rect width="760" height="320" rx="10" class="bg"/>
-
-  <!-- Header -->
-  <text x="24" y="30" class="title">The $20 hardware stack: M5Stack AtomS3R + Atomic Echo Base</text>
-  <text x="24" y="48" class="sub">Two snap-together 24 x 24 mm modules. Tiny on a desk, brutal for acoustic echo.</text>
-
-  <!-- LEFT: CLEAN FRONT/SIDE STACK ILLUSTRATION (centered around x=230) -->
-  <!-- Subtle shadow -->
-  <ellipse cx="230" cy="272" rx="88" ry="12" fill="#e2e8f0" opacity="0.7"/>
-
-  <!-- Bottom module: Atomic Echo Base (dark slate) -->
-  <rect x="164" y="182" width="132" height="84" rx="12" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
-  <!-- Speaker grille slots on Echo Base -->
-  <g fill="#0f172a">
-    <rect x="186" y="210" width="88" height="5" rx="2.5"/>
-    <rect x="186" y="221" width="88" height="5" rx="2.5"/>
-    <rect x="186" y="232" width="88" height="5" rx="2.5"/>
-    <rect x="186" y="243" width="88" height="5" rx="2.5"/>
+  <rect width="740" height="476" rx="6" fill="#FAF5EC"/>
+  <rect width="740" height="476" rx="6" filter="url(#paper)"/>
+  <g text-anchor="middle">
+    <text class="title" x="370" y="40">The $20 hardware stack: M5Stack AtomS3R + Atomic Echo Base</text>
+    <text class="note" x="370" y="69">Two 24 × 24 mm modules snap together. Tiny on a desk, brutal for acoustic echo.</text>
   </g>
-  <!-- Small MIC port dot on Echo Base top rim -->
-  <circle cx="274" cy="195" r="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
-  <text x="249" y="199" class="mono-sm" style="fill:#cbd5e1;font-size:8.5px;font-weight:700">MIC</text>
-  <!-- Label on Echo Base -->
-  <text x="186" y="199" class="mono-sm" style="fill:#94a3b8;font-size:8.5px">ES8311</text>
 
-  <!-- Pin header seam between top and bottom -->
-  <rect x="180" y="176" width="100" height="8" rx="2" fill="#64748b"/>
+  <!-- Ground and the connector between the two shells. -->
+  <path class="sand paint" d="M39 355Q64 346 117 349L222 351Q266 353 261 363Q258 367 246 367L253 370Q181 381 92 371Q29 365 39 355"/>
+  <g class="ink" filter="url(#pen)">
+    <path fill="#61574D" d="M67 235L97 241.4Q154 242 223 242L223 249.5Q156 248 96 249L67 242Z"/>
+    <path stroke-width="1.55" d="M82 239L82 246M94 241L94 248M105 242L105 249M210 242L210 249"/>
+  </g>
 
-  <!-- Top module: M5Stack AtomS3R (white cube with pressable green LCD screen) -->
-  <rect x="164" y="82" width="132" height="96" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <!-- Bezel -->
-  <rect x="178" y="96" width="104" height="68" rx="7" fill="#0f172a"/>
-  <!-- Active green Vapi screen -->
-  <rect x="184" y="102" width="92" height="56" rx="4" fill="#16a34a"/>
-  <text x="230" y="128" text-anchor="middle" class="badge" fill="#ffffff" style="font-size:11px">LISTENING</text>
-  <text x="230" y="144" text-anchor="middle" class="mono-sm" style="fill:#dcfce7;font-size:9px;font-weight:700">vapi.websocket</text>
+  <!-- AtomS3R, with a pressable display. -->
+  <g class="paint">
+    <path class="shade" opacity=".74" d="M92 112Q75 116 81 145L81 216Q79 237 95 242L62 234Q49 231 49 212L48 127Q49 103 65 104Z"/>
+    <path class="sand" opacity=".44" d="M54 109Q62 101 91 104L192 103Q205 103 235 113L175 114L91 113Z"/>
+    <path class="shade" opacity=".38" d="M84 134Q84 212 92 222Q97 235 116 235L224 235Q237 234 241 219Q242 242 225 242L95 241Q77 239 81 199Z"/>
+  </g>
+  <g class="ink" filter="url(#pen)">
+    <path d="M93 241L62 234Q49 231 49 215Q50 181 48.7 129C48 111 51 103 68 103.5Q138 102 195 103Q205 103 229 112"/>
+    <path d="M100 112Q132 111 167 112T224 112Q242 111 242 129Q241 169 242 224Q242 242 225 242Q178 241 151 242T98 241.4Q81 242 81 223Q82 171 80.5 133Q80 111 100 112Z"/>
+    <path stroke-width="1.4" d="M55 119Q54 126 54 139M61 226L65 220M67 229L73 220M73 230L76 226"/>
+    <path fill="#FAF5EC" d="M107 128Q154 126 213 127Q227 127 227 139L227 213Q228 226 215 226Q166 225 108 226Q96 226 96 214L96 140Q96 128 107 128Z"/>
+  </g>
+  <path fill="#24634A" filter="url(#wash)" opacity=".94" d="M109 134Q163 133 214 134Q221 134 221 141L221 212Q221 220 213 220L110 220Q102 220 102 213L102 142Q102 134 109 134Z"/>
+  <path class="ink" filter="url(#pen)" style="stroke-width:5.8" d="M109 130Q162 129 214 130Q224 130 224 141L224 212Q224 223 213 223L110 223Q99 223 99 213L99 142Q99 130 109 130Z"/>
+  <g text-anchor="middle">
+    <text class="bold light" x="161.5" y="173" style="font-size:21px">LISTENING</text>
+    <text class="light" x="161.5" y="198" style="font-size:17px">vapi.websocket</text>
+  </g>
+  <path class="ink" filter="url(#pen)" d="M254 119L262 110M260 130L273 126M259 141L268 144"/>
 
-  <!-- 2 cm acoustic feedback arc on left side of Echo Base -->
-  <path d="M 160 226 C 122 226 122 195 160 195" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
-  <rect x="64" y="200" width="60" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="94" y="215" text-anchor="middle" class="badge" fill="#b91c1c">2 cm</text>
+  <!-- Echo Base. The mic port and the four speaker slots are on the same face. -->
+  <g class="paint">
+    <path class="sand" d="M63 242L94 250Q167 248 229 250Q243 249 242 269L242 346Q241 365 223 363L98 364L62 355Q48 353 49 338L49 260Q49 240 63 242Z"/>
+    <path class="shade" d="M58 242L92 249Q81 251 81 268L82 348Q85 360 98 362L63 355Q48 352 49 339L49 257Q50 246 58 242Z"/>
+    <path class="shade" d="M82 287Q88 351 120 354L214 356Q234 354 241 342Q244 362 222 364L97 363Q81 363 81 346Z"/>
+  </g>
+  <g class="ink" filter="url(#pen)">
+    <path d="M94 363L62 355Q48 352 49 336Q50 299 49 261Q48 239 66 242L96 249"/>
+    <path d="M99 249Q156 248 224 249.7Q243 249 242 268Q241 310 242 345Q242 364 224 363.5Q164 365 98 363Q81 363 81 346L81 269Q81 249 99 249Z"/>
+    <path stroke-width="1.4" d="M56 338L67 320M56 326L61 318M59 345L74 320M65 348L74 333M71 350L75 344"/>
+    <path transform="translate(-11 0)" fill="#24201C" d="M217 273C216 266 227 266 227 272C228 279 217 280 217 273Z"/>
+    <g fill="#24201C" stroke-width="1.4">
+      <path d="M111 291Q163 290 210 291C216 291 215 298 210 298L111 298C105 298 106 291 111 291Z"/>
+      <path d="M111 307Q149 308 211 307C216 307 215 314 211 314Q161 315 111 314C106 314 105 307 111 307Z"/>
+      <path d="M110 323Q144 322 211 323C217 323 215 330 211 330L111 330C106 330 105 323 110 323Z"/>
+      <path d="M111 339Q167 340 211 339C216 339 216 346 210 346Q143 347 111 346C105 346 106 339 111 339Z"/>
+    </g>
+  </g>
+  <text x="102" y="278" style="font-size:16px">ES8311</text>
+  <text x="171" y="278" style="font-size:16px">MIC</text>
+  <g class="ink" style="stroke:#E07B1F;stroke-width:2.8" filter="url(#pen)">
+    <path d="M222 326C300 329 308 270 224 273"/>
+    <path d="M234 265Q230 269 223 273L234 279"/>
+  </g>
+  <text class="label orange" x="259" y="352" transform="rotate(-6 259 352)">2 cm</text>
 
-  <!-- CALLOUTS ON RIGHT (x=355 to 725) -->
-  <!-- Callout 1: AtomS3R -->
-  <line x1="296" y1="128" x2="348" y2="112" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="296" cy="128" r="3" fill="#64748b"/>
-  <rect x="352" y="82" width="380" height="60" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="366" y="103" class="lbl">M5Stack AtomS3R (top module)</text>
-  <text x="366" y="120" class="mono-sm">ESP32-S3 · WiFi · 0.85" screen doubles as the call button</text>
-  <text x="366" y="134" class="mono-sm" fill="#15803d">Press -> green screen -> 16 kHz PCM over websocket</text>
+  <!-- Leaders attach to the two modules separately. -->
+  <g class="ink" filter="url(#pen)">
+    <path stroke-width="1.9" d="M243 175Q273 160 286 145T313 124M242 259Q271 247 313 250"/>
+    <circle cx="242" cy="175" r="2.4" fill="#24201C"/>
+    <circle cx="242" cy="259" r="2.4" fill="#24201C"/>
+  </g>
+  <text x="325" y="129" class="label">M5Stack AtomS3R</text>
+  <text x="325" y="156" class="note">ESP32-S3 · WiFi</text>
+  <text x="325" y="181">The 0.85" screen doubles as the call button.</text>
+  <g class="pine">
+    <text x="325" y="209" class="pine bold" style="font-size:18px">Press</text>
+    <text x="393" y="209" class="pine bold" style="font-size:18px">green screen</text>
+    <text x="509" y="209" class="pine bold" style="font-size:18px">16 kHz PCM over websocket</text>
+  </g>
+  <path class="ink" style="stroke:#24634A;stroke-width:2" filter="url(#pen)" d="M366 203Q375 202 385 203M379 198L385 203L379 208M483 203L501 203M495 198L501 203L495 208"/>
+  <text x="325" y="257" class="label">Atomic Echo Base</text>
+  <text x="325" y="284" class="note">Clips underneath the AtomS3R.</text>
+  <text x="325" y="310">ES8311 codec + MEMS mic + built-in speaker (1 W)</text>
+  <text x="325" y="336">For AEC, the DAC reference loops back</text>
+  <text x="325" y="359">into the right mic channel.</text>
 
-  <!-- Callout 2: Atomic Echo Base -->
-  <line x1="296" y1="216" x2="348" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="296" cy="216" r="3" fill="#64748b"/>
-  <rect x="352" y="156" width="380" height="62" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="366" y="177" class="lbl">Atomic Echo Base (clipped underneath)</text>
-  <text x="366" y="194" class="mono-sm">ES8311 codec + MEMS mic + built-in speaker (1 W)</text>
-  <text x="366" y="208" class="mono-sm">Loops DAC reference into right mic channel for AEC</text>
-
-  <!-- Callout 3: The catch -->
-  <rect x="352" y="232" width="380" height="54" rx="7" fill="#fffbfa" stroke="#fecaca" stroke-width="1.2"/>
-  <rect x="366" y="244" width="66" height="18" rx="4" fill="#fee2e2"/>
-  <text x="399" y="257" text-anchor="middle" class="badge" fill="#b91c1c">THE CATCH</text>
-  <text x="442" y="257" class="lbl" style="font-size:11.5px;fill:#991b1b">Speaker sits 2 cm from the microphone</text>
-  <text x="366" y="275" class="mono-sm" style="fill:#7f1d1d">I sit 40 cm away -> echo is +8.8 dB over AEC ref.</text>
+  <!-- Speaking from the far side of the desk. -->
+  <g transform="translate(23 10)">
+  <g transform="translate(141 416) rotate(-5)">
+    <path class="sand paint" d="M-24 25Q-24 10 -14 8Q-6 14 5 10Q14 15 14 25Z"/>
+    <g class="ink" filter="url(#pen)">
+      <path d="M-14 9Q-15 2 -20 -6C-31 -32 9 -39 13 -17Q14 -12 19 -8Q20 -6 14 -6Q17 8 3 6L2 12M-14 9Q-7 16 3 11Q12 13 14 24M-14 9Q-24 12 -25 24"/>
+      <path fill="#24201C" d="M-20 -7Q-29 -19 -20 -27Q-24 -29 -28 -27Q-25 -34 -18 -31Q-19 -35 -23 -36Q-16 -37 -13 -32Q-4 -39 6 -31Q13 -32 13 -25Q10 -20 3 -25Q-2 -19 -8 -21L-10 -13Q-14 -17 -17 -14Q-20 -11 -16 -8Z"/>
+      <path d="M6 -15L6 -14M13 -2Q9 -4 7 0M26 -15L33 -20M28 -6L39 -6M26 3L34 7"/>
+    </g>
+  </g>
+  <text x="201" y="409" class="label orange">The speaker sits 2 cm from the microphone.</text>
+  <text x="201" y="437">I sit 40 cm away</text>
+  <path class="ink" stroke-width="2" filter="url(#pen)" d="M322 431Q337 430 352 431M345 426L352 431L345 436"/>
+  <text x="367" y="437">echo is <tspan class="bold orange">+8.8 dB</tspan> over AEC ref.</text>
+  </g>
 </svg>

@@ -1,81 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="Hybrid quality vs. search latency. embeddinggemma is faster and has higher MRR than all Qwen configurations. Adding mxbai wins one more query at a cost of 433 ms.">
-<style>
-text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#475569}
-.m,.ticks text,.dot text{font-family:ui-monospace,Menlo,Consolas,monospace}
-.ticks text{fill:#64748b}
-.b,.dot text{font-weight:700}
-.dot text{text-anchor:middle;fill:white}
-</style>
-<rect width="360" height="640" rx="12" fill="#fafafa"/>
-<text x="15" y="25" style="font-size:16px;font-weight:700;fill:#0f172a">Hybrid quality vs. search latency</text>
-<text x="15" y="45" class="m">58 real queries · RTX 3060</text>
-<text x="15" y="64">embeddinggemma beats every Qwen config on</text>
-<text x="15" y="80">both speed and MRR.</text>
-<rect x="8" y="90" width="344" height="266" rx="9" fill="white"/>
-<text x="16" y="109" class="b">Hybrid MRR</text>
-<text x="332" y="109" text-anchor="end" class="b" style="fill:#15803d">↖ Faster + better</text>
-<!-- x = 62 + (ms - 1200) * 260/600; y = 308 - (MRR - .890) * 3400 -->
-<rect x="62" y="121" width="84" height="78" rx="5" fill="#f0fdf4"/>
-<path d="M62 138H322 M62 172H322 M62 206H322 M62 240H322 M62 274H322 M127 121V308 M192 121V308 M257 121V308 M322 121V308" fill="none" stroke="#e2e8f0"/>
-<path d="M62 121V308H322" stroke="#cbd5e1" fill="none"/>
-<g class="ticks" text-anchor="end">
-<text x="54" y="142">0.940</text>
-<text x="54" y="176">0.930</text>
-<text x="54" y="210">0.920</text>
-<text x="54" y="244">0.910</text>
-<text x="54" y="278">0.900</text>
-<text x="54" y="312">0.890</text>
-</g>
-<g class="ticks" text-anchor="middle">
-<text x="62" y="326">1,200</text>
-<text x="127" y="326">1,350</text>
-<text x="192" y="326">1,500</text>
-<text x="257" y="326">1,650</text>
-<text x="322" y="326">1,800</text>
-</g>
-<text x="180" y="346" class="b" text-anchor="middle">Hybrid median latency <tspan class="m">(p50 ms)</tspan></text>
-<path d="M322 178.8H346V382H341" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"/>
-<path d="M343 378L336 382L343 386" fill="#94a3b8"/>
-<path d="M110 180.65L269 157.6" stroke="#d97706" stroke-width="1.7" stroke-dasharray="5 4"/>
-<path d="M266 153.5L275 156.7L267.4 162Z" fill="#d97706"/>
-<rect x="132" y="186" width="184" height="44" rx="6" fill="#fffbeb" stroke="#fde68a"/>
-<text x="224" y="203" text-anchor="middle" class="m b" style="fill:#92400e">+1 query (50 → 51/58)</text>
-<text x="224" y="220" text-anchor="middle" class="m" style="fill:#92400e">+433 ms + CUDA daemon</text>
-<g class="dot">
-<g transform="translate(99.26667 182.2)"><circle r="15" fill="#16a34a" opacity=".16"/><circle r="10" fill="#16a34a"/><text y="4">1</text></g>
-<g transform="translate(286.9 155)"><circle r="10" fill="#d97706"/><text y="4">2</text></g>
-<g transform="translate(119.2 260.4)"><circle r="10" fill="#006cac"/><text y="4">3</text></g>
-<g transform="translate(183.76667 267.2)"><circle r="10" fill="#64748b"/><text y="4">4</text></g>
-<g transform="translate(103.6 284.2)"><circle r="10" fill="#64748b"/><text y="4">5</text></g>
-</g>
-<rect x="9" y="364" width="326" height="48" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
-<text x="19" y="382" class="b">Old Baseline v0</text>
-<text x="325" y="382" text-anchor="end" class="m b"><tspan style="fill:#b91c1c">12,137 ms p50</tspan> (9.4x slower)</text>
-<text x="19" y="401" class="m">0.928 MRR · 0.879 R@1 · 2,330 MB DB</text>
-<rect x="8" y="420" width="344" height="174" rx="9" fill="white"/>
-<g class="dot">
-<circle cx="25" cy="437" r="10" fill="#16a34a"/><text x="25" y="441">1</text>
-<circle cx="25" cy="471" r="10" fill="#d97706"/><text x="25" y="475">2</text>
-<circle cx="25" cy="505" r="10" fill="#006cac"/><text x="25" y="509">3</text>
-<circle cx="25" cy="539" r="10" fill="#64748b"/><text x="25" y="543">4</text>
-<circle cx="25" cy="573" r="10" fill="#64748b"/><text x="25" y="577">5</text>
-</g>
-<g class="m">
-<text x="43" y="435" class="m b" style="fill:#166534">embeddinggemma (300M)</text>
-<rect x="275" y="423" width="67" height="19" rx="5" fill="#f0fdf4"/>
-<text x="308" y="437" text-anchor="middle" class="b" style="fill:#15803d">Default</text>
-<text x="43" y="449" class="m">0.862 R@1 · 508 MB</text>
-<text x="43" y="469" class="m b" style="fill:#92400e">embeddinggemma + mxbai reranker (rrf)</text>
-<text x="43" y="483" class="m">0.879 R@1 · 0.935 MRR</text>
-<text x="43" y="503" class="m b" style="fill:#006cac">qwen3-embedding:0.6b</text>
-<rect x="253" y="490" width="89" height="19" rx="5" fill="#eff6ff"/>
-<text x="297" y="504" text-anchor="middle" class="b" style="fill:#006cac">Old default</text>
-<text x="43" y="517" class="m">0.828 R@1 · 550 MB</text>
-<text x="43" y="537" class="m b">qwen3-embedding:4b@1024</text>
-<text x="43" y="551" class="m">0.828 R@1 · 542 MB</text>
-<text x="43" y="571" class="m b">qwen3:4b@512</text>
-<text x="43" y="585" class="m">0.810 R@1 · 484 MB</text>
-</g>
-<text x="15" y="612">All five new runs hit <tspan class="m b">1.000 Recall@5 (58/58)</tspan></text>
-<text x="15" y="628">on the same <tspan class="m">57,352</tspan> interactive chunks.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="680" viewBox="0 0 360 680" role="img" aria-label="Hybrid quality vs. search latency on 58 real queries with an RTX 3060. Default embeddinggemma beats every Qwen config on speed and MRR. Adding the mxbai reranker takes first-place hits from 50 to 51 of 58, adding 433 ms and a CUDA daemon. The old baseline is off scale at 12,137 ms p50. All five new runs hit 1.000 Recall@5.">
+  <defs>
+    <style>
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text{font-family:"Patrick Hand";font-size:18px;font-weight:400;color:#24201C;fill:currentColor}
+      .title,.bold,.number{stroke:currentColor;stroke-width:.5px;paint-order:stroke;stroke-linejoin:round}
+      .title{font-size:25px;letter-spacing:.65px;stroke-width:.9px}
+      .note{font-size:16px;color:#61574D}
+      .tick{font-size:15px;color:#61574D}
+      .good{color:#24634A}
+      .cost{color:#A84A17}
+      .number{text-anchor:middle;font-size:17px}
+      .light{color:#FAF5EC}
+      .pen,.arrow,.guide{fill:none;stroke:#24201C;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:url(#ink)}
+      .arrow{stroke:#24634A;stroke-width:2.35}
+      .guide{stroke:#DFC9A6;stroke-width:1.1;stroke-opacity:.69}
+      .paint{filter:url(#wash)}
+    </style>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".43 .86" numOctaves="3" seed="16"/>
+      <feColorMatrix values="0 0 0 0 .141  0 0 0 0 .125  0 0 0 0 .11  .065 .035 0 0 -.046"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="ink" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .32" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wash" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".08 .17" numOctaves="4" seed="7" result="pigment"/>
+      <feDisplacementMap in="SourceGraphic" in2="pigment" scale="6" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feGaussianBlur stdDeviation=".52" result="soft"/>
+      <feColorMatrix result="density" in="pigment" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .61 .33 0 0 .42"/>
+      <feComposite in="soft" in2="density" operator="in"/>
+    </filter>
+    <g id="chosen">
+      <g class="paint" fill="#24634A">
+        <path d="M-11 0C-11-14 11-15 11-1C12 14-10 15-11 0Z"/>
+        <path opacity=".78" d="M-10-4Q-4 2 10-5C15 12-10 16-10-4Z"/>
+      </g>
+      <path class="pen" d="M0-11C6-11.4 10.9-6.4 11-.6C11.4 6 6.6 11 .4 11C-6.3 11.3-10.8 6.6-11 .6Q-11.5-9.8 0-11Z"/>
+    </g>
+    <g id="reranked">
+      <g class="paint" fill="#E07B1F">
+        <path opacity=".76" d="M-11 0C-10-15 11-14 11-1C12 13-12 15-11 0Z"/>
+        <path opacity=".5" d="M-10-2Q-3 1 10-5C15 11-10 17-10-2Z"/>
+      </g>
+      <path class="pen" d="M-1-11C5.8-11.6 11-6.7 11 .1C11 6.7 6.1 11.3-.1 11C-6.8 10.7-11 6-11-.3Q-10.7-10.2-1-11Z"/>
+    </g>
+    <g id="other">
+      <g class="paint">
+        <circle r="11" fill="#E8CDAD"/>
+        <path fill="#DFC9A6" opacity=".67" d="M-11 0Q0 3 11-4C12 14-10 15-11 0Z"/>
+      </g>
+      <path class="pen" d="M.5-11C7.1-10.8 11.3-6 11 .5C10.8 6.7 6 11-.5 11C-6.8 11-11 6-11-.2C-11.1-6.3-6.3-11.4.5-11Z"/>
+    </g>
+  </defs>
+  <rect width="360" height="680" rx="6" fill="#FAF5EC"/>
+  <rect width="360" height="680" rx="6" fill="#FAF5EC" filter="url(#paper)"/>
+
+  <text class="title" x="16" y="29">Hybrid quality vs. search latency</text>
+  <text class="note" x="17" y="51">58 real queries · RTX 3060</text>
+  <text x="17" y="73"><tspan class="bold good">embeddinggemma</tspan> beats every</text>
+  <text x="17" y="93">Qwen config on both speed and MRR.</text>
+
+  <!-- Search time -->
+  <g transform="translate(316 72) rotate(10)">
+    <g class="paint" fill="#DFC9A6">
+      <path opacity=".54" d="M-23 25Q-4 15 23 19Q35 24 4 25Q-20 30-23 25Z"/>
+      <path fill="#E8CDAD" d="M-21-1C-21-29 21-27 21 0C21 28-21 28-21-1ZM-5-28H5V-23H-5Z"/>
+    </g>
+    <g class="pen">
+      <path d="M-2-20L-2-24M2-20V-24M-5-24Q-6-26-5-29L5-29Q6-26 5-24Z M13-15L16-19 M14-21L19-17"/>
+      <path d="M1-20C12-20 20-11 20 1C20 12 11 21-1 20C-13 20-21 11-20-1C-20-12-11-20 1-20Z"/>
+      <path fill="#FAF5EC" stroke-width="1.6" d="M0-16C21-16 21 16 0 16C-21 16-21-16 0-16Z"/>
+      <path stroke-width="1.7" d="M0-13V-11M13 0H11M0 13V11M-13 0H-11 M-26-6L-36-4 M-26 0L-43 3 M-25 6L-34 8"/>
+      <path d="M-2 2L8-9"/>
+      <circle r="1.6" fill="#24201C"/>
+    </g>
+  </g>
+
+  <text x="17" y="120" class="bold">Hybrid MRR</text>
+  <path class="arrow" d="M214 119Q207 112 199 107L199.6 116M199 107L209 107.4"/>
+  <text x="222" y="120" class="bold good">Faster + better</text>
+
+  <!-- x = 61 + (p50_ms - 1200) * .44. y = 317 - (MRR - .890) * 3500. -->
+  <path class="guide" d="M61 142Q178 141.4 325 142 M61 177Q216 177.9 325 177 M61 212Q101 211.7 127 212 M312 212H325 M61 247Q205 247.7 325 247 M61 282Q192 281.6 325 282 M127 133Q126.5 233 127 317 M193 133L193.2 177 M193 232Q193.4 266 193 317 M259 133L258.9 177 M259 232Q258.6 276 259 317 M325 133Q325.6 233 325 317"/>
+  <path class="pen" d="M61 133C61.6 186 60.4 249 61 317C152 316.4 242 317.6 326 317"/>
+  <path class="pen" stroke-opacity=".83" style="stroke-width:1.65" d="M56 142H61 M56 177L61 177.1 M56 212H61 M56 247H61 M56 282L61 282.1 M56 317H61 M61 317V322 M127 317V322 M193 317L193.2 322 M259 317V322 M325 317V322"/>
+  <g text-anchor="end">
+    <text class="tick" x="50" y="147">0.940</text>
+    <text class="tick" x="50" y="182">0.930</text>
+    <text class="tick" x="50" y="217">0.920</text>
+    <text class="tick" x="50" y="252">0.910</text>
+    <text class="tick" x="50" y="287">0.900</text>
+    <text class="tick" x="50" y="322">0.890</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="tick" x="61" y="337">1,200</text>
+    <text class="tick" x="127" y="337">1,350</text>
+    <text class="tick" x="193" y="337">1,500</text>
+    <text class="tick" x="259" y="337">1,650</text>
+    <text class="tick" x="325" y="337">1,800</text>
+    <text class="bold" x="193" y="358">Hybrid median latency (p50 ms)</text>
+  </g>
+  <g class="paint" fill="#24634A">
+    <path opacity=".13" d="M67 135Q105 131 149 134L145 148L151 147L144 167Q127 185 121 204Q98 209 68 206Z"/>
+    <path opacity=".10" d="M69 162Q99 165 132 144Q120 158 108 186L65 200Z"/>
+  </g>
+  <path class="pen" style="stroke:#E07B1F;stroke-width:2.4" d="M114 183C163 164 208 158 273 159M264 153Q269 156 273 159L264 166"/>
+  <text class="bold" x="144" y="197">+1 query (50</text>
+  <path class="pen" style="stroke-width:1.7" d="M232 191Q239 191.6 247 191M242 187L247 191L242 195"/>
+  <text class="bold" x="252" y="197">51/58)</text>
+  <text class="cost" x="220" y="221" text-anchor="middle"><tspan class="bold">+433 ms</tspan> + CUDA daemon</text>
+
+  <g id="points">
+    <g transform="translate(98.84 187.5)"><use href="#chosen"/><text class="number light" y="5.6">1</text></g>
+    <g transform="translate(289.36 159.5)"><use href="#reranked"/><text class="number" y="5.6">2</text></g>
+    <g transform="translate(119.08 268)"><use href="#other"/><text class="number" y="5.6">3</text></g>
+    <g transform="translate(184.64 275)"><use href="#other"/><text class="number" y="5.6">4</text></g>
+    <g transform="translate(103.24 292.5)"><use href="#other"/><text class="number" y="5.6">5</text></g>
+  </g>
+  <!-- The baseline is beyond the right edge at MRR .928. -->
+  <g class="pen" style="stroke:#61574D;stroke-width:1.8">
+    <path stroke-dasharray="4 5" d="M325 184C344 184 348 185 347 203Q346 264 347 359Q347 380 329 379"/>
+    <path d="M335 373L328 379L336 384"/>
+  </g>
+  <text x="17" y="385" class="bold">Old Baseline v0</text>
+  <text x="316" y="385" text-anchor="end"><tspan class="cost bold">12,137 ms p50</tspan> (9.4x slower)</text>
+  <text x="17" y="404" class="note">0.928 MRR · 0.879 R@1 · 2,330 MB DB</text>
+
+  <g transform="translate(28 437)"><use href="#chosen"/><text class="number light" y="5.6">1</text></g>
+  <text class="bold good" x="49" y="434">embeddinggemma (300M)</text>
+  <text class="note" x="49" y="452">0.862 R@1 · 508 MB</text>
+  <path class="paint" fill="#24634A" opacity=".49" d="M294 439Q316 437 341 438L342 441Q315 440 294 443Z"/>
+  <text class="bold good" x="341" y="434" text-anchor="end">Default</text>
+
+  <g transform="translate(28 479)"><use href="#reranked"/><text class="number" y="5.6">2</text></g>
+  <text class="bold" x="49" y="476">embeddinggemma + mxbai reranker (rrf)</text>
+  <text class="note" x="49" y="494">0.879 R@1 · 0.935 MRR</text>
+
+  <g transform="translate(28 521)"><use href="#other"/><text class="number" y="5.6">3</text></g>
+  <text class="bold" x="49" y="518">qwen3-embedding:0.6b</text>
+  <text class="note" x="49" y="536">0.828 R@1 · 550 MB</text>
+  <text class="note" x="341" y="518" text-anchor="end">Old default</text>
+
+  <g transform="translate(28 563)"><use href="#other"/><text class="number" y="5.6">4</text></g>
+  <text class="bold" x="49" y="560">qwen3-embedding:4b@1024</text>
+  <text class="note" x="49" y="578">0.828 R@1 · 542 MB</text>
+
+  <g transform="translate(28 605)"><use href="#other"/><text class="number" y="5.6">5</text></g>
+  <text class="bold" x="49" y="602">qwen3:4b@512</text>
+  <text class="note" x="49" y="620">0.810 R@1 · 484 MB</text>
+
+  <text class="note" x="17" y="649">All five new runs hit <tspan class="good bold">1.000 Recall@5 (58/58)</tspan></text>
+  <text class="note" x="17" y="668">on the same 57,352 interactive chunks.</text>
 </svg>

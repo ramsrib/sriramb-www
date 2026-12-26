@@ -1,133 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 395" width="760" height="395" role="img" aria-label="Side-by-side window anatomy comparing Warp with 187 default features and AI/cloud chrome against Tarp with 49 default features and a clean shell">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="488" viewBox="0 0 740 488" role="img" aria-label="Same terminal engine underneath, 138 features off on top. Day 1 before the Ctrl-G box. Warp has 187 default features, 13 settings tabs, telemetry on and 6 OS permissions. Tarp (Rainfly) has 49 default features, 4 settings tabs, telemetry off and 0 extra OS permissions. It boots straight into native shell PS1.">
   <defs>
     <style>
-      .bg { fill: #fafafa; }
-      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #18181b; }
-      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #52525b; }
-      .card-hdr { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
-      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.2px; fill: #52525b; }
-      .pill-r { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.8px; font-weight: 700; fill: #b91c1c; }
-      .pill-g { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.2px; font-weight: 700; fill: #3f5c2e; }
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text {font-family:"Patrick Hand";font-size:18px;font-weight:400;color:#24201C;fill:currentColor}
+      .title,.head,.bold,.delta {stroke:currentColor;stroke-width:.5px;paint-order:stroke;stroke-linejoin:round}
+      .title {font-size:29px;stroke-width:.9px}
+      .head {font-size:22px}
+      .delta {font-size:25px}
+      .ui {font-size:16px}
+      .small {font-size:17px}
+      .note {color:#61574D}
+      .orange {color:#A84A17}
+      .pine {color:#24634A}
+      .light {color:#FAF5EC}
+      .sand {color:#E8CDAD}
+      .ink {fill:none;stroke:#24201C;stroke-width:2.35;stroke-linejoin:round;stroke-linecap:round;filter:url(#pen)}
+      .fine {stroke-width:1.55}
+      .wash {filter:url(#wash)}
     </style>
-    <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4d6b3c"/>
-    </marker>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .66" numOctaves="3" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .34  0 0 0 0 .30  .11 0 0 0 -.049"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .085" numOctaves="4" seed="2" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".46" result="edge"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .53 0 0 0 .68"/>
+      <feComposite in="edge" operator="in"/>
+    </filter>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" seed="19" result="tooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="tooth" scale=".89" xChannelSelector="G" yChannelSelector="B"/>
+    </filter>
   </defs>
+  <rect width="740" height="488" rx="6" fill="#FAF5EC"/>
+  <rect width="740" height="488" rx="6" filter="url(#paper)"/>
+  <g text-anchor="middle">
+    <text class="title" x="370" y="40">Same terminal engine underneath, 138 features off on top</text>
+    <text class="note" x="370" y="71">Warp's agentic IDE wrapper vs. Tarp's stripped-back window (Day 1 defaults, before the Ctrl-G box).</text>
+    <text class="head orange" x="176" y="111">Warp · 187 default features</text>
+  </g>
 
-  <rect width="760" height="395" rx="10" class="bg"/>
+  <!-- Warp -->
+  <g class="wash" fill="#E8CDAD">
+    <path opacity=".78" d="M20 170L21 137Q21 129 29 130Q89 131 132 129T232 130L324 129Q333 130 332 141L333 170Q227 173 175 171T20 170"/>
+    <path opacity=".48" d="M272 172L333 170L331 320L271 318Q274 262 271 230Z"/>
+    <path opacity=".66" d="M20 318Q81 315 154 318T331 317L333 359L20 357Z"/>
+    <path opacity=".9" d="M21 358L331 357L332 385Q332 391 326 392L28 391Q19 390 20 383Z"/>
+    <path fill="#E07B1F" opacity=".8" d="M265 137L321 136L323 164Q298 166 266 164Z"/>
+    <path fill="#E07B1F" opacity=".45" d="M29 326Q44 324 76 326L75 350L29 350Z"/>
+  </g>
+  <g class="ink">
+    <path d="M28 130Q92 129 164 130T321 130Q332 129 332 139C333 177 331 204 332 238S331 346 332 382Q332 391 323 391C243 390 215 392 158 391S70 392 29 391Q20 391 20 382Q21 334 20 275T20 198L20 139Q20 130 28 130Z"/>
+    <path stroke-width="1.9" d="M20 171Q81 170 154 171T332 171M272 171Q273 221 272 248T272 317M20 317Q106 318 177 317T332 317M20 358Q86 357 145 358T332 358"/>
+    <g fill="#FAF5EC" stroke-width="1.8">
+      <path d="M32 150C32 144 41 144 41 150C41 156 32 156 32 150Z"/>
+      <path d="M46 150Q46 145 51 146C57 147 56 155 50 155Q46 155 46 150Z"/>
+      <path d="M60 150C60 144 69 144 69 150C69 157 60 156 60 150Z"/>
+    </g>
+    <path stroke-width="1.6" d="M266 140Q266 137 270 137L318 137Q322 137 322 141L322 160Q322 165 318 165Q294 164 270 165Q266 165 266 160Z"/>
+    <path stroke="#61574D" stroke-width="1.25" d="M107 142L106 159M158 142L158 159M79 329L79 347M215 329L215 347M243 329L242 347M268 329L269 347M282 240Q300 239 322 240M282 274L322 274"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="small bold" x="89" y="156">AI</text>
+    <text class="small bold" x="132" y="156">Drive</text>
+    <text class="small bold" x="207" y="156">Code Review</text>
+    <text class="small bold" x="294" y="155">Sign in</text>
+    <text class="small" x="302" y="207">Warp</text>
+    <text class="small" x="302" y="226">Drive</text>
+    <text class="small" x="302" y="262">Files</text>
+    <text class="small" x="302" y="297">Chats</text>
+  </g>
+  <text x="35" y="198" class="note">~/project $ claude</text>
 
-  <!-- Header -->
-  <text x="24" y="30" class="title">Same terminal engine underneath, 138 features off on top</text>
-  <text x="24" y="48" class="sub">Warp's agentic IDE wrapper vs. Tarp's stripped-back window (Day 1 defaults, before the Ctrl-G box).</text>
+  <!-- Launch interruption -->
+  <g transform="rotate(-1.4 146 257)">
+    <g class="wash" fill="#E07B1F">
+      <path opacity=".23" d="M34 222Q35 215 41 216L251 215Q259 216 259 223L258 296Q259 303 251 302L42 302Q34 302 34 296Z"/>
+      <path opacity=".7" d="M34 216L258 215L258 248L33 247Z"/>
+    </g>
+    <g class="ink">
+      <path stroke-width="1.9" d="M41 216Q126 215 171 216T252 216Q258 216 258 223L258 295Q258 302 251 302Q196 301 146 302T41 302Q34 302 34 295Q35 260 34 222Q34 216 41 216Z"/>
+      <path stroke-width="1.45" d="M35 247Q85 246 148 247T257 247"/>
+      <path stroke-width="1.75" fill="#FAF5EC" d="M49 239Q46 239 48 236L56 222Q58 219 60 223L68 237Q69 240 66 239Z"/>
+      <path stroke-width="2" d="M58 227L58 232M58 235.5h.2"/>
+    </g>
+    <g text-anchor="middle">
+      <text class="bold" x="160" y="237">Welcome / Sign up modal</text>
+      <text class="small orange bold" x="146" y="268">+ macOS launch popup:</text>
+      <text class="small" x="146" y="290">"access data from other apps"</text>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text class="ui bold" x="53" y="343">Agent</text>
+    <text class="ui" x="147" y="343">auto (cost-efficient)</text>
+    <text class="ui bold" x="229" y="343">@</text>
+    <text class="ui bold" x="255" y="343">/</text>
+    <text class="ui" x="300" y="343">Attach</text>
+    <text class="small orange bold" x="176" y="380">Use Agent footer · CLI agent bar</text>
+    <text class="small orange" x="176" y="419">13 settings tabs · Telemetry on · 6 OS perms</text>
+  </g>
 
-  <!-- LEFT CARD: WARP (x=24..344, width=320) -->
-  <text x="24" y="76" class="card-hdr" fill="#991b1b">Warp · 187 default features</text>
-  <rect x="24" y="86" width="320" height="252" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.3"/>
+  <!-- Flags switched off, left to right -->
+  <g transform="rotate(-5 370 256)" text-anchor="middle">
+    <text class="delta pine" x="370" y="239">-138</text>
+    <text class="pine bold" x="370" y="260">flags</text>
+    <g transform="translate(0 4)" class="ink" style="stroke:#24634A;stroke-width:2.6">
+      <path d="M343 283C352 266 381 265 396 282"/>
+      <path d="M383 279Q391 280 397 283L394 270"/>
+    </g>
+  </g>
 
-  <!-- Warp Top bar -->
-  <rect x="24" y="86" width="320" height="30" rx="8" fill="#fef2f2"/>
-  <rect x="24" y="108" width="320" height="8" fill="#fef2f2"/>
-  <line x1="24" y1="116" x2="344" y2="116" stroke="#fecaca" stroke-width="1"/>
-  <circle cx="38" cy="101" r="3.5" fill="#fca5a5"/>
-  <circle cx="49" cy="101" r="3.5" fill="#fcd34d"/>
-  <circle cx="60" cy="101" r="3.5" fill="#86efac"/>
-  <rect x="72" y="92" width="24" height="17" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="84" y="104" text-anchor="middle" class="pill-r">AI</text>
-  <rect x="101" y="92" width="38" height="17" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="120" y="104" text-anchor="middle" class="pill-r">Drive</text>
-  <rect x="144" y="92" width="72" height="17" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="180" y="104" text-anchor="middle" class="pill-r">Code Review</text>
-  <rect x="288" y="92" width="48" height="17" rx="3" fill="#dc2626"/>
-  <text x="312" y="104" text-anchor="middle" class="pill-r" style="fill:#ffffff">Sign in</text>
+  <!-- Tarp -->
+  <text class="head pine" text-anchor="middle" x="564" y="111">Tarp · 49 default features (Rainfly)</text>
+  <g class="wash" fill="#E8CDAD">
+    <path opacity=".74" d="M409 171L408 136Q410 129 418 129L548 131Q597 128 711 130Q722 131 720 139L721 172Z"/>
+    <path opacity=".42" d="M408 357Q472 359 556 357T720 358L719 383Q720 390 711 392L417 391Q409 391 408 385Z"/>
+    <path fill="#24634A" opacity=".94" d="M469 171L470 142Q469 137 476 138L530 137Q537 137 537 143L538 171Z"/>
+  </g>
+  <path fill="#24201C" d="M408 171Q462 170 554 171T720 171L720 358Q647 359 563 358T408 358Z"/>
+  <g class="ink">
+    <path d="M417 130C480 130 511 129 570 130S663 129 710 130Q720 130 720 139Q719 206 720 260T720 381Q720 391 711 391Q647 390 585 391T417 391Q408 391 408 382Q409 329 408 276T408 207L408 139Q408 130 417 130Z"/>
+    <path stroke-width="1.9" d="M408 171Q462 170 554 171T720 171M408 358Q479 357 563 358T720 358"/>
+    <g fill="#FAF5EC" stroke-width="1.8">
+      <path d="M420 150C420 144 429 144 429 150C429 156 420 156 420 150Z"/>
+      <path d="M434 150C434 144 443 145 443 150C443 157 434 156 434 150Z"/>
+      <path d="M448 150Q448 145 453 146C459 147 458 155 452 155Q448 155 448 150Z"/>
+    </g>
+    <path stroke-width="1.85" d="M470 171Q471 158 470 144Q470 138 476 138Q503 139 531 138Q537 138 537 144L537 171"/>
+    <path stroke="#61574D" stroke-width="1.3" d="M609 144L609 162"/>
+    <path fill="#FAF5EC" stroke="none" d="M483 154C483 148 492 148 491 154C491 160 483 159 483 154Z"/>
+    <path stroke-width="1.5" d="M554 153C554 148 562 148 562 153C562 159 554 158 554 153ZM626 149L634 149L634 157L626 157Z"/>
+  </g>
+  <text class="light bold" x="499" y="159">api</text>
+  <text x="569" y="159">web</text>
+  <text x="641" y="159">docs</text>
+  <text x="429" y="202" class="sand">~/project git:(main)</text>
+  <text x="429" y="226" class="light">$ git status -sb</text>
+  <text x="429" y="250" class="light">## main...origin/main</text>
+  <text x="429" y="292" class="sand">~/project</text>
+  <text x="502" y="292" class="light">$</text>
+  <path fill="#FAF5EC" d="M519 277L529 276L529 295L519 295Z"/>
+  <g class="ink" style="stroke:#E8CDAD;stroke-width:1.9">
+    <path d="M605 315Q588 292 540 288M547 296L539 288L549 282"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="sand" x="564" y="340">boots straight into native shell PS1</text>
+    <text class="small" x="564" y="380">plain input line · zero AI buttons · zero footers</text>
+    <text class="small pine bold" x="564" y="419">4 settings tabs · Telemetry off · 0 extra OS perms</text>
+  </g>
 
-  <!-- Warp Right sidebar sliver -->
-  <rect x="288" y="116" width="56" height="162" fill="#fff5f5"/>
-  <line x1="288" y1="116" x2="288" y2="278" stroke="#fecaca" stroke-width="1"/>
-  <text x="316" y="160" text-anchor="middle" class="pill-r">Warp</text>
-  <text x="316" y="173" text-anchor="middle" class="pill-r">Drive</text>
-  <text x="316" y="198" text-anchor="middle" class="pill-r">Files</text>
-  <text x="316" y="220" text-anchor="middle" class="pill-r">Chats</text>
-
-  <!-- Warp Viewport + macOS popup -->
-  <text x="36" y="138" class="mono-sm" fill="#94a3b8">~/project $ claude</text>
-  <rect x="38" y="156" width="234" height="58" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.1"/>
-  <text x="155" y="175" text-anchor="middle" class="pill-r" style="font-size:9.3px">Welcome / Sign up modal</text>
-  <text x="155" y="191" text-anchor="middle" class="mono-sm" fill="#991b1b">+ macOS launch popup:</text>
-  <text x="155" y="204" text-anchor="middle" class="mono-sm" fill="#991b1b">"access data from other apps"</text>
-
-  <!-- Warp Input bar clutter -->
-  <rect x="24" y="278" width="320" height="36" fill="#fef2f2"/>
-  <line x1="24" y1="278" x2="344" y2="278" stroke="#fecaca" stroke-width="1"/>
-  <rect x="32" y="287" width="40" height="18" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="52" y="299" text-anchor="middle" class="pill-r">Agent</text>
-  <rect x="76" y="287" width="124" height="18" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="138" y="299" text-anchor="middle" class="pill-r">auto (cost-efficient)</text>
-  <rect x="204" y="287" width="20" height="18" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="214" y="299" text-anchor="middle" class="pill-r">@</text>
-  <rect x="228" y="287" width="20" height="18" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="238" y="299" text-anchor="middle" class="pill-r">/</text>
-  <rect x="252" y="287" width="44" height="18" rx="3" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="274" y="299" text-anchor="middle" class="pill-r">Attach</text>
-
-  <!-- Warp Bottom footer -->
-  <rect x="24" y="314" width="320" height="24" rx="8" fill="#fee2e2"/>
-  <rect x="24" y="314" width="320" height="8" fill="#fee2e2"/>
-  <text x="184" y="330" text-anchor="middle" class="pill-r">Use Agent footer · CLI agent bar</text>
-
-  <!-- Left footer stats -->
-  <text x="184" y="360" text-anchor="middle" class="mono-sm" fill="#991b1b">13 settings tabs · Telemetry on · 6 OS perms</text>
-
-  <!-- CENTER TRANSITION BADGE (x=344..416) -->
-  <line x1="350" y1="212" x2="406" y2="212" stroke="#4d6b3c" stroke-width="1.8" marker-end="url(#arr-olive)"/>
-  <rect x="347" y="180" width="66" height="22" rx="5" fill="#f3f7f0" stroke="#9db88c" stroke-width="1.1"/>
-  <text x="380" y="195" text-anchor="middle" class="pill-g">-138 flags</text>
-
-  <!-- RIGHT CARD: TARP (x=416..736, width=320) -->
-  <text x="416" y="76" class="card-hdr" fill="#3f5c2e">Tarp · 49 default features (Rainfly)</text>
-  <rect x="416" y="86" width="320" height="252" rx="8" fill="#161816" stroke="#4d6b3c" stroke-width="1.6"/>
-
-  <!-- Tarp Top bar -->
-  <rect x="416" y="86" width="320" height="30" rx="8" fill="#1e211e"/>
-  <rect x="416" y="108" width="320" height="8" fill="#1e211e"/>
-  <line x1="416" y1="116" x2="736" y2="116" stroke="#2d332c" stroke-width="1"/>
-  <circle cx="430" cy="101" r="3.5" fill="#52525b"/>
-  <circle cx="441" cy="101" r="3.5" fill="#52525b"/>
-  <circle cx="452" cy="101" r="3.5" fill="#52525b"/>
-
-  <rect x="468" y="92" width="66" height="18" rx="4" fill="#272c26" stroke="#7E9B3F" stroke-width="0.9"/>
-  <circle cx="478" cy="101" r="3" fill="#7E9B3F"/>
-  <text x="486" y="104" class="mono-sm" style="fill:#e4e4e7">api</text>
-
-  <rect x="540" y="92" width="66" height="18" rx="4" fill="#1a1d1a"/>
-  <circle cx="550" cy="101" r="3" fill="#38bdf8"/>
-  <text x="558" y="104" class="mono-sm" style="fill:#a1a1aa">web</text>
-
-  <rect x="612" y="92" width="66" height="18" rx="4" fill="#1a1d1a"/>
-  <circle cx="622" cy="101" r="3" fill="#f59e0b"/>
-  <text x="630" y="104" class="mono-sm" style="fill:#a1a1aa">docs</text>
-
-  <!-- Tarp clean viewport with command block -->
-  <rect x="430" y="130" width="292" height="58" rx="5" fill="#1d201d" stroke="#2d332c"/>
-  <text x="442" y="149" class="mono-sm" style="fill:#a3c25b">~/project git:(main)</text>
-  <text x="442" y="164" class="mono-sm" style="fill:#f4f4f5">$ git status -sb</text>
-  <text x="442" y="179" class="mono-sm" style="fill:#a1a1aa">## main...origin/main</text>
-
-  <!-- Tarp quiet shell prompt + solid olive block cursor -->
-  <text x="434" y="218" class="mono-sm" style="fill:#a3c25b">~/project</text>
-  <text x="494" y="218" class="mono-sm" style="fill:#f4f4f5">$</text>
-  <rect x="506" y="208" width="7" height="13" fill="#7E9B3F"/>
-
-  <text x="576" y="268" text-anchor="middle" class="mono-sm" style="fill:#71717a">boots straight into native shell PS1</text>
-
-  <!-- Tarp clean input bar -->
-  <rect x="416" y="302" width="320" height="36" rx="8" fill="#1e211e"/>
-  <rect x="416" y="302" width="320" height="8" fill="#1e211e"/>
-  <line x1="416" y1="302" x2="736" y2="302" stroke="#2d332c" stroke-width="1"/>
-  <text x="576" y="324" text-anchor="middle" class="mono-sm" style="fill:#71717a">plain input line · zero AI buttons · zero footers</text>
-
-  <!-- Right footer stats -->
-  <text x="576" y="360" text-anchor="middle" class="mono-sm" style="font-weight:700;fill:#3f5c2e">4 settings tabs · Telemetry off · 0 extra OS perms</text>
-
-  <!-- Bottom note -->
-  <text x="24" y="384" class="mono-sm" fill="#71717a">Kept: Metal GPU rendering, blocks, modern input editor, completions, corrections, themes, SSH.</text>
+  <!-- Shared engine -->
+  <g transform="translate(42 459) rotate(-9)">
+    <path class="wash" fill="#DFC9A6" d="M-15 -10L-3 -16L10 -13L16 -2L11 12L-3 16L-15 9Z"/>
+    <g class="ink" style="stroke-width:1.9">
+      <path d="M-3 -16L3 -16L4 -12L6 -11L10 -13L14 -9L11 -6L12 -3L16 -2L16 3L12 4L11 7L13 10L9 14L6 11L3 12L2 16L-3 16L-4 12L-7 11L-10 13L-14 9L-11 6L-12 3L-16 2L-16 -3L-12 -4L-11 -7L-13 -10L-9 -14L-6 -11L-3 -12Z"/>
+      <path fill="#FAF5EC" d="M-5 0C-5 -7 5 -7 5 0C5 7 -5 7 -5 0Z"/>
+    </g>
+  </g>
+  <text x="69" y="465" class="note">Kept: Metal GPU rendering, blocks, modern input editor, completions, corrections, themes, SSH.</text>
 </svg>

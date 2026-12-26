@@ -1,115 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="2 cm echo geometry and why mic gain and digital makeup gain cannot change the echo-to-voice ratio">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="518" viewBox="0 0 740 518" role="img" aria-label="Why both gain knobs fail on a 2 cm board. Echo and voice share a mic, so neither analog gain nor digital makeup changes their ratio. Muting the mic during playback worked, with 101/101 shut.">
+  <desc>The speaker is 2 cm from the microphone. My voice comes from 40 cm away, 20 times as far. At the default speaker volume of 85 and mic gain of 30 dB, echo was +8.8 dB above the AEC reference. Lowering mic gain also buried my voice. Digital makeup brought both back and clipped.</desc>
   <defs>
     <style>
-      .bg { fill: #fafafa; }
-      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.25; }
-      .panel-bad { fill: #fffbfa; stroke: #fecaca; stroke-width: 1.25; }
-      .panel-good { fill: #f8fcfa; stroke: #bbf7d0; stroke-width: 1.25; }
-      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
-      .sec { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
-      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; fill: #475569; }
-      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; }
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text {font-family:"Patrick Hand";font-size:18px;font-weight:400;color:#24201C;fill:currentColor}
+      .title,.heading,.bold,.result {stroke:currentColor;stroke-width:.5px;paint-order:stroke;stroke-linejoin:round}
+      .title {font-size:29px;stroke-width:.9px}
+      .heading {font-size:22px}
+      .result {font-size:24px}
+      .soft {color:#61574D}
+      .note {font-size:17px;color:#61574D}
+      .orange {color:#A84A17}
+      .pine {color:#24634A}
+      .ink {stroke:#24201C;stroke-width:2.35;stroke-linejoin:round;stroke-linecap:round;fill:none}
+      .sand {fill:#E8CDAD}
+      .paint {filter:url(#wash);opacity:.86}
     </style>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#006cac"/>
-    </marker>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
-    </marker>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .66" numOctaves="3" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .34  0 0 0 0 .30  .11 0 0 0 -.049"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .085" numOctaves="4" seed="2" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".46" result="edge"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .53 0 0 0 .68"/>
+      <feComposite in="edge" operator="in"/>
+    </filter>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" seed="19" result="tooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="tooth" scale=".89" xChannelSelector="G" yChannelSelector="B"/>
+    </filter>
   </defs>
+  <rect width="740" height="518" rx="6" fill="#FAF5EC"/>
+  <rect width="740" height="518" rx="6" filter="url(#paper)"/>
+  <g text-anchor="middle">
+    <text x="370" y="40" class="title">Why both gain knobs fail on a 2 cm board</text>
+    <text x="370" y="69" class="soft" style="font-size:19px">Echo and voice enter the same mic. Both knobs scale them together.</text>
+  </g>
 
-  <rect width="760" height="420" rx="10" class="bg"/>
+  <!-- Sound paths into one microphone. Distances are labels on the schematic. -->
+  <g text-anchor="middle">
+    <text x="78" y="113" class="bold">Speaker</text>
+    <text x="78" y="134" class="note">vol 85 (default)</text>
+    <text x="78" y="204" class="bold">My voice</text>
+    <text x="78" y="225" class="note">across the desk</text>
+  </g>
+  <g transform="translate(162 118) rotate(-5)">
+    <path class="paint sand" d="M-20 -9L-10 -9 5 -20 7 21 -10 10 -21 8Z"/>
+    <path class="paint" fill="#DFC9A6" d="M-20 1Q-10 2 6 -7L7 20 -10 9 -20 8Z"/>
+    <g class="ink" filter="url(#pen)">
+      <path d="M-10 -9Q-2 -14 5 -20Q7 -21 7 -18L7 18Q7 22 4 20L-10 9 -18 9Q-21 9 -21 6L-21 -6Q-21 -9 -18 -9Z"/>
+      <path stroke-width="1.7" d="M-10 -9Q-11 1 -10 9"/>
+      <path d="M13 -7Q19 0 13 7M19 -12Q30 -1 19 12"/>
+    </g>
+  </g>
+  <g class="ink" filter="url(#pen)">
+    <path stroke="#E07B1F" stroke-width="2.8" d="M196 118Q230 119 263 136M255 126L264 136 251 137"/>
+    <path stroke-dasharray="6 6" stroke-width="2" d="M142 204C192 201 227 179 263 155"/>
+    <path stroke-width="2" d="M251 156Q258 156 264 154L260 165"/>
+  </g>
+  <text x="229" y="110" text-anchor="middle" class="orange bold">2 cm</text>
+  <text x="193" y="222" text-anchor="middle" class="bold" transform="rotate(-11 193 222)">40 cm (20×)</text>
 
-  <!-- Header -->
-  <text x="24" y="30" class="title">Why both gain knobs fail on a 2 cm board</text>
-  <text x="24" y="48" class="sub">Echo and voice enter the same microphone, so analog gain and digital makeup scale them together.</text>
+  <g transform="translate(292 138) rotate(3)">
+    <path class="paint sand" d="M-20 27Q-18 23 3 24Q30 24 20 31Q-6 35 -21 30Z"/>
+    <path class="paint sand" d="M-11 -18C-12 -32 12 -32 12 -18L11 2C11 15 -10 14 -11 2Z"/>
+    <path class="paint" fill="#DFC9A6" d="M-9 4Q5 6 6 -24Q13 -23 11 -12L11 2Q4 18 -9 4Z"/>
+    <g class="ink" filter="url(#pen)">
+      <path d="M-11 -17C-11 -31 11 -32 11 -17L11 0C11 15 -11 15 -11 0Z"/>
+      <path d="M-17 -3C-18 24 17 24 17 -3M0 17L0 27M-10 27Q0 26 10 27"/>
+      <path stroke-width="1.8" d="M-10 -16L-4 -16M-11 -10L-5 -10M-11 -4L-4 -4M5 -16L11 -16M5 -10L11 -10M5 -4L10 -4"/>
+    </g>
+  </g>
 
-  <!-- TOP PANEL: PHYSICAL GEOMETRY & SHARED GAIN CHAIN -->
-  <rect x="24" y="64" width="712" height="156" rx="8" class="panel"/>
-  <text x="38" y="86" class="sec">The physical ratio problem</text>
-  <text x="722" y="86" text-anchor="end" class="mono-sm" style="fill:#b91c1c;font-weight:700">Default 30 dB mic: echo is +8.8 dB louder than AEC ref</text>
+  <!-- Analog gain, shallow AEC and digital makeup, in signal order. -->
+  <g class="ink" filter="url(#pen)">
+    <path d="M319 140Q338 139 357 140M349 134L358 140 349 146"/>
+    <path d="M448 140Q467 141 484 140M476 134L485 140 476 146"/>
+    <path d="M575 140Q591 139 609 140M601 134L610 140 601 146"/>
+  </g>
+  <g id="knob" transform="translate(403 138)">
+    <path fill="#E07B1F" class="paint" d="M-24 0C-23 -32 23 -33 24 -1C26 30 -21 36 -24 0"/>
+    <path fill="#E07B1F" class="paint" d="M-18 11Q5 22 19 -15C35 13 6 36 -18 19Z"/>
+    <g class="ink" filter="url(#pen)">
+      <path d="M-23 0C-24 -31 22 -32 23 -1C25 29 -21 33 -23 0Z"/>
+      <path stroke-width="2" d="M-30 13L-34 15M-32 -2L-37 -2M-28 -16L-32 -19M-17 -27L-19 -31M-1 -32L-1 -37M15 -28L18 -32M27 -17L31 -20M32 -3L37 -4M30 12L34 14"/>
+      <path stroke-width="3.4" d="M-4 -2L-17 -8"/>
+    </g>
+  </g>
+  <use href="#knob" transform="translate(1058 0) scale(-1 1)"/>
+  <g transform="translate(530 140) rotate(-2)">
+    <path class="sand paint" d="M-33 -27L34 -28 33 26 -35 27Z"/>
+    <path class="ink" filter="url(#pen)" d="M-34 -24Q-34 -27 -30 -27Q-1 -26 31 -27Q34 -27 34 -24L34 23Q34 26 30 26Q-1 27 -31 26Q-34 26 -34 23Z"/>
+    <text text-anchor="middle" y="-3" class="bold">AEC</text>
+    <text text-anchor="middle" y="17" class="note">shallow</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="292" y="190" class="bold">Mic</text>
+    <text x="292" y="211" class="note">echo + voice</text>
+    <text x="403" y="190" class="bold">Analog gain</text>
+    <text x="380" y="211" class="orange" text-anchor="end">30</text>
+    <path class="ink" style="stroke:#A84A17;stroke-width:1.8" d="M386 205Q395 204 402 205M397 201L403 205 397 209"/>
+    <text x="410" y="211" class="orange" text-anchor="start">18 dB</text>
+    <text x="655" y="190" class="bold">Makeup gain</text>
+    <text x="655" y="211" class="orange">+12 dB digital</text>
+    <path class="ink" style="stroke:#E07B1F;stroke-width:2" filter="url(#pen)" d="M403 221Q402 232 412 232C456 233 515 229 529 239C540 229 603 233 645 232Q656 232 655 221"/>
+    <text x="529" y="259" class="bold orange">Same echo-to-voice ratio</text>
+  </g>
+  <!-- Measured probes and the working gate. -->
+  <g transform="translate(0 12)">
+  <g class="paint" transform="translate(0 3)">
+    <path fill="#E07B1F" d="M26 299Q96 294 205 297L200 303Q109 301 27 305Z"/>
+    <path fill="#24634A" d="M425 298Q548 294 696 297L693 303Q572 301 424 305Z"/>
+  </g>
+  <text x="28" y="288" class="heading">Gain tests at vol 85</text>
+  <text x="28" y="334" class="bold">30 dB mic</text>
+  <text x="28" y="355" class="note">(default)</text>
+  <text x="131" y="334">pk 25,355 · echo +8.8 dB vs AEC ref</text>
+  <text x="131" y="356" class="orange">AEC fails. The assistant talks to itself.</text>
 
-  <!-- Speaker box -->
-  <rect x="38" y="102" width="120" height="42" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="98" y="120" text-anchor="middle" class="mono" style="font-weight:700;fill:#991b1b">Speaker</text>
-  <text x="98" y="135" text-anchor="middle" class="mono-sm" fill="#b91c1c">vol 85 (default)</text>
+  <text x="28" y="395" class="bold">18 dB mic</text>
+  <text x="131" y="395">echo -3.2 dB vs AEC ref · 0 user lines</text>
+  <text x="131" y="417" class="orange">Echo gone, my voice buried too.</text>
 
-  <!-- Talker box -->
-  <rect x="38" y="160" width="120" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="98" y="178" text-anchor="middle" class="mono" style="font-weight:700;fill:#1d4ed8">My voice</text>
-  <text x="98" y="193" text-anchor="middle" class="mono-sm" fill="#1e40af">across the desk</text>
+  <text x="28" y="456" class="bold">+12 dB post</text>
+  <text x="131" y="456">Voice and echo return, with clipping.</text>
+  <text x="131" y="478" class="orange">vol 85</text>
+  <path class="ink" style="stroke:#A84A17;stroke-width:1.8" d="M177 472Q185 471 193 472M188 468L194 472 188 476"/>
+  <text x="200" y="478" class="orange">60 (-12.5 dB) · still echoed</text>
 
-  <!-- Distance arrows to Mic -->
-  <line x1="158" y1="123" x2="262" y2="144" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
-  <rect x="176" y="104" width="66" height="19" rx="4" fill="#fee2e2"/>
-  <text x="209" y="117" text-anchor="middle" class="badge" fill="#b91c1c">2 cm</text>
-
-  <line x1="158" y1="181" x2="262" y2="160" stroke="#006cac" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
-  <rect x="174" y="182" width="72" height="19" rx="4" fill="#dbeafe"/>
-  <text x="210" y="195" text-anchor="middle" class="badge" fill="#006cac">40 cm (20x)</text>
-
-  <!-- Shared Mic + Gain + AEC + Makeup pipeline -->
-  <rect x="270" y="124" width="84" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="312" y="147" text-anchor="middle" class="mono" style="font-weight:700">Mic</text>
-  <text x="312" y="162" text-anchor="middle" class="mono-sm">echo + voice</text>
-
-  <line x1="354" y1="151" x2="378" y2="151" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
-
-  <rect x="386" y="124" width="98" height="54" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="435" y="146" text-anchor="middle" class="mono" style="font-weight:700;fill:#991b1b">Analog gain</text>
-  <text x="435" y="161" text-anchor="middle" class="mono-sm" fill="#b91c1c">30 -> 18 dB</text>
-
-  <line x1="484" y1="151" x2="508" y2="151" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
-
-  <rect x="516" y="124" width="74" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="553" y="146" text-anchor="middle" class="mono" style="font-weight:700">AEC</text>
-  <text x="553" y="161" text-anchor="middle" class="mono-sm">shallow</text>
-
-  <line x1="590" y1="151" x2="614" y2="151" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
-
-  <rect x="622" y="124" width="100" height="54" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="672" y="146" text-anchor="middle" class="mono" style="font-weight:700;fill:#991b1b">Makeup gain</text>
-  <text x="672" y="161" text-anchor="middle" class="mono-sm" fill="#b91c1c">+12 dB digital</text>
-
-  <!-- Bracket showing both knobs scale echo & voice equally -->
-  <path d="M 435 184 L 435 198 L 672 198 L 672 184" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="444" y="189" width="220" height="18" rx="4" fill="#fee2e2"/>
-  <text x="554" y="201" text-anchor="middle" class="badge" fill="#991b1b">scale both together: same ratio</text>
-
-  <!-- BOTTOM LEFT: GAIN KNOBS (FAILED) -->
-  <rect x="24" y="234" width="346" height="162" rx="8" class="panel-bad"/>
-  <rect x="38" y="248" width="90" height="20" rx="4" fill="#fee2e2"/>
-  <text x="83" y="262" text-anchor="middle" class="badge" fill="#b91c1c">WRONG KNOBS</text>
-  <text x="138" y="262" class="sec">Measured probe results (vol 85)</text>
-
-  <text x="38" y="290" class="mono" style="font-weight:700">30 dB mic</text>
-  <text x="122" y="290" class="mono-sm">pk 25,355 · echo +8.8 dB over ref</text>
-  <text x="122" y="303" class="mono-sm" fill="#b91c1c">-> AEC fails; assistant talks to itself</text>
-
-  <text x="38" y="328" class="mono" style="font-weight:700">18 dB mic</text>
-  <text x="122" y="328" class="mono-sm">echo -3.2 dB vs ref · 0 user lines</text>
-  <text x="122" y="341" class="mono-sm" fill="#b91c1c">-> echo gone, my voice buried too</text>
-
-  <text x="38" y="366" class="mono" style="font-weight:700">+12 dB post</text>
-  <text x="122" y="366" class="mono-sm">voice returns, echo returns + clips</text>
-  <text x="122" y="379" class="mono-sm" fill="#b91c1c">-> vol 85->60 (-12.5 dB): still echoed</text>
-
-  <!-- BOTTOM RIGHT: ECHO GATE (WORKED) -->
-  <rect x="390" y="234" width="346" height="162" rx="8" class="panel-good"/>
-  <rect x="404" y="248" width="84" height="20" rx="4" fill="#dcfce7"/>
-  <text x="446" y="262" text-anchor="middle" class="badge" fill="#15803d">WHAT WORKED</text>
-  <text x="498" y="262" class="sec">Stop listening during playback</text>
-
-  <rect x="404" y="280" width="318" height="44" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
-  <text x="416" y="298" class="mono" style="font-weight:700;fill:#166534">Hard-mute echo gate (playout clock)</text>
-  <text x="416" y="314" class="mono-sm" fill="#15803d">Assistant audible -> mic peak = 0 (101/101 shut)</text>
-
-  <rect x="404" y="336" width="318" height="46" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-  <text x="416" y="354" class="mono" style="font-weight:700;fill:#1e293b">Final edge tuning (while gate opens)</text>
-  <text x="416" y="370" class="mono-sm">24 dB mic · +6 dB makeup · speaker vol 90</text>
+  <g text-anchor="middle">
+    <text x="563" y="288" class="heading pine">Mute the mic during playback</text>
+    <text x="563" y="334" class="bold">Hard-mute echo gate (playout clock)</text>
+    <text x="563" y="359" class="soft">While the assistant is audible</text>
+    <path class="ink" style="stroke:#24634A;stroke-width:2" filter="url(#pen)" d="M632 377C600 361 471 363 473 400C475 439 659 438 654 397Q652 384 628 378"/>
+    <text x="563" y="396" class="result pine">mic peak = 0</text>
+    <text x="563" y="417" class="pine bold">101/101 shut</text>
+    <text x="563" y="456" class="bold">Final edge tuning as the gate opens</text>
+    <text x="563" y="478" class="note">24 dB mic · +6 dB makeup · speaker vol 90</text>
+  </g>
+  </g>
 </svg>

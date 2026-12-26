@@ -1,111 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title subtitle">
-  <style>
-    text { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:11px; fill:#0f172a }
-    .mono, .ticks text, .values text, .tags text { font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace }
-    .ticks text { font-size:10.5px; fill:#64748b }
-    .values text { font-size:11px; font-weight:700 }
-    .labels text { font-size:11.5px; font-weight:650 }
-    .details text { font-size:10.5px; fill:#475569 }
-    .tags text { font-size:10.5px; font-weight:600 }
-    .notes text { font-size:10.5px; font-weight:500 }
-    .red rect { fill:#fee2e2 }
-    .red text, text.red { fill:#b91c1c }
-    .blue rect { fill:#dbeafe }
-    .blue text, text.blue { fill:#006cac }
-    .green rect { fill:#dcfce7 }
-    .green text, text.green { fill:#15803d }
-    .grey rect { fill:#e2e8f0 }
-    .grey text, text.grey { fill:#475569 }
-  </style>
-  <rect width="760" height="420" rx="10" fill="#fafafa"/>
-  <text id="title" x="20" y="27" style="font-size:14px;font-weight:700">The rewrite rollercoaster (58 real queries, hybrid mode)</text>
-  <text id="subtitle" x="20" y="47" style="font-size:11.5px;fill:#475569">Every clever tweak dropped Recall@1 before chunk-level RRF and embeddinggemma recovered it 9.4x faster.</text>
-
-  <rect x="16.5" y="64.5" width="727" height="339" rx="8" fill="#fff" stroke="#e2e8f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="495" viewBox="0 0 740 495" role="img" aria-label="The rewrite rollercoaster. Hybrid Recall@1 on 58 real queries fell from 0.879 at baseline to 0.776 after cleanup and 0.569 with session-level fusion. Chunk-level RRF brought it back to 0.845, and the embeddinggemma default reached 0.862 at 1.29s p50, 9.4x faster than the 12.1s baseline.">
+  <defs>
+    <style>
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text {font-family:"Patrick Hand"; font-size:19px; font-weight:400; color:#24201C; fill:currentColor}
+      .title,.value,.version,.bold {stroke:currentColor; stroke-width:.5px; paint-order:stroke; stroke-linejoin:round}
+      .title {font-size:29px; stroke-width:.9px}
+      .note {font-size:18px; color:#61574D}
+      .tick {font-size:16px; color:#61574D; text-anchor:end}
+      .value {font-size:23px}
+      .version {font-size:21px}
+      .detail {font-size:17px; color:#61574D}
+      .pine {color:#24634A}
+      .orange {color:#A84A17}
+      .ink {stroke:#24201C; stroke-width:2.35; stroke-linejoin:round; stroke-linecap:round; fill:none}
+      .paint {opacity:.86; filter:url(#wash)}
+    </style>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .66" numOctaves="3" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .34  0 0 0 0 .30  .11 0 0 0 -.049"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .085" numOctaves="4" seed="2" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".46" result="edge"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .53 0 0 0 .68"/>
+      <feComposite in="edge" operator="in"/>
+    </filter>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" seed="19" result="tooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="tooth" scale=".89" xChannelSelector="G" yChannelSelector="B"/>
+    </filter>
+  </defs>
+  <rect width="740" height="495" rx="6" fill="#FAF5EC"/>
+  <rect width="740" height="495" rx="6" filter="url(#paper)"/>
   <g text-anchor="middle">
-    <text transform="translate(38 206.5) rotate(-90)" style="font-weight:600;fill:#475569">Hybrid Recall@1</text>
-    <g class="ticks" text-anchor="end">
-      <text x="81" y="98">0.90</text>
-      <text x="81" y="154">0.80</text>
-      <text x="81" y="210">0.70</text>
-      <text x="81" y="266">0.60</text>
-      <text x="81" y="322">0.50</text>
-    </g>
-    <path stroke="#e2e8f0" d="M91 94.5H725 M91 150.5H725 M91 206.5H725 M91 262.5H725 M91 318.5H725"/>
-    <path stroke="#94a3b8" stroke-dasharray="5 4" d="M91 106.26H725"/>
-    <rect x="303" y="96.5" width="194" height="18" fill="white"/>
-    <text x="400" y="110" class="mono" style="font-size:10.5px;fill:#64748b">old baseline (0.879 @ 12.1s)</text>
+    <text x="370" y="40" class="title">The rewrite rollercoaster (58 real queries, hybrid mode)</text>
+    <text x="370" y="69" class="note">Every clever tweak dropped Recall@1 before chunk-level RRF and embeddinggemma recovered it 9.4x faster.</text>
+    <text transform="translate(24 261) rotate(-90)" class="bold">Hybrid Recall@1</text>
+  </g>
 
-    <!-- Recall maps to y = 318.5 - (recall - 0.50) * 560. -->
-    <g fill="none" stroke-width="1" stroke-opacity=".65">
-      <path stroke="#b91c1c" d="M268 163.94V215 M400 279.86V182"/>
-      <path stroke="#006cac" d="M532 125.3V215"/>
-      <path stroke="#15803d" d="M664 115.78V215"/>
+  <!-- y = 397 - 680 * (Hybrid Recall@1 - 0.50). Versions are 130 px apart. -->
+  <g class="ink" filter="url(#pen)">
+    <path stroke-width="2" d="M76 124Q75 163 76 193T76 261Q75 291 76 329T76 397M72 125H81M72 193H80M72 261H81M72 329H80"/>
+    <path d="M72 397Q110 396.4 151 397T226 397Q278 396 322 397T400 397Q472 396.4 524 397T613 397Q666 396.4 715 397"/>
+    <path stroke-width="1.7" d="M128 397v5M258 397v5M388 397v5M518 397v5M648 397v5"/>
+    <path stroke="#61574D" opacity=".75" stroke-width="1.5" stroke-dasharray="6 6" d="M77 139.28H715"/>
+  </g>
+  <g>
+    <text x="64" y="130" class="tick">0.90</text>
+    <text x="64" y="198" class="tick">0.80</text>
+    <text x="64" y="266" class="tick">0.70</text>
+    <text x="64" y="334" class="tick">0.60</text>
+    <text x="64" y="402" class="tick">0.50</text>
+    <text x="388" y="126" text-anchor="middle" class="note">old baseline (0.879 @ 12.1s)</text>
+  </g>
+
+  <g class="paint">
+    <path fill="#E07B1F" opacity=".66" d="M129 135Q160 152 187 166L261 205Q290 239 322 272T392 347L385 355Q344 311 315 280L255 213Q190 181 126 143Z"/>
+    <path fill="#24634A" opacity=".67" d="M384 348Q423 289 447 257L515 158Q553 155 600 151L650 146 648 156Q584 160 521 167L482 223Q427 305 391 353Z"/>
+  </g>
+  <g class="ink" filter="url(#pen)">
+    <path id="recall" stroke-width="2.65" d="M128 139.28Q159 155.5 194 174.84T258 209.32Q288 242.4 323 279.7T388 350.08Q418 307.6 453 256.24T518 162.4Q551 158.8 583 156.62T648 150.84"/>
+  </g>
+  <g stroke="#24201C" stroke-width="2.35" filter="url(#pen)">
+    <circle cx="128" cy="139.28" r="7.2" fill="#E8CDAD"/>
+    <circle cx="258" cy="209.32" r="7.2" fill="#E07B1F"/>
+    <circle cx="388" cy="350.08" r="7.2" fill="#E07B1F"/>
+    <circle cx="518" cy="162.4" r="7.2" fill="#24634A"/>
+    <circle cx="648" cy="150.84" r="7.2" fill="#24634A"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="value" x="128" y="174">0.879</text>
+    <text class="value orange" x="264" y="191">0.776</text>
+    <text class="value orange" x="388" y="381">0.569</text>
+    <text class="value pine" x="539" y="197">0.845</text>
+    <text class="value pine" x="648" y="185">0.862</text>
+  </g>
+
+  <!-- The coaster rides the drop into session-level fusion. -->
+  <g transform="translate(320 276.45) rotate(47.276)">
+    <g class="ink" filter="url(#pen)">
+      <path stroke-width="1.9" d="M-24 -17L-38 -16M-29 -10L-34 -10M-23 -25L-32 -26"/>
+      <path fill="#E8CDAD" d="M-10 -21Q-11 -34 -3 -35Q7 -36 10 -21Z"/>
+      <path d="M-7 -29Q-16 -33 -17 -43M5 -30Q13 -35 14 -43"/>
+      <path fill="#FAF5EC" d="M-10 -40C-10 -53 9 -53 9 -40C9 -29 -9 -27 -10 -40Z"/>
+      <path stroke-width="2.6" d="M-2 -42v.8M4 -42v.8"/>
+      <ellipse cx="1.5" cy="-36.9" rx="1.55" ry="2" fill="#24201C" stroke-width="1.2"/>
+      <path fill="#FAF5EC" d="M-20 -24Q-2 -23 20 -24Q20 -16 15 -9L-16 -9Z"/>
+      <path stroke="none" fill="#E07B1F" class="paint" d="M-20 -24Q3 -23 20 -24Q20 -16 15 -9L-16 -9Z"/>
+      <path d="M-20 -24Q-2 -23 20 -24Q20 -16 15 -9L-16 -9Z"/>
+      <path stroke-width="1.5" d="M-18 -19Q2 -18 19 -19"/>
+      <circle cx="-10.5" cy="-5.4" r="4.2" fill="#DFC9A6"/>
+      <circle cx="10" cy="-5.4" r="4.2" fill="#DFC9A6"/>
     </g>
-    <path d="M136 106.26L268 163.94 400 279.86 532 125.3 664 115.78" stroke="#006cac" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
-    <g stroke="white" stroke-width="2">
-      <circle cx="136" cy="106.26" r="5.5" fill="#64748b"/>
-      <circle cx="268" cy="163.94" r="5.5" fill="#b91c1c"/>
-      <circle cx="400" cy="279.86" r="5.5" fill="#b91c1c"/>
-      <circle cx="532" cy="125.3" r="5.5" fill="#006cac"/>
-      <circle cx="664" cy="115.78" r="5.5" fill="#15803d"/>
+  </g>
+
+  <g class="ink" filter="url(#pen)" style="stroke-width:1.9">
+    <path d="M182 260Q189 222 242 212M230 206Q237 209 243 212L234 222"/>
+    <path d="M395 239Q401 282 387 325M383 313L387 326Q392 322 397 317"/>
+    <path stroke="#24634A" d="M544 260Q558 232 536 208M537 220L535 207L547 211"/>
+    <path stroke="#24634A" d="M666 224Q671 212 657 197M658 209L656 196L668 200"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="orange" style="font-size:18px" x="198" y="286">Deleted compaction summaries</text>
+    <text class="orange" style="font-size:18px" x="198" y="309">+ stamped Day-1 title headers</text>
+    <text class="orange" x="388" y="176">Session-level fusion</text>
+    <text class="orange" x="388" y="198">collisions + mega-session</text>
+    <text class="orange" x="388" y="220">length bonus</text>
+    <text class="bold pine" x="521" y="285">1.000 R@5</text>
+    <text class="note" x="521" y="307">(58/58)</text>
+  </g>
+
+  <!-- Stopwatch for the change in median latency. -->
+  <g transform="translate(649 262) rotate(9)">
+    <path fill="#E8CDAD" class="paint" d="M-30 24Q-15 19 23 20Q35 23 23 26Q-13 30 -30 24"/>
+    <g class="ink" filter="url(#pen)">
+      <path stroke-width="2" d="M-28 -6L-41 -5M-29 1L-48 3M-26 10L-37 11"/>
+      <path fill="#DFC9A6" d="M-3 -20V-26H-6V-30H6V-26H3V-20M12 -17L16 -23L21 -19L17 -14"/>
+      <path fill="#FAF5EC" d="M-21 1C-22 -27 21 -29 21 0C22 29 -20 29 -21 1Z"/>
+      <path class="paint" fill="#24634A" stroke="none" d="M0 0L-1 -17Q11 -18 15 -9Z"/>
+      <path stroke-width="1.6" d="M0 -17V-14M17 0H14M0 17V14M-17 0H-14"/>
+      <path d="M-3 2L13 -9"/>
+      <circle r="1.7" fill="#24201C"/>
     </g>
-    <g class="values">
-      <text x="136" y="128" class="grey">0.879</text>
-      <text x="297" y="168" class="red">0.776</text>
-      <text x="400" y="301" class="red">0.569</text>
-      <text x="561" y="140" class="blue">0.845</text>
-      <text x="693" y="130" class="green">0.862</text>
-    </g>
-    <g class="notes">
-      <g class="red">
-        <rect x="122" y="215" width="184" height="38" rx="5"/>
-        <text x="214" y="231">Deleted compaction summaries<tspan x="214" dy="14">+ stamped Day-1 title headers</tspan></text>
-        <rect x="325" y="126" width="150" height="56" rx="5"/>
-        <text x="400" y="143">Session-level fusion<tspan x="400" dy="14">collisions + mega-session</tspan><tspan x="400" dy="14">length bonus</tspan></text>
-      </g>
-      <g class="blue">
-        <rect x="471" y="215" width="122" height="38" rx="5"/>
-        <text class="mono" x="532" y="238">1.000 R@5 (58/58)</text>
-      </g>
-      <g class="green">
-        <rect x="602" y="215" width="124" height="38" rx="5"/>
-        <text x="664" y="231"><tspan class="mono">300M, 508 MB DB,</tspan><tspan x="664" dy="14"><tspan class="mono">9.4x</tspan> faster, Default</tspan></text>
-      </g>
-    </g>
-    <g class="labels">
-      <text x="136" y="339">Baseline v0</text>
-      <text x="268" y="339">v1 Cleanup</text>
-      <text x="400" y="339">v5 Fusion</text>
-      <text x="532" y="339">v6 Chunk RRF</text>
-      <text x="664" y="339">v0.4 Default</text>
-    </g>
-    <g class="details">
-      <text class="mono" x="136" y="356">qwen3:0.6b</text>
-      <text x="268" y="356">hygiene bugs</text>
-      <text x="400" y="356">session-level</text>
-      <text class="mono" x="532" y="356">qwen3:0.6b</text>
-      <text class="mono" x="664" y="356">embeddinggemma</text>
-    </g>
-    <g class="tags">
-      <g class="grey">
-        <rect x="97" y="366" width="78" height="20" rx="4"/>
-        <text x="136" y="380">12.1s p50</text>
-      </g>
-      <g class="red">
-        <rect x="229" y="366" width="78" height="20" rx="4"/>
-        <text x="268" y="380">1.61s p50</text>
-        <rect x="361" y="366" width="78" height="20" rx="4"/>
-        <text x="400" y="380">1.51s p50</text>
-      </g>
-      <g class="blue">
-        <rect x="493" y="366" width="78" height="20" rx="4"/>
-        <text x="532" y="380">1.36s p50</text>
-      </g>
-      <g class="green">
-        <rect x="625" y="366" width="78" height="20" rx="4"/>
-        <text x="664" y="380">1.29s p50</text>
-      </g>
-    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="648" y="315" class="value pine">9.4x faster</text>
+    <text x="648" y="338" class="note">300M, 508 MB DB</text>
+    <text x="128" y="426" class="version">Baseline v0</text>
+    <text x="258" y="426" class="version">v1 Cleanup</text>
+    <text x="388" y="426" class="version">v5 Fusion</text>
+    <text x="518" y="426" class="version">v6 Chunk RRF</text>
+    <text x="648" y="426" class="version">v0.4 Default</text>
+    <text x="128" y="448" class="detail">qwen3:0.6b</text>
+    <text x="258" y="448" class="detail">hygiene bugs</text>
+    <text x="388" y="448" class="detail">session-level</text>
+    <text x="518" y="448" class="detail">qwen3:0.6b</text>
+    <text x="648" y="448" class="detail">embeddinggemma</text>
+    <text x="128" y="474" class="bold">12.1s p50</text>
+    <text x="258" y="474" class="bold">1.61s p50</text>
+    <text x="388" y="474" class="bold">1.51s p50</text>
+    <text x="518" y="474" class="bold">1.36s p50</text>
+    <text x="648" y="474" class="bold pine">1.29s p50</text>
   </g>
 </svg>

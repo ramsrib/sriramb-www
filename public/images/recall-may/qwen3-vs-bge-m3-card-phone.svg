@@ -1,98 +1,179 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="bge-m3 vs qwen3-embedding:0.6b on 22 private queries. Qwen3 ranks the right session first more often, ties at recall@5 and @10, uses about half the disk and indexes about twice as slowly.">
-<style>
-text {font:12px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#334155}
-.m,.axis,.tag {font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-.title,.section {font-weight:700;fill:#0f172a;font-size:14px}
-.title {font-size:16px}
-.b,.blue,.tag {font-weight:700}
-.blue,.tag {fill:#006cac}
-.axis {fill:#64748b;text-anchor:middle}
-.tag {text-anchor:middle}
-.panel {fill:white;stroke:#e2e8f0;stroke-width:1.25}
-.track {stroke:#e2e8f0;stroke-width:2}
-.gain {stroke:#006cac;stroke-width:3.5}
-</style>
-<rect width="360" height="640" rx="12" fill="#fafafa"/>
-<text x="16" y="24" class="title">bge-m3 vs qwen3-embedding:0.6b</text>
-<text x="16" y="44" style="fill:#475569">Same top-5 shortlist. Qwen3 ranks the right session</text>
-<text x="16" y="60" style="fill:#475569">first more often, uses half the disk and indexes 2x slower.</text>
-<rect x="8" y="72" width="344" height="286" rx="8" class="panel"/>
-<text x="20" y="95" class="section">Retrieval quality</text>
-<circle cx="168" cy="91" r="5" fill="#94a3b8"/>
-<text x="178" y="95" class="m">bge-m3</text>
-<circle cx="249" cy="91" r="5" fill="#006cac"/>
-<text x="259" y="95" class="m blue">qwen3:0.6b</text>
-<!-- x = 40 + 560 * (score - 0.50) -->
-<g transform="translate(0 120)">
-<text x="20" class="b">Recall@1 (semantic)</text>
-<text x="158" class="m">0.73</text><text x="214" class="m blue">0.82</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
-<text x="304" class="tag">+0.09</text>
-<path d="M40 15H320" class="track"/><path d="M168.8 15H219.2" class="gain"/>
-<circle cx="168.8" cy="15" r="5" fill="#94a3b8"/><circle cx="219.2" cy="15" r="5" fill="#006cac"/>
-</g>
-<g transform="translate(0 158)">
-<text x="20" class="b">MRR (semantic)</text>
-<text x="158" class="m">0.793</text><text x="214" class="m blue">0.869</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
-<text x="304" class="tag">+0.076</text>
-<path d="M40 15H320" class="track"/><path d="M204.08 15H246.64" class="gain"/>
-<circle cx="204.08" cy="15" r="5" fill="#94a3b8"/><circle cx="246.64" cy="15" r="5" fill="#006cac"/>
-</g>
-<g transform="translate(0 196)">
-<text x="20" class="b">Recall@1 (hybrid)</text>
-<text x="158" class="m">0.73</text><text x="214" class="m blue">0.77</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
-<text x="304" class="tag">+0.04</text>
-<path d="M40 15H320" class="track"/><path d="M168.8 15H191.2" class="gain"/>
-<circle cx="168.8" cy="15" r="5" fill="#94a3b8"/><circle cx="191.2" cy="15" r="5" fill="#006cac"/>
-</g>
-<g transform="translate(0 234)">
-<text x="20" class="b">MRR (hybrid)</text>
-<text x="158" class="m">0.808</text><text x="214" class="m blue">0.825</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
-<text x="304" class="tag">+0.017</text>
-<path d="M40 15H320" class="track"/><path d="M212.48 15H222" class="gain"/>
-<circle cx="212.48" cy="15" r="4" fill="#94a3b8"/><circle cx="222" cy="15" r="4" fill="#006cac"/>
-</g>
-<g transform="translate(0 272)">
-<text x="20">Recall@5 (both)</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#f1f5f9"/>
-<text x="304" class="axis">0.91 tie</text>
-<path d="M40 15H320" class="track"/>
-<circle cx="269.6" cy="15" r="6" fill="#94a3b8"/><circle cx="269.6" cy="15" r="3.5" fill="#006cac"/>
-</g>
-<g transform="translate(0 310)">
-<text x="20">Recall@10 (both)</text>
-<rect x="268" y="-14" width="72" height="20" rx="4" fill="#f1f5f9"/>
-<text x="304" class="axis">0.95 tie</text>
-<path d="M40 15H320" class="track"/>
-<circle cx="292" cy="15" r="6" fill="#94a3b8"/><circle cx="292" cy="15" r="3.5" fill="#006cac"/>
-</g>
-<path stroke="#cbd5e1" d="M40 132v6m0 32v6m0 32v6m0 32v6m0 32v6m0 32v6 M320 132v6m0 32v6m0 32v6m0 32v6m0 32v6m0 32v6"/>
-<g transform="translate(0 346)">
-<text x="40" class="axis">0.50</text><text x="96" class="axis">0.60</text><text x="152" class="axis">0.70</text><text x="208" class="axis">0.80</text><text x="264" class="axis">0.90</text><text x="320" class="axis">1.00</text>
-</g>
-<rect x="8" y="366" width="344" height="224" rx="8" class="panel"/>
-<text x="20" y="387" class="section">Local cost</text>
-<text x="340" y="387" text-anchor="end" class="m">Both 1024-dim float32</text>
-<rect x="18" y="395" width="324" height="55" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="28" y="410" class="b">Index throughput (Mac)</text>
-<text x="332" y="410" text-anchor="end" class="m b" style="fill:#b45309">~2x slower</text>
-<text x="28" y="426" class="m">bge-m3: ~9.7/s</text><text x="184" y="426" class="m">qwen3: ~4.9/s</text>
-<text x="28" y="442" class="m" style="fill:#64748b">~21 min full re-index (~11k chunks)</text>
-<rect x="18" y="455" width="324" height="39" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="28" y="470" class="b">Query latency (p50)</text>
-<text x="332" y="470" text-anchor="end" class="m b" style="fill:#475569">comparable</text>
-<text x="28" y="486" class="m">bge-m3: 250-300 ms</text><text x="184" y="486" class="m">qwen3: 240-275 ms</text>
-<rect x="18" y="499" width="324" height="39" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
-<text x="28" y="514" class="b">Model size on disk</text>
-<text x="332" y="514" text-anchor="end" class="m b" style="fill:#15803d">~half</text>
-<text x="28" y="530" class="m">bge-m3: 1.2 GB</text><text x="184" y="530" class="m b" style="fill:#166534">qwen3: 639 MB</text>
-<rect x="18" y="543" width="324" height="39" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
-<text x="28" y="558" class="b">Max context window</text>
-<text x="332" y="558" text-anchor="end" class="m blue">4x</text>
-<text x="28" y="574" class="m">bge-m3: 8,192 tokens</text><text x="184" y="574" class="m blue">qwen3: 32,768 tokens</text>
-<text x="180" y="609" class="axis" style="letter-spacing:-0.35px">2026-05-31 · 22 private queries · ~213 sessions</text>
-<text x="180" y="627" class="axis">Directional, not statistically proven</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="680" viewBox="0 0 360 680" role="img" aria-label="bge-m3 vs qwen3-embedding:0.6b. Same top-5 shortlist. Qwen3 ranks the right session first more often, uses about half the disk and indexes about twice as slowly. Semantic Recall@1 rises from 0.73 to 0.82 (+0.09) and MRR from 0.793 to 0.869 (+0.076). Hybrid Recall@1 rises from 0.73 to 0.77 (+0.04) and MRR from 0.808 to 0.825 (+0.017). Both tie at 0.91 for Recall@5 and 0.95 for Recall@10. Both use 1024-dim float32. Mac indexing is ~9.7/s vs ~4.9/s, ~21 min for a full re-index of ~11k chunks. Query latency (p50) is 250-300 ms vs 240-275 ms. Disk size is 1.2 GB vs 639 MB. Max context is 8,192 vs 32,768 tokens (4x). 2026-05-31, 22 private queries, ~213 sessions. Directional, not statistically proven.">
+  <defs>
+    <style>
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text {font-family:"Patrick Hand";font-size:18px;font-weight:400;color:#24201C;fill:currentColor}
+      .title,.section,.bold,.gain,.loss {stroke:currentColor;stroke-width:.5px;paint-order:stroke;stroke-linejoin:round}
+      .title {font-size:25px;letter-spacing:.65px;stroke-width:.9px}
+      .section {font-size:20px}
+      .note {color:#61574D;font-size:16px}
+      .key {font-size:16px}
+      .gain {color:#24634A}
+      .loss {color:#A84A17}
+      .pen,.track,.join {stroke:#24201C;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;fill:none;filter:url(#ink)}
+      .track {stroke-width:1.45}
+      .join {stroke:#24634A;stroke-width:3.5;filter:url(#linkInk)}
+      .paint {filter:url(#wash)}
+    </style>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".43 .86" numOctaves="3" seed="16"/>
+      <feColorMatrix values="0 0 0 0 .141  0 0 0 0 .125  0 0 0 0 .11  .065 .035 0 0 -.046"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="ink" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .32" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="linkInk" filterUnits="userSpaceOnUse" x="150" y="10" width="120" height="10" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .32" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wash" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".08 .17" numOctaves="4" seed="7" result="pigment"/>
+      <feDisplacementMap in="SourceGraphic" in2="pigment" scale="6" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feGaussianBlur stdDeviation=".52" result="soft"/>
+      <feColorMatrix result="density" in="pigment" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .61 .33 0 0 .42"/>
+      <feComposite in="soft" in2="density" operator="in"/>
+    </filter>
+  
+    <g id="bge">
+      <circle r="5" fill="#E8CDAD"/>
+      <path class="paint" fill="#DFC9A6" d="M-4 -1Q0 1 5 -2Q6 4 0 5Q-5 5 -4 -1Z"/>
+      <circle r="5" class="pen" stroke-width="1.8"/>
+    </g>
+    <g id="qwen">
+      <circle r="5" fill="#24634A"/>
+      <circle r="5" class="pen"/>
+    </g>
+    <g id="tie">
+      <circle r="7" fill="#E8CDAD"/>
+      <circle r="7" class="pen"/>
+      <circle r="3.7" fill="#24634A"/>
+    </g>
+    <g id="ruler">
+      <path class="paint" fill="#E8CDAD" opacity=".62" d="M0 -2Q37 -4 97 -2T211 -3Q261 -1 311 -3L310 3Q249 4 161 2T1 3Z"/>
+      <path class="track" opacity=".76" d="M0 0Q48 -.75 99 0T199 0Q257 -.65 310 0 M0 -4L0 4M62 -2L62 2M124 -2L124 2 M186 -2L186 2M248 -2L248 2M310 -4L310 4"/>
+    </g>
+  </defs>
+  <rect width="360" height="680" rx="6" fill="#FAF5EC"/>
+  <rect width="360" height="680" rx="6" fill="#FAF5EC" filter="url(#paper)"/>
+
+  <text class="title" x="16" y="29">bge-m3 vs qwen3-embedding:0.6b</text>
+  <text x="17" y="56">Same top-5 shortlist. Qwen3 ranks</text>
+  <text x="17" y="77">the right session <tspan class="gain">first</tspan> more often.</text>
+  <path class="paint" fill="#24634A" opacity=".58" d="M130 81Q144 79 161 81L159 84Q141 82 129 85Z"/>
+
+  <!-- A search lens on the first result. -->
+  <g transform="translate(273 39)">
+    <g transform="rotate(-6 27 26)">
+      <g class="paint">
+        <path fill="#DFC9A6" opacity=".5" d="M-3 46Q16 42 49 45L62 50Q43 55 10 51Z"/>
+        <path fill="#E8CDAD" d="M2 8L39 6L39 45L1 45Z"/>
+        <path fill="#DFC9A6" d="M1 26Q9 39 39 29L38 46L2 44Z"/>
+      </g>
+      <path class="pen" d="M1 10Q1 7 4 7L36 6Q39 6 39 9L39 42Q39 45 36 45L4 45Q1 45 1 42Z"/>
+      <path class="pen" style="stroke-width:1.65" d="M7 21h1 M7 28h1 M7 35h1 M13 21h17M13 28l19 -.4 M13 35q6 .4 13 0"/>
+    </g>
+    <path fill="#E8CDAD" d="M40 30L46 24 64 40Q66 47 58 47Z"/>
+    <path class="pen" d="M40 30L46 24 63 39Q67 42 63 46Q60 49 56 45Z M46 35L51 30"/>
+    <circle cx="32" cy="17" r="16" fill="#FAF5EC"/>
+    <circle cx="32" cy="17" r="16" class="pen" style="stroke-width:2.5"/>
+    <path class="paint" fill="#24634A" opacity=".4" d="M19 16L45 13L44 20L20 22Z"/>
+    <path fill="none" stroke="#24634A" stroke-width="3" stroke-linecap="round" d="M22 17L23 17M29 17Q34 16 41 16"/>
+    <path class="pen" d="M22 12Q23 8 29 6 M51 6L56 2 M54 13L62 11 M54 20L60 22"/>
+  </g>
+
+  <text class="section" style="font-size:19px" x="16" y="111">Retrieval quality</text>
+  <use href="#bge" x="150" y="105"/>
+  <text class="key" x="160" y="110">bge-m3</text>
+  <use href="#qwen" x="219" y="105"/>
+  <text class="key gain" x="229" y="110">qwen3:0.6b</text>
+  <text class="key bold" x="320" y="110" text-anchor="middle">Gain</text>
+
+  <!-- Point centers: x = 25 + 620 * (score - 0.50). -->
+  <g transform="translate(0 137)">
+    <text x="17" class="bold">Recall@1 (semantic)</text>
+    <g text-anchor="middle">
+      <text x="178">0.73</text><text x="250" class="gain">0.82</text><text x="320" class="gain">+0.09</text>
+    </g>
+    <use href="#ruler" x="25" y="15"/>
+    <path class="join" d="M167.6 15Q197 14 223.4 15 M167.6 15.5L223.4 14.5"/>
+    <use href="#bge" x="167.6" y="15"/><use href="#qwen" x="223.4" y="15"/>
+  </g>
+  <g transform="translate(0 178)">
+    <text x="17" class="bold">MRR (semantic)</text>
+    <g text-anchor="middle">
+      <text x="178">0.793</text><text x="250" class="gain">0.869</text><text x="320" class="gain">+0.076</text>
+    </g>
+    <use href="#ruler" x="25" y="15"/>
+    <path class="join" d="M206.66 15Q222 15.9 253.78 15 M206.66 14.5L253.78 15.5"/>
+    <use href="#bge" x="206.66" y="15"/><use href="#qwen" x="253.78" y="15"/>
+  </g>
+  <g transform="translate(0 219)">
+    <text x="17" class="bold">Recall@1 (hybrid)</text>
+    <g text-anchor="middle">
+      <text x="178">0.73</text><text x="250" class="gain">0.77</text><text x="320" class="gain">+0.04</text>
+    </g>
+    <use href="#ruler" x="25" y="15"/>
+    <path class="join" d="M167.6 15Q182 14.3 192.4 15 M167.6 15.5L192.4 14.5"/>
+    <use href="#bge" x="167.6" y="15"/><use href="#qwen" x="192.4" y="15"/>
+  </g>
+  <g transform="translate(0 260)">
+    <text x="17" class="bold">MRR (hybrid)</text>
+    <g text-anchor="middle">
+      <text x="178">0.808</text><text x="250" class="gain">0.825</text><text x="320" class="gain">+0.017</text>
+    </g>
+    <use href="#ruler" x="25" y="15"/>
+    <path class="join" d="M215.96 15L226.5 15.5 M215.96 14.5L226.5 15"/>
+    <g transform="translate(215.96 15) scale(.8)"><use href="#bge"/></g>
+    <g transform="translate(226.5 15) scale(.8)"><use href="#qwen"/></g>
+  </g>
+  <g transform="translate(0 301)">
+    <text x="17">Recall@5 (both)</text>
+    <text x="341" text-anchor="end" class="bold">0.91 tie</text>
+    <use href="#ruler" x="25" y="15"/>
+    <use href="#tie" x="279.2" y="15"/>
+  </g>
+  <g transform="translate(0 342)">
+    <text x="17">Recall@10 (both)</text>
+    <text x="341" text-anchor="end" class="bold">0.95 tie</text>
+    <use href="#ruler" x="25" y="15"/>
+    <use href="#tie" x="304" y="15"/>
+  </g>
+  <g text-anchor="middle" transform="translate(0 381)">
+    <text class="note" x="25">0.50</text><text class="note" x="87">0.60</text>
+    <text class="note" x="149">0.70</text><text class="note" x="211">0.80</text>
+    <text class="note" x="273">0.90</text><text class="note" x="335">1.00</text>
+  </g>
+
+  <g transform="translate(0 -8)">
+  <text class="section" x="16" y="415">Local cost</text>
+  <text class="note" x="343" y="414" text-anchor="end">Both 1024-dim float32</text>
+  <path class="paint" fill="#E07B1F" opacity=".35" d="M265 433Q310 429 346 432L344 446Q299 444 266 448Z"/>
+  <text x="17" y="444" class="bold">Index throughput (Mac)</text>
+  <text x="342" y="444" class="loss" text-anchor="end">~2x slower</text>
+  <text x="17" y="465">bge-m3: ~9.7/s</text>
+  <text x="186" y="465">qwen3: <tspan class="loss">~4.9/s</tspan></text>
+  <text x="17" y="485" class="note">~21 min full re-index (~11k chunks)</text>
+
+  <text x="17" y="513" class="bold">Query latency (p50)</text>
+  <text x="342" y="513" text-anchor="end" class="note">comparable</text>
+  <text x="17" y="534">bge-m3: 250-300 ms</text>
+  <text x="186" y="534">qwen3: 240-275 ms</text>
+
+  <text x="17" y="562" class="bold">Model size on disk</text>
+  <path class="paint" fill="#24634A" opacity=".22" d="M301 551L346 549L345 566Q318 564 302 567Z"/>
+  <text x="342" y="562" text-anchor="end" class="gain">~half</text>
+  <text x="17" y="583">bge-m3: 1.2 GB</text>
+  <text x="186" y="583">qwen3: <tspan class="gain">639 MB</tspan></text>
+
+  <text x="17" y="611" class="bold">Max context window</text>
+  <path class="paint" fill="#24634A" opacity=".22" d="M323 599Q331 601 346 598L345 614L324 615Z"/>
+  <text x="342" y="611" class="gain" text-anchor="end">4x</text>
+  <text x="17" y="632">bge-m3: 8,192 tokens</text>
+  <text x="186" y="632">qwen3: <tspan class="gain">32,768 tokens</tspan></text>
+
+  </g>
+  <text class="note" x="180" y="648" text-anchor="middle">2026-05-31 · 22 private queries · ~213 sessions</text>
+  <text class="note" x="180" y="666" text-anchor="middle">Directional, not statistically proven</text>
 </svg>
