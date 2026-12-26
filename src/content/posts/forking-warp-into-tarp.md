@@ -31,7 +31,7 @@ forked it, peeled off the layers I didn't want, and called the result **Tarp**. 
 practical, waterproof, and stripped back.
 
 <figure>
-  <img src="/images/tarp/tarp-social-preview.png" alt="Tarp brand card: A plain, modern terminal. No AI, no cloud, no tracking." />
+  <img src="/images/tarp/tarp-banner.webp" width="1344" height="756" alt="Watercolour banner for Tarp, a plain, modern terminal. A green tarp pitched as a tent has the shape of a prompt's angle bracket, and an orange log beside it is the underscore. Inside, a small orange robot reads by lantern light." />
   <figcaption>Tarp: Warp's terminal engine with the AI product, cloud account, and telemetry peeled off.</figcaption>
 </figure>
 
@@ -71,6 +71,11 @@ The rest of the window got quiet too. The AI menu, Drive menu, Code Review butto
 Drive sidebar, *"Share session"* sign-up popups, and *"Ask Warp AI"* right-click items are
 all gone. Even Settings shrank from 13 tabs (Account, Agents, Cloud, Teams, Referrals,
 Privacy, and more) down to four: **Appearance, Features, Keyboard, About**.
+
+<figure>
+  <img src="/images/tarp/dry-under-the-tarp.webp" width="1500" height="1000" alt="Watercolour of someone in an orange hoodie typing at a desk under a big green tarp, with a small orange robot sipping from a mug beside the laptop. A grey cloud rains pop-up windows, padlocks, bells and sale tags, which bounce off the tarp and pile up outside." />
+  <figcaption>Login walls, bells and pop-ups, all still out there somewhere.</figcaption>
+</figure>
 
 To make it feel like my own workspace instead of a hollowed-out copy of someone else's
 app, I replaced Warp's default theme with **Rainfly**, named after the waterproof tarp
