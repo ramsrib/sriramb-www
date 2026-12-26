@@ -22,6 +22,11 @@ embedding models and two GPU rerankers. I assumed the hard part would be decidin
 
 The hard part was stopping my own upgrades from making search worse.
 
+<figure>
+  <img src="/images/recall-v04/it-forgot-the-wrong-things.webp" width="1536" height="1024" alt="Drawing of a small robot happily sweeping up index cards while a person kneeling at the bin finds the one card that mattered" />
+  <figcaption>It was a very thorough cleanup.</figcaption>
+</figure>
+
 ## Fifty-eight real queries, no grading my own homework
 
 May's test had two big holes. Twenty-two queries is two flips away from noise, and

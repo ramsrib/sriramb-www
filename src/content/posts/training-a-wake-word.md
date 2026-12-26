@@ -22,8 +22,8 @@ By the end of the week, I had a working 57 KB wake word, a pile of humbling numb
 completely different view of why Google Home never lets anyone rename `"Hey Google"`.
 
 <figure>
-  <img src="/images/vapi-ha-voice/ha-voice-pe.png" alt="Home Assistant Voice: Preview Edition hardware puck next to its box" />
-  <figcaption>The Home Assistant Voice: Preview Edition puck. Photo: Home Assistant / Nabu Casa (<a href="https://github.com/home-assistant/home-assistant.io">home-assistant.io</a>), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</figcaption>
+  <img src="/images/vapi-ha-voice/learning-its-name.webp" width="1536" height="1024" alt="Drawing of a person crouching at a tiny school desk, teaching a small white speaker puck its new name, while a little robot points at a sound wave on a chalkboard" />
+  <figcaption>It took three versions to learn two words.</figcaption>
 </figure>
 
 ## The 96% model that barely heard me
