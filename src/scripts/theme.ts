@@ -1,15 +1,15 @@
 const THEME_KEY = "theme";
-const CHOICES = ["system", "light", "dark"] as const;
+const CHOICES = ["system", "light", "dark", "colour"] as const;
 type Choice = (typeof CHOICES)[number];
 
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
 // "system" is whatever the OS uses, and the default. "light" and "dark" stay
-// put whatever the OS does.
+// put whatever the OS does. "colour" is "system" with the pictures in colour.
 function savedChoice(): Choice {
   try {
     const stored = localStorage.getItem(THEME_KEY);
-    return stored === "light" || stored === "dark" ? stored : "system";
+    return CHOICES.find(c => c === stored) ?? "system";
   } catch {
     return "system";
   }
@@ -26,7 +26,7 @@ function persist(): void {
 }
 
 function reflect(): void {
-  const dark = choice === "dark" || (choice === "system" && systemDark.matches);
+  const dark = choice === "dark" || (choice !== "light" && systemDark.matches);
   const root = document.documentElement;
   root.setAttribute("data-theme", dark ? "dark" : "light");
   root.setAttribute("data-theme-choice", choice); // picks the button's icon
@@ -70,5 +70,5 @@ document.addEventListener("astro:before-swap", event => {
   }
 });
 
-// Follow the OS when it switches; reflect() ignores it unless on "system".
+// Follow the OS when it switches; reflect() ignores it on "light" and "dark".
 systemDark.addEventListener("change", reflect);

@@ -101,7 +101,8 @@ main h1 {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The theme button shows the choice in use: system, light or dark. */
+/* The theme button shows the choice in use: system, light,
+ * dark or colour. */
 .theme-icon {
   position: absolute;
   top: 50%;
@@ -112,7 +113,8 @@ main h1 {
 }
 [data-theme-choice="system"] .theme-icon[data-for="system"],
 [data-theme-choice="light"] .theme-icon[data-for="light"],
-[data-theme-choice="dark"] .theme-icon[data-for="dark"] {
+[data-theme-choice="dark"] .theme-icon[data-for="dark"],
+[data-theme-choice="colour"] .theme-icon[data-for="colour"] {
   scale: 1;
 }
 

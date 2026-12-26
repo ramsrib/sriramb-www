@@ -1,6 +1,7 @@
 // Turns every painting and photo in public/images into manga ink: black, white
 // and dots. Each gets a day version and a night one, where the paper goes black
-// and the characters stay lit. New pictures are picked up by themselves.
+// and the characters stay lit. Each also gets a colour pair for the colour theme:
+// the painting itself, on the page's white or black instead of cream. New pictures are picked up by themselves.
 import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import sharp, { type Sharp } from "sharp";
@@ -9,8 +10,21 @@ const WIDTH = 1472; // twice the text column, for sharp screens
 const CELL = 10; // size of a dot, in the same pixels
 const PICTURE = /\/images\/[^"')\s]+?\.(?:webp|png|jpe?g)/;
 
-export const inked = (src: string, time: "day" | "night") =>
-  src.replace("/images/", "/ink/").replace(/\.\w+$/, `.${time}.png`);
+type Time = "day" | "night";
+const LOOKS = ["day", "night", "colour-day", "colour-night"] as const;
+type Look = (typeof LOOKS)[number];
+
+const inked = (src: string, look: Look) =>
+  src
+    .replace("/images/", "/ink/")
+    .replace(
+      /\.\w+$/,
+      `.${look}.${look.startsWith("colour") ? "webp" : "png"}`
+    );
+
+/** Every version of a picture. CSS shows the one for the theme in use. */
+export const looks = (src: string) =>
+  LOOKS.map(look => ({ class: `ink-${look}`, src: inked(src, look) }));
 
 /** The first picture in a post, which becomes its panel. */
 export const coverOf = (body = "") => body.match(PICTURE)?.[0];
@@ -52,7 +66,7 @@ async function tinted(from: string, w: number, h: number) {
   return far;
 }
 
-async function draw(from: string, to: (t: "day" | "night") => string) {
+async function draw(from: string, to: (look: Look) => string) {
   const {
     data: g,
     w,
@@ -66,7 +80,7 @@ async function draw(from: string, to: (t: "day" | "night") => string) {
       .sharpen({ sigma: 1.2 })
   );
   const raw = { raw: { width: w, height: h, channels: 1 as const } };
-  const save = async (d: Buffer, time: "day" | "night") => {
+  const save = async (d: Buffer, time: Time) => {
     mkdirSync(dirname(to(time)), { recursive: true });
     await sharp(d, raw).png({ palette: true, colours: 4 }).toFile(to(time));
   };
@@ -151,6 +165,116 @@ async function draw(from: string, to: (t: "day" | "night") => string) {
     night[i] = Math.round(day[i] * (1 - t) + (255 - day[i]) * t);
   }
   await save(night, "night");
+  await colour(from, to, paper);
+}
+
+const WHITE = 252; // --background in theme.css, by day
+const BLACK = 14; // and by night
+
+/** The painting itself, with its cream paper swapped for the page's. */
+async function colour(from: string, to: (look: Look) => string, paper: Buffer) {
+  const { data: c, info } = await sharp(from)
+    .resize({ width: WIDTH })
+    .flatten({ background: "#fff" })
+    .toColourspace("srgb")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const save = (d: Buffer, look: Look) =>
+    sharp(d, { raw: info }).webp({ quality: 86 }).toFile(to(look));
+
+  // The paper's own colour: the middle value of every bare spot.
+  const counts = [0, 1, 2].map(() => new Uint32Array(256));
+  let bare = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (!paper[i]) continue;
+    bare++;
+    for (let n = 0; n < 3; n++) counts[n][c[i * 3 + n]]++;
+  }
+  // A painting that fills its frame has no paper to swap.
+  if (bare < w * h * 0.08) {
+    await Promise.all([save(c, "colour-day"), save(c, "colour-night")]);
+    return;
+  }
+  const tint = counts.map(count => {
+    let sum = 0;
+    return count.findIndex(v => (sum += v) >= bare / 2);
+  });
+  // The lightest few percent is only the paper's grain, so that goes too.
+  const day = Buffer.alloc(c.length);
+  for (let i = 0; i < c.length; i++)
+    day[i] = Math.round(Math.min(1, c[i] / tint[i % 3] / 0.965) * WHITE);
+  await save(day, "colour-day");
+
+  // Bare paper closed in by the drawing, as under a table, goes dark as well.
+  // Bubbles and pages stay white: past their outline is more bare paper, or they
+  // are full of letters, with the same white on both sides of every line.
+  const dark = Buffer.from(paper);
+  const seen = new Uint8Array(w * h);
+  const white = (i: number) =>
+    !paper[i] && Math.min(day[i * 3], day[i * 3 + 1], day[i * 3 + 2]) > 247;
+  const queue = new Int32Array(w * h);
+  for (let start = 0; start < seen.length; start++) {
+    if (seen[start] || !white(start)) continue;
+    let tail = 0;
+    let outside = 0;
+    let edge = 0;
+    let inner = 0;
+    seen[start] = 1;
+    queue[tail++] = start;
+    for (let head = 0; head < tail; head++) {
+      const i = queue[head];
+      const x = i % w;
+      const y = (i / w) | 0;
+      for (const [dx, dy] of [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+      ]) {
+        if (x + dx < 0 || x + dx >= w || y + dy < 0 || y + dy >= h) continue;
+        const j = i + dx + dy * w;
+        if (white(j)) {
+          if (!seen[j]) {
+            seen[j] = 1;
+            queue[tail++] = j;
+          }
+          continue;
+        }
+        const farX = x + dx * 22;
+        const farY = y + dy * 22;
+        if (farX < 0 || farX >= w || farY < 0 || farY >= h) continue;
+        edge++;
+        if (paper[farX + farY * w]) outside++;
+        if (white(farX + farY * w)) inner++;
+      }
+    }
+    if (
+      tail > w * h * 0.004 &&
+      inner < edge * 0.3 &&
+      outside < (edge - inner) * 0.3
+    )
+      for (let k = 0; k < tail; k++) dark[queue[k]] = 255;
+  }
+
+  const { data: reach } = await gray(
+    sharp(dark, { raw: { width: w, height: h, channels: 1 } }).blur(4.5)
+  );
+  const night = Buffer.alloc(c.length);
+  for (let i = 0; i < w * h; i++) {
+    const v = [0, 1, 2].map(n => day[i * 3 + n] / WHITE);
+    const t = Math.min(1, (reach[i] / 255) * 9);
+    // On black, washes keep their colour and dark lines turn light.
+    const cover = 1 - Math.min(...v);
+    const paint = v.map(x => (cover ? (x - 1 + cover) / cover : 0));
+    const top = Math.max(...paint);
+    for (let n = 0; n < 3; n++) {
+      const lit = (paint[n] * top + 0.94 * (1 - top)) * 255;
+      const onBlack = lit * cover + BLACK * (1 - cover);
+      night[i * 3 + n] = Math.round(day[i * 3 + n] * (1 - t) + onBlack * t);
+    }
+  }
+  await save(night, "colour-night");
 }
 
 /** Astro integration: draws whatever is missing before dev or a build. */
@@ -164,11 +288,11 @@ export const inkPictures = () => ({
       await Promise.all(
         files.map(async f => {
           const from = join("public/images", f);
-          const to = (t: "day" | "night") =>
-            join("public", inked(`/images/${f}`, t));
+          const to = (look: Look) =>
+            join("public", inked(`/images/${f}`, look));
           if (
-            existsSync(to("night")) &&
-            statSync(to("night")).mtimeMs > statSync(from).mtimeMs
+            existsSync(to("colour-night")) &&
+            statSync(to("colour-night")).mtimeMs > statSync(from).mtimeMs
           )
             return;
           await draw(from, to);
@@ -181,18 +305,18 @@ export const inkPictures = () => ({
 type Node = { type: string; value?: string; children?: Node[] };
 
 /**
- * Swaps pictures in posts for their two ink versions; CSS shows the right one.
+ * Swaps pictures in posts for their ink and colour versions; CSS shows the right one.
  */
 export const rehypeInk = () => (tree: Node) => {
   const swap = (html: string) =>
     html.replace(/<img\b[^>]*>/g, tag => {
       const src = tag.match(PICTURE)?.[0];
       if (!src) return tag;
-      return (["day", "night"] as const)
-        .map(t =>
+      return looks(src)
+        .map(look =>
           tag
-            .replace(src, inked(src, t))
-            .replace("<img", `<img class="ink-${t}" loading="lazy"`)
+            .replace(src, look.src)
+            .replace("<img", `<img class="${look.class}" loading="lazy"`)
         )
         .join("");
     });

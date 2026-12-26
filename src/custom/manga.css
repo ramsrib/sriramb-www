@@ -19,11 +19,13 @@ kbd {
 }
 
 /* Day and night drawings */
-.ink-night,
-[data-theme="dark"] .ink-day {
+[class^="ink-"] {
   display: none !important;
 }
-[data-theme="dark"] .ink-night {
+[data-theme="light"]:not([data-theme-choice="colour"]) .ink-day,
+[data-theme="dark"]:not([data-theme-choice="colour"]) .ink-night,
+[data-theme="light"][data-theme-choice="colour"] .ink-colour-day,
+[data-theme="dark"][data-theme-choice="colour"] .ink-colour-night {
   display: block !important;
 }
 .ink-day {
@@ -494,8 +496,8 @@ main h1 {
 .frames {
   display: block;
   aspect-ratio: var(--cat-shape, 1.5);
-  background: url("/ink-art/cat-frames.png") calc(var(--frame, 0) * 12.5%)
-    100% / 900% 100% no-repeat;
+  background: var(--cat, url("/ink-art/cat-frames.png"))
+    calc(var(--frame, 0) * 12.5%) 100% / 900% 100% no-repeat;
 }
 .frames {
   position: relative;
@@ -714,4 +716,40 @@ footer > div:not(.cat-walkway) {
   .panel .art img {
     transition: none;
   }
+}
+
+/* ---- The colour choice: the same pages, coloured in ---- */
+[data-theme-choice="colour"] {
+  --cat: url("/ink-art/colour/cat-frames.png");
+
+  [data-ink] {
+    display: none;
+  }
+  .heart path {
+    fill: #e8622c;
+    stroke: #111;
+  }
+  .app-prose img[src$=".svg"] {
+    filter: none;
+  }
+  .astro-code code {
+    filter: none;
+  }
+  .app-prose a:not(.heading-link) {
+    color: var(--accent);
+    text-decoration-color: var(--spark);
+  }
+  .weather-btn svg {
+    color: var(--spark);
+  }
+  main h1 {
+    color: var(--foreground);
+  }
+}
+html:not([data-theme-choice="colour"]) [data-coloured] {
+  display: none;
+}
+[data-theme-choice="colour"][data-theme="dark"] .app-prose img[src$=".svg"] {
+  mix-blend-mode: normal;
+  border-color: var(--border);
 }

@@ -103,10 +103,15 @@ const rssHref = getAssetPath("rss.xml");
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
-        const choice =
-          stored === "light" || stored === "dark" ? stored : "system";
+        const choice = ["light", "dark", "colour"].includes(stored)
+          ? stored
+          : "system";
         const theme =
-          choice === "system" ? (prefersDark ? "dark" : "light") : choice;
+          choice === "light" || choice === "dark"
+            ? choice
+            : prefersDark
+              ? "dark"
+              : "light";
         const root = document.firstElementChild;
         root?.setAttribute("data-theme", theme);
         root?.setAttribute("data-theme-choice", choice);

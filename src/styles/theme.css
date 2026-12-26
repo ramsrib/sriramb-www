@@ -28,6 +28,12 @@
   --pines: #111111;
 }
 
+/* The colour choice: same page, with green for links and orange for touches. */
+[data-theme-choice="colour"][data-theme="light"] {
+  --accent: #24634a;
+  --spark: #b9530f;
+}
+
 [data-theme="dark"] {
   --background: #0e0e0e;
   --foreground: #f0f0f0;
@@ -40,4 +46,9 @@
   --outside: #0e0e0e;
   --shadow: transparent;
   --pines: #f0f0f0;
+}
+
+[data-theme-choice="colour"][data-theme="dark"] {
+  --accent: #8accaa;
+  --spark: #f4a259;
 }

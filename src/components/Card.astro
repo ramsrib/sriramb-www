@@ -21,7 +21,22 @@ const cover = coverOf(body);
     {cover ? (
       <Inked src={cover} />
     ) : (
-      <img class="cutout" src="/ink-art/cat-looking.png" alt="" />
+      <>
+        {" "}
+        <img
+          data-ink
+          class="cutout"
+          src="/ink-art/cat-looking.png"
+          alt=""
+        />{" "}
+        <img
+          data-coloured
+          loading="lazy"
+          class="cutout"
+          src="/ink-art/colour/cat-looking.png"
+          alt=""
+        />
+      </>
     )}
   </span>
   <div>

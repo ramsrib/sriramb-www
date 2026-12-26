@@ -1,9 +1,10 @@
 ---
-// A post's picture in ink, day and night.
-import { inked } from "./ink";
+// A post's picture in ink and in colour, day and night.
+import { looks } from "./ink";
 type Props = { src: string };
 const { src } = Astro.props;
 ---
 
-<img class="ink-day" src={inked(src, "day")} alt="" loading="lazy" />
-<img class="ink-night" src={inked(src, "night")} alt="" loading="lazy" />
+{looks(src).map(look => (
+  <img class={look.class} src={look.src} alt="" loading="lazy" />
+))}

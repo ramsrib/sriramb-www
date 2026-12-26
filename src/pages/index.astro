@@ -33,8 +33,22 @@ const homePath = getRelativeLocaleUrl(locale, "");
   >
     <section id="hero" class="hero-panel">
       <div class="scene" aria-hidden="true">
-        <img class="day" src="/ink-art/desk-day.png" alt="" />
-        <img class="night" src="/ink-art/desk-night.png" alt="" />
+        <img data-ink class="day" src="/ink-art/desk-day.png" alt="" />
+        <img
+          data-coloured
+          class="day"
+          src="/ink-art/colour/desk-day.webp"
+          alt=""
+          loading="lazy"
+        />
+        <img data-ink class="night" src="/ink-art/desk-night.png" alt="" />
+        <img
+          data-coloured
+          class="night"
+          src="/ink-art/colour/desk-night.webp"
+          alt=""
+          loading="lazy"
+        />
         <canvas class="window-weather"></canvas>
         <span class="zs">
           <i>z</i>
@@ -88,7 +102,21 @@ const homePath = getRelativeLocaleUrl(locale, "");
     )}
 
     <a class="more" href={getRelativeLocaleUrl(locale, "posts")}>
-      <img src="/ink-art/robot-papers.png" alt="" width="120" height="150" />
+      <img
+        data-ink
+        src="/ink-art/robot-papers.png"
+        alt=""
+        width="120"
+        height="150"
+      />
+      <img
+        data-coloured
+        loading="lazy"
+        src="/ink-art/colour/robot-papers.png"
+        alt=""
+        width="120"
+        height="150"
+      />
       <span class="bubble">{t.home.allPosts}</span>
     </a>
   </main>
