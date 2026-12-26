@@ -199,6 +199,11 @@ body:has([data-layout="index"]) header > div {
 .panel a:hover .art img {
   scale: 1.035;
 }
+/* The slanted cut hides the usual outline, so it goes inside. */
+.panel > a:focus-visible .caption {
+  outline: 3px dashed var(--foreground);
+  outline-offset: -9px;
+}
 .caption {
   display: block;
   padding: 0.9rem 1.4rem 1.1rem;
@@ -210,7 +215,7 @@ body:has([data-layout="index"]) header > div {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.panel a:hover h3,
+.panel a:is(:hover, :focus-visible) h3,
 .card a:hover h2,
 .card a:hover h3 {
   text-decoration: underline;

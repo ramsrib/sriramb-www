@@ -301,11 +301,10 @@ export const inkPictures = () => ({
           const from = join("public/images", f);
           const to = (look: Look) =>
             join("public", inked(`/images/${f}`, look));
-          if (
-            existsSync(to("colour-night")) &&
-            statSync(to("colour-night")).mtimeMs > statSync(from).mtimeMs
-          )
-            return;
+          const done = (look: Look) =>
+            existsSync(to(look)) &&
+            statSync(to(look)).mtimeMs > statSync(from).mtimeMs;
+          if (LOOKS.every(done)) return;
           await draw(from, to);
         })
       );
@@ -323,6 +322,10 @@ export const rehypeInk = () => (tree: Node) => {
     html.replace(/<img\b[^>]*>/g, tag => {
       const src = tag.match(PICTURE)?.[0];
       if (!src) return tag;
+      if (!existsSync(inkFile(src)))
+        throw new Error(
+          `No ink drawing of ${src}. Check the path and that the ending is in small letters; if the picture is new, restart the dev server.`
+        );
       return looks(src)
         .map(look =>
           tag

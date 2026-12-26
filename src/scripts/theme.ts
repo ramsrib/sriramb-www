@@ -57,6 +57,14 @@ function reflectChoice(): void {
   button?.setAttribute("title", `Theme: ${choice}`);
 }
 
+/** False if another click, page or change of the OS came while it loaded. */
+let latest = 0;
+async function loaded(c: Choice): Promise<boolean> {
+  const mine = ++latest;
+  await ready(c);
+  return mine === latest;
+}
+
 function reflectBoth(): void {
   reflectPaper();
   reflectChoice();
@@ -68,6 +76,7 @@ function reflect(): void {
 }
 
 function setup(): void {
+  latest++;
   reflect();
   const button = document.querySelector("#theme-btn");
   button?.addEventListener("click", async () => {
@@ -75,8 +84,7 @@ function setup(): void {
     choice = next();
     persist();
     const now = choice;
-    await ready(now);
-    if (now !== choice) return; // clicked again while it was loading
+    if (!(await loaded(now))) return;
     if (now === "colour" || before === "colour") {
       const arriving = now === "colour";
       paint(reflectPaper, reflectChoice, { arriving, flips: flips() });
@@ -111,7 +119,7 @@ document.addEventListener("astro:before-swap", event => {
 
 // Follow the OS when it switches; reflect() ignores it on "light" and "dark".
 systemDark.addEventListener("change", async () => {
-  if (!flips()) return;
-  await ready(choice);
-  dissolve(reflectBoth);
+  if (!flips() || !(await loaded(choice))) return;
+  if (flips()) dissolve(reflectBoth);
+  else reflect();
 });

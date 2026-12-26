@@ -9,8 +9,9 @@
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const EASE = "cubic-bezier(0.37, 0, 0.63, 1)";
+// Not the copies this file lays over them.
 const PICTURES =
-  '[class^="ink-"], [data-ink], [data-coloured], .app-prose img[src$=".svg"]';
+  ':is(img[class^="ink-"], [data-ink], [data-coloured], .app-prose img[src$=".svg"]):not(.ink-cover *)';
 
 let covers: HTMLElement[] = [];
 let turn = 0;
