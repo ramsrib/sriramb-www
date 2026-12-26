@@ -1,7 +1,7 @@
 ---
 title: "Giving recall selective amnesia: embeddinggemma vs qwen3"
 description: "I rebuilt recall's indexing and search pipeline and tested four local embedding models and two GPU rerankers on 58 real queries. Most of my clever upgrades tanked the numbers, and a 300M model half the size of my old default took the spot."
-pubDatetime: 2026-12-25T11:30:00-08:00
+pubDatetime: 2026-12-19T18:00:00-08:00
 draft: false
 tags: ["recall", "embeddings", "search", "claude-code"]
 ---
