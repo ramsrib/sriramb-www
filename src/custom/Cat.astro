@@ -44,11 +44,7 @@ const { class: className } = Astro.props;
     font-size: 0.875rem;
     line-height: 1.05;
     text-align: left;
-    color: var(--muted-foreground);
-    transition: color 0.3s;
-  }
-  .cat:hover {
-    color: var(--foreground);
+    color: var(--spark);
   }
   .row {
     display: block;
@@ -102,7 +98,6 @@ const { class: className } = Astro.props;
 
   /* A post was read to the end. */
   :global([data-finished]) .cat.cat {
-    color: var(--foreground);
     .open,
     .shut {
       animation: none;

@@ -3,6 +3,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-spark: var(--spark);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -10,25 +11,29 @@
   --font-app: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/*
+ * Pine by day and by night. Green (accent) is for titles and links. Orange
+ * (spark) belongs to the cat, and to a few small things around it.
+ */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
+  --background: #fafcfa;
+  --foreground: #2a322d;
+  --accent: #2b6e52;
   --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --spark: #bd5620;
+  --muted: #e2eae4;
+  --muted-foreground: #616f67;
+  --border: #dfe7e1;
 }
 
-/* Dark theme values */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #1f2925;
+  --foreground: #dae3dd;
+  --accent: #8accaa;
+  --accent-foreground: #1f2925;
+  --spark: #efa36c;
+  --muted: #313f39;
+  --muted-foreground: #99aaa0;
+  --border: #36453e;
 }

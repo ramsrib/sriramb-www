@@ -39,7 +39,7 @@ export default defineConfig({
       rehypePlugins: [rehypeCallouts, rehypeTableWrapper],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: "vitesse-light", dark: "vitesse-dark" },
       defaultColor: false,
       wrap: false,
       transformers: [
@@ -60,6 +60,16 @@ export default defineConfig({
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
       weights: [300, 400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff2"],
+    },
+    // Paragraphs. To try another reading font, change the name (e.g. "Literata").
+    {
+      name: "Google Sans",
+      cssVariable: "--font-read",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [400, 600],
       styles: ["normal", "italic"],
       formats: ["woff2"],
     },

@@ -1,0 +1,84 @@
+/*
+ * The reading base, on top of AstroPaper's own styles. Paragraphs use the
+ * reading font (--font-read, set in astro.config.ts). Headings, menus, dates and
+ * code stay in the typed font.
+ */
+main :is(p, blockquote, figcaption),
+.app-prose :is(li, td, th) {
+  font-family: var(--font-read);
+}
+#hero p,
+main > * li > p {
+  font-size: 1.0625rem;
+}
+
+main h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+#hero h1 {
+  font-size: 2.25rem;
+}
+@media (width < 40rem) {
+  #hero h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Posts, project pages and About: larger text, about 77 characters to a line. */
+.app-prose {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+
+  > :is(p, ul, ol, blockquote) {
+    max-width: 42rem;
+  }
+  :is(h2, h3, h4) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    margin-top: 2.2em;
+    font-size: 1.3em;
+  }
+  h3 {
+    font-size: 1.1em;
+  }
+  strong {
+    font-weight: 600;
+  }
+  :not(pre) > code {
+    padding: 0.1em 0.3em;
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+  li::marker {
+    color: var(--spark);
+  }
+  a:not(.heading-link) {
+    text-decoration-color: var(--spark);
+  }
+  a:hover {
+    color: var(--spark);
+  }
+}
+@media (width < 40rem) {
+  .app-prose {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Code blocks sit on the page's own colours, not the code theme's. */
+.astro-code {
+  --shiki-light-bg: #f1f6f2 !important;
+  --shiki-dark-bg: #19221e !important;
+}
+
+.active-nav {
+  text-decoration-color: var(--spark);
+}
+
+/* Light text on dark looks heavier on a Mac than it is; this thins it. */
+[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+}

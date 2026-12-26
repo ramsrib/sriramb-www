@@ -3,11 +3,15 @@
 // your own tags here: analytics, site verification, extra <meta> or
 // <link>, stylesheets. This file is yours: AstroPaper never changes it
 // after release.
-import PickerHead from "./picker/PickerHead.astro";
+import { Font } from "astro:assets";
+
 type Props = {
   title: string;
   description: string;
 };
 ---
 
-{import.meta.env.DEV && <PickerHead />}
+<Font
+  cssVariable="--font-read"
+  preload={[{ subset: "latin", style: "normal" }]}
+/>
