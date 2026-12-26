@@ -152,19 +152,20 @@ export const inkPictures = () => ({
 
 type Node = { type: string; value?: string; children?: Node[] };
 
-/** Swaps pictures in posts for their two ink versions; CSS shows the right one. */
+/** Puts the two ink versions behind each picture in a post; CSS picks. */
 export const rehypeInk = () => (tree: Node) => {
   const swap = (html: string) =>
     html.replace(/<img\b[^>]*>/g, tag => {
       const src = tag.match(PICTURE)?.[0];
       if (!src) return tag;
-      return (["day", "night"] as const)
-        .map(t =>
-          tag
-            .replace(src, inked(src, t))
-            .replace("<img", `<img class="ink-${t}" loading="lazy"`)
-        )
-        .join("");
+      const lazy = tag.replace("<img", '<img loading="lazy"');
+      const inks = (["day", "night"] as const).map(t =>
+        lazy
+          .replace(src, inked(src, t))
+          .replace("<img", `<img class="ink-${t}"`)
+      );
+      const colour = lazy.replace("<img", '<img class="colour"');
+      return `<span class="art">${inks.join("")}${colour}</span>`;
     });
   const walk = (n: Node) => {
     if (n.type === "raw" && n.value) n.value = swap(n.value);

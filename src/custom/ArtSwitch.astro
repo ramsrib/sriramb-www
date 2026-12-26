@@ -1,0 +1,81 @@
+---
+// Preview only, never in a build: flips the pictures in posts between colour,
+// ink, and ink that gets painted in. Goes once one of them is chosen.
+---
+
+<div class="art-switch" transition:persist="art-switch">
+  <button type="button" value="colour">
+    Colour
+  </button>
+  <button type="button" value="paint">
+    Paints in
+  </button>
+  <button type="button" value="ink">
+    Ink
+  </button>
+</div>
+
+<style>
+  .art-switch {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 20;
+    display: none;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    font-weight: 800;
+    background: var(--background);
+    border: 3px solid var(--border);
+  }
+  :global(body:has(#article .art)) .art-switch {
+    display: flex;
+  }
+  button {
+    padding: 0.2rem 0.7rem;
+  }
+  button[aria-pressed="true"] {
+    color: var(--background);
+    background: var(--foreground);
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  let art =
+    new URLSearchParams(location.search).get("art") ??
+    sessionStorage.getItem("art") ??
+    "colour";
+
+  const reach = new IntersectionObserver(
+    seen => {
+      for (const s of seen)
+        if (s.isIntersecting) s.target.classList.add("painted");
+    },
+    { rootMargin: "-30% 0px -30% 0px" }
+  );
+
+  function apply() {
+    if (art === "colour") root.removeAttribute("data-art");
+    else root.dataset.art = art;
+    for (const b of document.querySelectorAll<HTMLButtonElement>(
+      ".art-switch button"
+    ))
+      b.setAttribute("aria-pressed", String(b.value === art));
+    reach.disconnect();
+    for (const a of document.querySelectorAll("#article .art")) {
+      a.classList.remove("painted");
+      reach.observe(a);
+    }
+  }
+  document.addEventListener("click", e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>(
+      ".art-switch button"
+    );
+    if (!b) return;
+    art = b.value;
+    sessionStorage.setItem("art", art);
+    apply();
+  });
+  document.addEventListener("astro:page-load", apply);
+</script>

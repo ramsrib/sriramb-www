@@ -3,8 +3,10 @@
 // or widgets here. This file is yours: AstroPaper never changes it
 // after release.
 import Pines from "./Pines.astro";
+import ArtSwitch from "./ArtSwitch.astro";
 import Weather from "./Weather.astro";
 ---
 
 <Weather />
+{import.meta.env.DEV && <ArtSwitch />}
 <Pines />
