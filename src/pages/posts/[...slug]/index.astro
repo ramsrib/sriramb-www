@@ -26,22 +26,20 @@ export async function getStaticPaths() {
     params: { slug: getPostSlug(post.id, post.filePath) },
     props: {
       post,
-      // sortedPosts is newest-first, so "older" (prev) is a higher index
-      // and "newer" (next) is a lower index.
       prevPost:
-        index < sortedPosts.length - 1
-          ? {
-              id: sortedPosts[index + 1].id,
-              title: sortedPosts[index + 1].data.title,
-              filePath: sortedPosts[index + 1].filePath,
-            }
-          : null,
-      nextPost:
         index > 0
           ? {
               id: sortedPosts[index - 1].id,
               title: sortedPosts[index - 1].data.title,
               filePath: sortedPosts[index - 1].filePath,
+            }
+          : null,
+      nextPost:
+        index < sortedPosts.length - 1
+          ? {
+              id: sortedPosts[index + 1].id,
+              title: sortedPosts[index + 1].data.title,
+              filePath: sortedPosts[index + 1].filePath,
             }
           : null,
     },
@@ -154,22 +152,15 @@ const ogImage = ogImageUrl
 
     <hr class="my-8 border-dashed" />
 
-    <BackToTopButton headings={tocHeadings} />
+    <EditPost class="sm:hidden" {hideEditPost} {post} />
 
-    <div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8">
-      <div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0">
-        <ul class="flex flex-wrap gap-4">
-          {
-            tags.map(tag => (
-              <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />
-            ))
-          }
-        </ul>
-        <EditPost class="flex-none sm:hidden" {hideEditPost} {post} />
-      </div>
+    <BackToTopButton />
 
-      <ShareLinks />
-    </div>
+    <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
+      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+    </ul>
+
+    <ShareLinks />
 
     <div data-pagefind-ignore>
       <PostEnd {post} />

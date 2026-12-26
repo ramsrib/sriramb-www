@@ -26,7 +26,7 @@ export default defineAstroPaperConfig({
       enabled: false,
     },
     search: "pagefind",
-    toc: true,
+    toc: false,
   },
   socials: [
     { name: "github", url: "https://github.com/ramsrib" },
