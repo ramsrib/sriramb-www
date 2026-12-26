@@ -1,3 +1,5 @@
+import { paint, warm } from "@/custom/paint";
+
 const THEME_KEY = "theme";
 const CHOICES = ["system", "light", "dark", "colour"] as const;
 type Choice = (typeof CHOICES)[number];
@@ -45,11 +47,27 @@ function reflect(): void {
 
 function setup(): void {
   reflect();
-  document.querySelector("#theme-btn")?.addEventListener("click", () => {
-    choice = CHOICES[(CHOICES.indexOf(choice) + 1) % CHOICES.length];
+  const button = document.querySelector("#theme-btn");
+  button?.addEventListener("click", async () => {
+    const before = choice;
+    choice = next();
     persist();
-    reflect();
+    if (choice === "colour") {
+      const now = choice;
+      await warm(systemDark.matches);
+      if (now !== choice) return; // clicked again while it was loading
+      paint(reflect, true);
+    } else if (before === "colour") paint(reflect, false);
+    else reflect();
   });
+  // Colour is one click away: have its pictures ready.
+  button?.addEventListener("pointerenter", () => {
+    if (next() === "colour") warm(systemDark.matches);
+  });
+}
+
+function next(): Choice {
+  return CHOICES[(CHOICES.indexOf(choice) + 1) % CHOICES.length];
 }
 
 setup();

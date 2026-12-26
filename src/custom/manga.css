@@ -760,3 +760,36 @@ footer > div:not(.cat-walkway) {
 html:not([data-theme-choice="colour"]) [data-coloured] {
   display: none;
 }
+
+/* Paint running down the page when colour is switched on or off (paint.ts) */
+.paint-drops {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+}
+html[data-painting] {
+  :not(.paint-drops) {
+    view-transition-name: none !important;
+  }
+  .paint-drops {
+    view-transition-name: paint-drops;
+  }
+  &::view-transition {
+    pointer-events: none;
+  }
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-old(paint-drops) {
+    display: none;
+  }
+  &::view-transition-new(root) {
+    mask: var(--paint);
+    mask-repeat: no-repeat;
+    mask-position: 0 -300vh;
+  }
+}
