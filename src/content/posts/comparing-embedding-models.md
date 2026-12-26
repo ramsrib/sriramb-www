@@ -60,6 +60,11 @@ judging results blind, or the version I haven't built yet: logging which result 
 *open* after a search. That click is a real label, and it's how production search engines
 do it without burning a weekend. Someday.
 
+<figure>
+  <img src="/images/recall-may/grades-own-homework.webp" width="1500" height="1000" alt="Drawing of a smug robot stamping 100% on its own homework while a person with folded arms looks unconvinced" />
+  <figcaption>Every model scores 100% on its own answer key.</figcaption>
+</figure>
+
 ## Only two numbers mattered here
 
 Each query returns a ranked list of sessions, and I only cared about two ways to grade

@@ -47,6 +47,11 @@ time. Most of the rest came back as **`"puppy"` (28%)**, **`"bobby"` (13%)**, an
 completely in a noisy room. `"Okay Vapi"` scored 72% on the same test. Four syllables
 survive noise far better than three.
 
+<figure>
+  <img src="/images/vapi-ha-voice/hey-puppy.webp" width="1500" height="1000" alt="Drawing of a person calling Hey Vapi to a small speaker that does nothing, while a delighted puppy comes running, thinking Hey puppy?" />
+  <figcaption>What Whisper heard 28% of the time.</figcaption>
+</figure>
+
 Still, I trained v1 on 15,000 synthetic clips (across up to 900 voices) and 4,000 hard
 negatives (`"hey puppy"`, `"hey bobby"`, `"hey happy"`). It hit **96.0% validation recall
 at zero false accepts per hour**, and flashed straight onto the puck.

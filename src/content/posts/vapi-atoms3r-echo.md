@@ -55,6 +55,11 @@ assistant: Hello. Thank you for
 user:      hello. Thank you for ringing
 ```
 
+<figure>
+  <img src="/images/vapi-atoms3r/interviews-itself.webp" width="1500" height="1000" alt="Drawing of a tiny voice gadget with a clipboard interviewing its own reflection in a mirror, both saying Hello. Thank you for visiting., while a person with a coffee sits ignored" />
+  <figcaption>The first interview. I wasn't needed.</figcaption>
+</figure>
+
 Every `user:` line is the previous `assistant:` line, 860 ms later. The speaker is 2 cm
 from the microphone, the mic hears everything the speaker says, Vapi transcribes it as the
 caller, and the assistant politely answers itself. It kept this up for a minute and forty
