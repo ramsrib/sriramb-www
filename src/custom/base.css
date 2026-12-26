@@ -106,6 +106,21 @@ main h1 {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The theme button shows the choice in use: system, light or dark. */
+.theme-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 150ms;
+}
+[data-theme-choice="system"] .theme-icon[data-for="system"],
+[data-theme-choice="light"] .theme-icon[data-for="light"],
+[data-theme-choice="dark"] .theme-icon[data-for="dark"] {
+  scale: 1;
+}
+
 /* On paper: just the page. */
 @media print {
   body {

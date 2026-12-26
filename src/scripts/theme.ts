@@ -1,49 +1,39 @@
 const THEME_KEY = "theme";
-const LIGHT = "light";
-const DARK = "dark";
+const CHOICES = ["system", "light", "dark"] as const;
+type Choice = (typeof CHOICES)[number];
 
-function systemTheme(): string {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
-}
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-function savedTheme(): string | null {
+// "system" is whatever the OS uses, and the default. "light" and "dark" stay
+// put whatever the OS does.
+function savedChoice(): Choice {
   try {
-    return localStorage.getItem(THEME_KEY);
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "light" || stored === "dark" ? stored : "system";
   } catch {
-    return null;
+    return "system";
   }
 }
 
-function getPreferredTheme(): string {
-  const stored = savedTheme();
-  if (stored) return stored;
-  return systemTheme();
-}
+let choice = savedChoice();
 
-// Reuse the value already set by the inline FOUC-prevention script if available.
-let themeValue: string =
-  (window as unknown as { __theme?: { value: string } }).__theme?.value ??
-  getPreferredTheme();
-
-// Remember a choice only while it differs from the system. Toggling back to
-// what the system uses means "follow the system" again.
 function persist(): void {
   try {
-    if (themeValue === systemTheme()) localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, themeValue);
+    localStorage.setItem(THEME_KEY, choice);
   } catch {
     // Storage is blocked: the choice lasts until the page is reloaded.
   }
-  reflect();
 }
 
 function reflect(): void {
-  const root = document.firstElementChild;
-  root?.setAttribute("data-theme", themeValue);
-  root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  const dark = choice === "dark" || (choice === "system" && systemDark.matches);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", dark ? "dark" : "light");
+  root.setAttribute("data-theme-choice", choice); // picks the button's icon
+  root.classList.toggle("dark", dark);
+  const button = document.querySelector("#theme-btn");
+  button?.setAttribute("aria-label", `Theme: ${choice}`);
+  button?.setAttribute("title", `Theme: ${choice}`);
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.
@@ -56,8 +46,9 @@ function reflect(): void {
 function setup(): void {
   reflect();
   document.querySelector("#theme-btn")?.addEventListener("click", () => {
-    themeValue = themeValue === LIGHT ? DARK : LIGHT;
+    choice = CHOICES[(CHOICES.indexOf(choice) + 1) % CHOICES.length];
     persist();
+    reflect();
   });
 }
 
@@ -79,11 +70,5 @@ document.addEventListener("astro:before-swap", event => {
   }
 });
 
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    if (savedTheme()) return;
-    themeValue = matches ? DARK : LIGHT;
-    reflect();
-  });
+// Follow the OS when it switches; reflect() ignores it unless on "system".
+systemDark.addEventListener("change", reflect);
