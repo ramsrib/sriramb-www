@@ -761,22 +761,30 @@ html:not([data-theme-choice="colour"]) [data-coloured] {
   display: none;
 }
 
-/* Paint running down the page when colour is switched on or off (paint.ts) */
-.paint-drops {
+/* The paint that pours when colour is switched on or off (paint.ts) */
+.paint {
   position: fixed;
-  inset: 0;
-  z-index: 99;
+  top: 0;
+  left: 0;
+  z-index: 98;
+  width: 100%;
+  overflow: hidden;
   pointer-events: none;
 }
 html[data-painting] {
-  :not(.paint-drops) {
+  :not(.paint) {
     view-transition-name: none !important;
   }
-  .paint-drops {
-    view-transition-name: paint-drops;
+  .paint-first {
+    view-transition-name: paint-first;
+  }
+  .paint-second {
+    z-index: 99;
+    view-transition-name: paint-second;
   }
   &::view-transition {
     pointer-events: none;
+    overflow: clip;
   }
   &::view-transition-group(*),
   &::view-transition-old(*),
@@ -784,12 +792,14 @@ html[data-painting] {
     animation: none;
     mix-blend-mode: normal;
   }
-  &::view-transition-old(paint-drops) {
+  &::view-transition-old(paint-first),
+  &::view-transition-old(paint-second) {
     display: none;
   }
+  &::view-transition-new(paint-first) {
+    transform-origin: 0 0;
+  }
   &::view-transition-new(root) {
-    mask: var(--paint);
-    mask-repeat: no-repeat;
-    mask-position: 0 -300vh;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
   }
 }
