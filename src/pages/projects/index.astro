@@ -29,28 +29,26 @@ const projects = (await getCollection("projects"))
     pageDesc="Tools I build and use every day. Local-first, files on disk, no telemetry, no account."
   >
     <ul>
-      {
-        projects.map(({ id, data }) => (
-          <li class="my-6">
-            <a
-              href={getRelativeLocaleUrl(locale, `projects/${id}`)}
-              class:list={[
-                "text-accent inline-block text-lg font-medium",
-                "decoration-dashed underline-offset-4 hover:underline",
-                "focus-visible:no-underline focus-visible:underline-offset-0",
-              ]}
-            >
-              <h2>{data.title}</h2>
-            </a>
-            <ProjectMeta
-              language={data.language}
-              status={data.status}
-              class="my-1"
-            />
-            <p>{data.tagline}</p>
-          </li>
-        ))
-      }
+      {projects.map(({ id, data }) => (
+        <li class="my-6">
+          <a
+            href={getRelativeLocaleUrl(locale, `projects/${id}`)}
+            class:list={[
+              "inline-block text-lg font-medium text-accent",
+              "decoration-dashed underline-offset-4 hover:underline",
+              "focus-visible:no-underline focus-visible:underline-offset-0",
+            ]}
+          >
+            <h2>{data.title}</h2>
+          </a>
+          <ProjectMeta
+            language={data.language}
+            status={data.status}
+            class="my-1"
+          />
+          <p>{data.tagline}</p>
+        </li>
+      ))}
     </ul>
   </Main>
 

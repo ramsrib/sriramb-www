@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "arrowParens": "avoid",
+  "trailingComma": "es5",
+  "sortTailwindcss": { "stylesheet": "./src/styles/global.css" },
+  "ignorePatterns": ["src/content/**", "public/**", "**/*.md", "pnpm-lock.yaml"]
+}

@@ -20,8 +20,16 @@ export async function getStaticPaths() {
 type Props = { project: CollectionEntry<"projects"> };
 
 const { project } = Astro.props;
-const { title, tagline, description, repo, language, status, install, website } =
-  project.data;
+const {
+  title,
+  tagline,
+  description,
+  repo,
+  language,
+  status,
+  install,
+  website,
+} = project.data;
 
 const { Content } = await render(project);
 ---
@@ -37,7 +45,7 @@ const { Content } = await render(project);
   <Breadcrumb />
 
   <main id="main-content" class="app-layout pb-4" data-pagefind-body>
-    <h1 class="text-accent inline-block text-2xl font-bold sm:text-3xl">
+    <h1 class="inline-block text-2xl font-bold text-accent sm:text-3xl">
       {title}
     </h1>
 
@@ -54,28 +62,24 @@ const { Content } = await render(project);
       >
         Source on GitHub
       </a>
-      {
-        website && (
-          <a
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-accent decoration-dashed underline-offset-4 hover:underline"
-          >
-            Website
-          </a>
-        )
-      }
+      {website && (
+        <a
+          href={website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent decoration-dashed underline-offset-4 hover:underline"
+        >
+          Website
+        </a>
+      )}
     </div>
 
-    {
-      install && (
-        <div class="mt-6">
-          <p class="text-muted-foreground mb-1 text-sm">Install</p>
-          <pre class="bg-muted border-border overflow-x-auto rounded border px-3 py-2"><code>{install}</code></pre>
-        </div>
-      )
-    }
+    {install && (
+      <div class="mt-6">
+        <p class="mb-1 text-sm text-muted-foreground">Install</p>
+        <pre class="overflow-x-auto rounded border border-border bg-muted px-3 py-2"><code>{install}</code></pre>
+      </div>
+    )}
 
     <article class:list={["mt-8 w-full", "app-prose max-w-app"]}>
       <Content />

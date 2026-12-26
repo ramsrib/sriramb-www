@@ -20,7 +20,11 @@ const posts = defineCollection({
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
-      timezone: z.string().optional(),
+      // An empty value means "not set", so the site timezone applies.
+      timezone: z
+        .string()
+        .optional()
+        .transform(tz => tz || undefined),
     }),
 });
 
@@ -35,7 +39,10 @@ const pages = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/projects" }),
+  loader: glob({
+    pattern: "**/[^_]*.{md,mdx}",
+    base: "./src/content/projects",
+  }),
   schema: z.object({
     title: z.string(),
     tagline: z.string(),

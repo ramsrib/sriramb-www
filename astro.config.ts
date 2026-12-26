@@ -8,8 +8,6 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
-import remarkToc from "remark-toc";
-import remarkCollapse from "remark-collapse";
 import rehypeCallouts from "rehype-callouts";
 import {
   transformerNotationDiff,
@@ -17,6 +15,7 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import config from "./astro-paper.config";
 
 export default defineConfig({
@@ -25,7 +24,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        config.features?.showArchives !== false || !page.endsWith("/archives/"),
+        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
   ],
   i18n: {
@@ -37,11 +36,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkToc,
-        [remarkCollapse, { test: "Table of contents" }],
-      ],
-      rehypePlugins: [rehypeCallouts],
+      rehypePlugins: [rehypeCallouts, rehypeTableWrapper],
     }),
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },
@@ -66,6 +61,16 @@ export default defineConfig({
       fallbacks: ["monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
+      formats: ["woff2"],
+    },
+    // Only for drawing the social preview images, which can't read woff2.
+    // Kept apart so browsers never download these larger files.
+    {
+      name: "Google Sans Code",
+      cssVariable: "--font-og-image",
+      provider: fontProviders.google(),
+      weights: [400, 700],
+      styles: ["normal"],
       formats: ["woff", "ttf"],
     },
   ],
