@@ -3,7 +3,7 @@ title: "About"
 description: "A bit about me and what I build."
 ---
 
-I'm Sriram. I build tools for working with AI agents, and I write here about what
+I'm Sri. I build tools for working with AI agents, and I write here about what
 actually holds up once you use them every day rather than once in a demo.
 
 Most of what I make serves a single question: how far can you push agents before they
