@@ -8,14 +8,22 @@
 />
 <script is:inline>
   (() => {
-    const names = ["palette", "type", "size"];
+    // First value of each is what you see until you pick.
+    const options = {
+      palette: ["ember", "pine", "persimmon", "fig", "moss", "now"],
+      type: ["sans", "mono", "serif", "now"],
+      size: ["now", "m", "l"],
+    };
     const url = new URLSearchParams(location.search);
-    for (const n of names)
+    for (const n in options)
       if (url.get(n)) localStorage.setItem("pick-" + n, url.get(n));
     window.__pick = () => {
-      for (const n of names)
-        document.documentElement.dataset[n] =
-          localStorage.getItem("pick-" + n) || "now";
+      for (const n in options) {
+        const saved = localStorage.getItem("pick-" + n);
+        document.documentElement.dataset[n] = options[n].includes(saved)
+          ? saved
+          : options[n][0];
+      }
     };
     window.__pick();
     document.addEventListener("astro:after-swap", window.__pick);
@@ -23,73 +31,90 @@
 </script>
 <style is:inline>
   /* ---- Palettes ---- */
-  html[data-palette="softer"][data-theme="light"] {
-    --background: #fcfcfd;
-    --foreground: #2e3138;
-    --accent: #2a6a96;
-    --muted: #e6e9ed;
-    --muted-foreground: #667080;
-    --border: #e4e7eb;
-  }
-  html[data-palette="softer"][data-theme="dark"] {
-    --background: #212737;
-    --foreground: #d9dee8;
-    --accent: #eda06a;
-    --accent-foreground: #212737;
-    --muted: #343d55;
-    --muted-foreground: #9ea9bc;
-    --border: #3a4359;
-  }
-  html[data-palette="blue"][data-theme="light"] {
-    --background: #fafbfd;
-    --foreground: #2b3240;
-    --accent: #2f63a8;
-    --muted: #e3e8f0;
-    --muted-foreground: #64708a;
-    --border: #e1e6ee;
-  }
-  html[data-palette="blue"][data-theme="dark"] {
-    --background: #1f2636;
-    --foreground: #d8dfec;
-    --accent: #8fb8ec;
-    --accent-foreground: #1f2636;
-    --muted: #323c54;
-    --muted-foreground: #98a5bd;
-    --border: #374158;
-  }
   html[data-palette="pine"][data-theme="light"] {
-    --background: #fafcfb;
-    --foreground: #29332f;
-    --accent: #2b6e58;
-    --muted: #e1eae6;
-    --muted-foreground: #62716b;
-    --border: #dfe8e4;
+    --background: #fafcfa;
+    --foreground: #2a322d;
+    --accent: #2b6e52;
+    --muted: #e2eae4;
+    --muted-foreground: #616f67;
+    --border: #dfe7e1;
   }
   html[data-palette="pine"][data-theme="dark"] {
-    --background: #1e2a2a;
-    --foreground: #d8e2de;
-    --accent: #86c7ab;
-    --accent-foreground: #1e2a2a;
-    --muted: #304141;
-    --muted-foreground: #97aaa3;
-    --border: #354746;
+    --background: #1f2925;
+    --foreground: #dae3dd;
+    --accent: #8accaa;
+    --muted: #313f39;
+    --muted-foreground: #99aaa0;
+    --border: #36453e;
+    --accent-foreground: #1f2925;
   }
-  html[data-palette="plum"][data-theme="light"] {
-    --background: #fcfbfd;
-    --foreground: #322e3a;
-    --accent: #76509a;
-    --muted: #eae6f0;
-    --muted-foreground: #6f6a7c;
-    --border: #e7e3ed;
+  html[data-palette="ember"][data-theme="light"] {
+    --background: #fafcfa;
+    --foreground: #2a322d;
+    --accent: #2b6e52;
+    --muted: #e2eae4;
+    --muted-foreground: #616f67;
+    --border: #dfe7e1;
   }
-  html[data-palette="plum"][data-theme="dark"] {
-    --background: #26243a;
-    --foreground: #e0ddec;
-    --accent: #c3a6ea;
-    --accent-foreground: #26243a;
-    --muted: #3b3856;
-    --muted-foreground: #a5a1ba;
-    --border: #403d5b;
+  html[data-palette="ember"][data-theme="dark"] {
+    --background: #1f2925;
+    --foreground: #dfe4dc;
+    --accent: #efa36c;
+    --muted: #313f39;
+    --muted-foreground: #9caaa0;
+    --border: #36453e;
+    --accent-foreground: #1f2925;
+  }
+  html[data-palette="persimmon"][data-theme="light"] {
+    --background: #fcfcfb;
+    --foreground: #302e2c;
+    --accent: #ad4a12;
+    --muted: #ebe8e5;
+    --muted-foreground: #706b66;
+    --border: #e8e5e1;
+  }
+  html[data-palette="persimmon"][data-theme="dark"] {
+    --background: #272524;
+    --foreground: #e6e1dc;
+    --accent: #f2a068;
+    --muted: #3b3735;
+    --muted-foreground: #aca49c;
+    --border: #423d3a;
+    --accent-foreground: #272524;
+  }
+  html[data-palette="fig"][data-theme="light"] {
+    --background: #fdfbfc;
+    --foreground: #332c30;
+    --accent: #8d3f66;
+    --muted: #efe6ea;
+    --muted-foreground: #75696f;
+    --border: #ebe2e6;
+  }
+  html[data-palette="fig"][data-theme="dark"] {
+    --background: #2a2227;
+    --foreground: #e8dfe3;
+    --accent: #e6a5c1;
+    --muted: #403439;
+    --muted-foreground: #b0a1a8;
+    --border: #483a41;
+    --accent-foreground: #2a2227;
+  }
+  html[data-palette="moss"][data-theme="light"] {
+    --background: #fbfcf8;
+    --foreground: #2f3129;
+    --accent: #5c6a1c;
+    --muted: #e8eadd;
+    --muted-foreground: #6b6e5e;
+    --border: #e4e7d8;
+  }
+  html[data-palette="moss"][data-theme="dark"] {
+    --background: #262820;
+    --foreground: #e2e4d8;
+    --accent: #c3ce86;
+    --muted: #383b2f;
+    --muted-foreground: #a5a896;
+    --border: #3e4234;
+    --accent-foreground: #262820;
   }
 
   /* ---- Type: shared tuning for every option but "now" ---- */
@@ -142,6 +167,17 @@
     & #hero p {
       font-size: 1.0625rem;
     }
+  }
+  html[data-type="sans"] #article {
+    --step: 1.125;
+    line-height: 1.7;
+    & > :is(p, ul, ol, blockquote) {
+      max-width: 42rem;
+    }
+  }
+  /* Light text on dark looks heavier on a Mac than it is; this thins it. */
+  html[data-theme="dark"]:not([data-type="now"]) body {
+    -webkit-font-smoothing: antialiased;
   }
   /* ---- Size of the text in a post ---- */
   html[data-size="now"] #article {
