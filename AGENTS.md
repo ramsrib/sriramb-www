@@ -113,6 +113,15 @@ before pushing**; a failed Vercel build just leaves the last good deploy up, but
 know the post was broken. Don't poll the live URL waiting for the deploy to land: hand over
 the link. To take a post back down, set `draft: true` and push.
 
+## Design
+
+Pine with an orange cat (chosen by Sriram, 2026-12-25). Colours are in `src/styles/theme.css`,
+reading type and the page itself in `src/custom/base.css`, and the reading font is one name in
+`astro.config.ts` (`--font-read`). The extras (cat, trees, snow) live in `src/custom/` and switch
+off in `src/custom/mood.ts`. No blue. **Nothing moves or sits over the text while someone is
+reading a post**; `src/custom/Reading.astro` handles that, so new extras should respect
+`[data-reading]`.
+
 ## Conventions
 
 - **Prose style is not this repo's call.** `personal-ops/online/publishing/posts/voice-longform.md`
