@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">A Sunday with Claude Code</title>
+  <desc id="desc">Two-column record of Sunday January 25, 2026 across five project directories, backend and frontend email link fixes, disk cleanup in the home directory, and a retrieval pipeline rewrite.</desc>
+
+  <!-- Outer card -->
+  <rect x="0.5" y="0.5" width="759" height="351" rx="12" fill="#fafafa" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Heading & subtitle -->
+  <text x="32" y="40" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" fill="#262626">A Sunday with Claude Code</text>
+  <text x="32" y="68" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="400" fill="#666666">January 25, 2026 &#183; 12 hours &#183; 100+ prompts</text>
+
+  <!-- Column headings -->
+  <text x="32" y="110" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#666666">Where I was working</text>
+  <text x="276" y="110" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#666666">What I asked Claude to do</text>
+  <line x1="32" y1="124" x2="728" y2="124" stroke="#e4e4e4" stroke-width="1"/>
+
+  <!-- Row 1 -->
+  <text x="32" y="156" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Five project directories</text>
+  <text x="276" y="156" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Set up a <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15.5" fill="#171717">CLAUDE.md</tspan> in each</text>
+  <line x1="32" y1="178" x2="728" y2="178" stroke="#e4e4e4" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="32" y="208" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Backend and frontend</text>
+  <text x="276" y="208" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Match email links to frontend routes</text>
+  <line x1="32" y1="230" x2="728" y2="230" stroke="#e4e4e4" stroke-width="1"/>
+
+  <!-- Row 3 (highlighted: Home directory) -->
+  <rect x="20" y="234" width="720" height="46" rx="6" fill="#eff6ff"/>
+  <text x="32" y="263" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="600" fill="#1d4ed8">Home directory</text>
+  <text x="276" y="263" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="500" fill="#1e3a8a">Find out what was filling up my disk</text>
+  <line x1="32" y1="284" x2="728" y2="284" stroke="#e4e4e4" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="32" y="315" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Retrieval pipeline</text>
+  <text x="276" y="315" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="400" fill="#262626">Compare approaches and rewrite it</text>
+</svg>
