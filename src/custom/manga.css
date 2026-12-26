@@ -79,6 +79,7 @@ body:has([data-layout="index"]) header > div {
 
 .hero-panel {
   position: relative;
+  background: var(--background);
   border: var(--rule) solid var(--border);
 }
 .scene {
@@ -100,6 +101,14 @@ body:has([data-layout="index"]) header > div {
 }
 .scene .night {
   mix-blend-mode: screen;
+}
+/* Snow falls outside: the mask is the sky between the window bars. */
+.window-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask: url("/ink-art/window.png") 100% 50% / cover no-repeat;
 }
 .scene .night,
 [data-theme="dark"] .scene .day {
@@ -321,7 +330,7 @@ body:has([data-layout="index"]) header > div {
 }
 
 /* A white pen line around the little ones, so whiskers show in the dark. */
-[data-theme="dark"] :is(.cutout, .more img, .the-end img, .footer-cat) {
+[data-theme="dark"] :is(.cutout, .more img, .the-end img, .footer-cat img) {
   filter: drop-shadow(0 0 0.7px #f0f0f0) drop-shadow(0 0 0.7px #f0f0f0);
 }
 
@@ -440,9 +449,18 @@ main h1 {
   width: 11rem;
 }
 .footer-cat {
+  display: block;
+  transition: scale 0.15s;
   width: 7rem;
   margin-inline: auto 1rem;
   margin-bottom: -4px;
+}
+.footer-cat:hover {
+  scale: 1.04;
+}
+.footer-cat:active {
+  scale: 1.06 0.94;
+  transform-origin: 50% 100%;
 }
 footer > div {
   border-top-width: var(--rule) !important;
