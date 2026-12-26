@@ -4,8 +4,11 @@
 // here; use `post` to skip some posts. This file is yours: AstroPaper
 // never changes it after release.
 import type { CollectionEntry } from "astro:content";
+import Reading from "./Reading.astro";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
 ---
+
+<Reading />

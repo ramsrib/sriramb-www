@@ -1,5 +1,6 @@
 ---
 // A cat typed in the site's own font. Awake by day, asleep in the dark theme.
+// Pleased when a post has been read to the end (see Reading.astro).
 // Clicking it turns the snow on or off (see Snow.astro).
 import { mood } from "./mood";
 
@@ -22,6 +23,7 @@ const { class: className } = Astro.props;
         <span class="eyes">
           <span class="open">o.o</span>
           <span class="shut">-.-</span>
+          <span class="glad">^.^</span>
         </span>
         {" )__"}
       </span>
@@ -64,6 +66,9 @@ const { class: className } = Astro.props;
   .shut {
     animation: blink-shut 6s steps(1) infinite;
   }
+  .glad {
+    opacity: 0;
+  }
   .tail {
     display: inline-block;
     transform-origin: 0 60%;
@@ -92,6 +97,25 @@ const { class: className } = Astro.props;
     }
     .zzz {
       animation: zzz 5s ease-out infinite;
+    }
+  }
+
+  /* A post was read to the end. */
+  :global([data-finished]) .cat.cat {
+    color: var(--foreground);
+    .open,
+    .shut {
+      animation: none;
+      opacity: 0;
+    }
+    .glad {
+      opacity: 1;
+    }
+    .zzz {
+      animation: none;
+    }
+    .tail {
+      animation: tail 1.6s ease-in-out infinite;
     }
   }
 
