@@ -4,6 +4,7 @@
 // <link>, stylesheets. This file is yours: AstroPaper never changes it
 // after release.
 import { Font } from "astro:assets";
+import PickerHead from "./picker/PickerHead.astro";
 
 type Props = {
   title: string;
@@ -15,3 +16,4 @@ type Props = {
   cssVariable="--font-read"
   preload={[{ subset: "latin", style: "normal" }]}
 />
+{import.meta.env.DEV && <PickerHead />}

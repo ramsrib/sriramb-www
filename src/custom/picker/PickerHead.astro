@@ -1,0 +1,65 @@
+---
+// Preview only: light-mode choices being compared. Nothing here ships.
+---
+
+<script is:inline>
+  (() => {
+    const options = { air: ["misty", "page", "now"], trees: ["on", "off"] };
+    const url = new URLSearchParams(location.search);
+    for (const n in options)
+      if (url.get(n)) localStorage.setItem("pick-" + n, url.get(n));
+    window.__pick = () => {
+      for (const n in options) {
+        const saved = localStorage.getItem("pick-" + n);
+        document.documentElement.dataset[n] = options[n].includes(saved)
+          ? saved
+          : options[n][0];
+      }
+    };
+    window.__pick();
+    document.addEventListener("astro:after-swap", window.__pick);
+  })();
+</script>
+<style is:inline>
+  html {
+    --pines: #c9d6cc;
+  }
+  html[data-theme="dark"] {
+    --pines: #32423b;
+  }
+  html[data-trees="off"] .pines {
+    display: none;
+  }
+  html[data-theme="light"]:not([data-air="now"]) {
+    --background: #e4ede6;
+    --foreground: #26302a;
+    --accent: #24634a;
+    --spark: #a84a17;
+    --muted: #d2dfd5;
+    --muted-foreground: #526058;
+    --border: #c9d7cc;
+    --snow: #ffffff;
+    --pines: #b3c8b9;
+    & .astro-code {
+      --shiki-light-bg: #f3f8f4 !important;
+    }
+  }
+  html[data-theme="light"][data-air="page"] {
+    --background: #f8fbf8;
+    --muted: #e2ebe4;
+    --border: #d8e3da;
+    & body {
+      background: #dce7df;
+    }
+    & body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0 auto 0 50%;
+      width: min(100%, 52rem);
+      translate: -50% 0;
+      background: var(--background);
+      box-shadow: 0 0 40px rgb(38 70 52 / 0.08);
+    }
+  }
+</style>

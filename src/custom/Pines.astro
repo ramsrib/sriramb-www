@@ -1,0 +1,98 @@
+---
+// A few pines typed in the site's own font, standing at the bottom of the side
+// margins. Hidden when the window has no margins to stand in.
+const tall = [
+  "    .    ",
+  "   /\\   ",
+  "  /  \\  ",
+  "  /  \\  ",
+  " /    \\ ",
+  " /    \\ ",
+  "/______\\",
+  "   ||   ",
+];
+const mid = ["   .", "  /\\", " /  \\", " /  \\", "/____\\", "  ||"];
+const small = ["  .", " /\\", "/__\\", " ||"];
+const sides = [
+  {
+    side: "left",
+    trees: [
+      [tall, 0, 1.05, 1],
+      [small, 6.6, 0.8, 0.7],
+      [mid, 9.2, 0.85, 0.55],
+    ],
+  },
+  {
+    side: "right",
+    trees: [
+      [mid, 0.4, 1, 1],
+      [tall, 4.6, 0.85, 0.6],
+      [small, 9.6, 0.8, 0.8],
+    ],
+  },
+] as const;
+---
+
+{sides.map(({ side, trees }) => (
+  <div class:list={["pines", side]} aria-hidden="true">
+    {trees.map(([rows, at, size, depth]) => (
+      <div
+        class="pine"
+        style={`--at:${at}rem;--size:${size}rem;--depth:${depth}`}
+      >
+        {rows.join("\n")}
+      </div>
+    ))}
+  </div>
+))}
+
+<style>
+  .pines {
+    position: fixed;
+    bottom: 0;
+    z-index: -1;
+    width: calc((100vw - 48rem) / 2 - 1.5rem);
+    height: 11rem;
+    overflow: hidden;
+    container-type: inline-size;
+    color: var(--pines);
+    pointer-events: none;
+    transition: opacity 1.2s;
+  }
+  /* Out of the way while someone is reading (see Reading.astro). */
+  :global([data-reading]) .pines {
+    opacity: 0;
+  }
+  .left {
+    left: 0;
+  }
+  .right {
+    right: 0;
+  }
+  .pine {
+    position: absolute;
+    white-space: pre;
+    bottom: -0.15rem;
+    font-family: var(--font-app);
+    font-size: var(--size);
+    line-height: 1.02;
+    opacity: var(--depth);
+  }
+  .left .pine {
+    left: calc(var(--at) + 0.5rem);
+  }
+  .right .pine {
+    right: calc(var(--at) + 0.5rem);
+  }
+  /* Only as many trees as fit whole. */
+  @container (width < 15rem) {
+    .pine:not(:first-child) {
+      display: none;
+    }
+  }
+  @media (width < 62rem) {
+    .pines {
+      display: none;
+    }
+  }
+</style>
