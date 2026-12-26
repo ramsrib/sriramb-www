@@ -1,8 +1,6 @@
 // Turns every painting and photo in public/images into manga ink: black, white
 // and dots. Each gets a day version and a night one, where the paper goes black
-// and the characters stay lit. The same is done in colour, for looking up close:
-// the painting on white paper instead of its cream one. New pictures are picked up by
-// themselves.
+// and the characters stay lit. New pictures are picked up by themselves.
 import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import sharp, { type Sharp } from "sharp";
@@ -13,9 +11,6 @@ const PICTURE = /\/images\/[^"')\s]+?\.(?:webp|png|jpe?g)/;
 
 export const inked = (src: string, time: "day" | "night") =>
   src.replace("/images/", "/ink/").replace(/\.\w+$/, `.${time}.png`);
-
-const coloured = (src: string) =>
-  src.replace("/images/", "/ink/").replace(/\.\w+$/, ".colour.webp");
 
 /** The first picture in a post, which becomes its panel. */
 export const coverOf = (body = "") => body.match(PICTURE)?.[0];
@@ -57,11 +52,7 @@ async function tinted(from: string, w: number, h: number) {
   return far;
 }
 
-async function draw(
-  from: string,
-  to: (t: "day" | "night") => string,
-  colour: string
-) {
+async function draw(from: string, to: (t: "day" | "night") => string) {
   const {
     data: g,
     w,
@@ -160,38 +151,6 @@ async function draw(
     night[i] = Math.round(day[i] * (1 - t) + (255 - day[i]) * t);
   }
   await save(night, "night");
-  await repaper(from, colour, paper);
-}
-
-const WHITE = 252; // --background in theme.css
-
-/** The painting in colour, with its cream paper swapped for white. */
-async function repaper(from: string, to: string, paper: Buffer) {
-  const { data: c, info } = await sharp(from)
-    .resize({ width: WIDTH })
-    .flatten({ background: "#fff" })
-    .toColourspace("srgb")
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  // The paper's own colour: the middle value of every bare spot.
-  const counts = [0, 1, 2].map(() => new Uint32Array(256));
-  let bare = 0;
-  for (let i = 0; i < paper.length; i++) {
-    if (!paper[i]) continue;
-    bare++;
-    for (let n = 0; n < 3; n++) counts[n][c[i * 3 + n]]++;
-  }
-  const tint = counts.map(count => {
-    let sum = 0;
-    return count.findIndex(v => (sum += v) >= bare / 2);
-  });
-  // A painting that fills its frame has no paper to swap. Otherwise the lightest
-  // few percent is only the paper's grain, so that goes too.
-  if (bare > paper.length * 0.08)
-    for (let i = 0; i < c.length; i++)
-      c[i] = Math.round(Math.min(1, c[i] / tint[i % 3] / 0.965) * WHITE);
-  await sharp(c, { raw: info }).webp({ quality: 86 }).toFile(to);
 }
 
 /** Astro integration: draws whatever is missing before dev or a build. */
@@ -207,13 +166,12 @@ export const inkPictures = () => ({
           const from = join("public/images", f);
           const to = (t: "day" | "night") =>
             join("public", inked(`/images/${f}`, t));
-          const last = join("public", coloured(`/images/${f}`));
           if (
-            existsSync(last) &&
-            statSync(last).mtimeMs > statSync(from).mtimeMs
+            existsSync(to("night")) &&
+            statSync(to("night")).mtimeMs > statSync(from).mtimeMs
           )
             return;
-          await draw(from, to, last);
+          await draw(from, to);
         })
       );
     },
@@ -224,7 +182,6 @@ type Node = { type: string; value?: string; children?: Node[] };
 
 /**
  * Swaps pictures in posts for their two ink versions; CSS shows the right one.
- * Clicking one opens it in colour (data-colour, in the post page).
  */
 export const rehypeInk = () => (tree: Node) => {
   const swap = (html: string) =>
@@ -235,10 +192,7 @@ export const rehypeInk = () => (tree: Node) => {
         .map(t =>
           tag
             .replace(src, inked(src, t))
-            .replace(
-              "<img",
-              `<img class="ink-${t}" loading="lazy" data-colour="${coloured(src)}"`
-            )
+            .replace("<img", `<img class="ink-${t}" loading="lazy"`)
         )
         .join("");
     });
