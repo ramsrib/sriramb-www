@@ -761,26 +761,23 @@ html:not([data-theme-choice="colour"]) [data-coloured] {
   display: none;
 }
 
-/* The paint that pours when colour is switched on or off (paint.ts) */
-.paint {
+/* The brush that paints the page when colour goes on or off (paint.ts) */
+.wet-paint {
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 98;
-  width: 100%;
+  inset: 0;
+  z-index: 99;
   overflow: hidden;
   pointer-events: none;
+  opacity: 0.001; /* at 0 the browser leaves it out of the transition too */
+}
+.wet-paint i {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 html[data-painting] {
-  :not(.paint) {
+  :not(.wet-paint i) {
     view-transition-name: none !important;
-  }
-  .paint-first {
-    view-transition-name: paint-first;
-  }
-  .paint-second {
-    z-index: 99;
-    view-transition-name: paint-second;
   }
   &::view-transition {
     pointer-events: none;
@@ -792,14 +789,10 @@ html[data-painting] {
     animation: none;
     mix-blend-mode: normal;
   }
-  &::view-transition-old(paint-first),
-  &::view-transition-old(paint-second) {
-    display: none;
-  }
-  &::view-transition-new(paint-first) {
-    transform-origin: 0 0;
-  }
   &::view-transition-new(root) {
-    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+    mask-image: var(--strokes);
+    mask-size: var(--stroke-size);
+    mask-repeat: no-repeat;
+    mask-position: 0 -300vh;
   }
 }

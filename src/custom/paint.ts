@@ -1,55 +1,23 @@
-// Colour arrives as cartoon paint: two thick coats, drawn like the rest of the site,
-// pour down the page and leave it coloured behind them. Leaving colour pours black
-// and white instead. Called by the theme button (scripts/theme.ts).
+// Colour is painted on: a wide dry brush sweeps over the page, back and forth from
+// top to bottom. The tip of each stroke is wet paint, and the coloured page appears
+// in the bristle marks behind it. Leaving colour does the same with ink. Called by
+// the theme button (scripts/theme.ts).
 //
-// Everything that moves is a flat, solid shape, so it is cheap to animate, and the
-// line where the old page becomes the new one is always hidden under the paint.
+// The strokes are scans of real ones (public/ink-art/strokes). Each picture is a
+// long full tail with the dry, ragged tip at its front; "-back" goes right to left.
 
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const COLOURS = ["#f4963a", "#3f8f6a"]; // the cat's orange, then pine
-const INKS = ["#111111", "#fcfcfc"];
+const STROKES = ["1", "2-back", "3", "1-back", "2"].map(
+  n => `/ink-art/strokes/${n}.webp`
+);
+const PAINT = ["#f0913a", "#4f9a75", "#e9b45f", "#e8743a", "#7fb08a"];
+// Sizes of a stroke, in page widths and in rows
+const LONG = 1.85;
+const TIP = 0.8;
+const THICK = 2.5;
+const SLOPE = 60 / 320; // how far it runs downhill, in its own heights
 let running: ViewTransition | undefined;
-
-/** One coat: a slab with fat round drips along the bottom, outlined in ink. */
-function coat(
-  name: string,
-  fill: string,
-  outline: string,
-  width: number,
-  slab: number,
-  longest: number
-) {
-  const between = (a: number, b: number) => a + Math.random() * (b - a);
-  let edge = "";
-  let glints = "";
-  let x = -30;
-  let wasLong = false;
-  while (x < width + 30) {
-    const gap = between(26, 58);
-    const wide = between(34, 74);
-    // Long and short take turns, or it looks like a comb.
-    const long = wasLong ? between(0.05, 0.35) : between(0.5, 1);
-    wasLong = !wasLong;
-    const end = slab + long * longest;
-    edge += `a${gap / 2} ${gap / 2} 0 0 1 ${gap} 0V${end}a${wide / 2} ${wide / 2} 0 0 0 ${wide} 0V${slab}`;
-    x += gap;
-    if (long > 0.5)
-      glints += `M${x + wide * 0.24} ${end - 34}v26q0 ${wide * 0.16} ${wide * 0.14} ${wide * 0.2}`;
-    x += wide;
-  }
-  // The top is a slow wave, seen once the paint has gone past.
-  let wave = `M${x} 26`;
-  for (let at = x; at > -30; at -= 180) wave += `q-45 -34 -90 0t-90 0`;
-  const height = slab + longest + 60;
-  const box = document.createElement("div");
-  box.className = `paint ${name}`;
-  box.style.height = `${height}px`;
-  box.innerHTML = `<svg width="${width}" height="${height}" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="${wave}L-30 ${slab}${edge}Z" fill="${fill}" stroke="${outline}"/>
-    <path d="${glints}" stroke="#fff" stroke-width="5" opacity="0.8"/></svg>`;
-  return box;
-}
 
 /** Fetches the pictures about to be shown, so none is blank under the wash. */
 export async function warm(dark: boolean) {
@@ -62,11 +30,14 @@ export async function warm(dark: boolean) {
     const box = img.parentElement!.getBoundingClientRect();
     return box.bottom > -200 && box.top < innerHeight + 200;
   });
-  const cat = new Image();
-  cat.src = "/ink-art/colour/cat-frames.png";
+  const extra = ["/ink-art/colour/cat-frames.png", ...STROKES].map(src => {
+    const img = new Image();
+    img.src = src;
+    return img;
+  });
   await Promise.race([
     Promise.allSettled(
-      [...wanted, cat].map(img => {
+      [...wanted, ...extra].map(img => {
         img.loading = "eager";
         return img.decode();
       })
@@ -75,80 +46,109 @@ export async function warm(dark: boolean) {
   ]);
 }
 
-/** Runs `change`, with paint pouring down between the old look and the new. */
+/** Runs `change`, with the new look painted over the old one. */
 export function paint(change: () => void, arriving: boolean) {
   running?.skipTransition();
   if (calm.matches || !document.startViewTransition) {
     change();
     return;
   }
-  const page = innerHeight;
-  const size = Math.min(1, page / 850);
-  const [first, second] = arriving ? COLOURS : INKS;
-  const before = getComputedStyle(root).getPropertyValue("--foreground");
-  const slab = 150 * size;
-  // The first coat starts under the second, so they pour as one.
-  const under = 40 * size;
-  const coats = [
-    coat(
-      "paint-first",
-      first,
-      before,
-      innerWidth,
-      slab + 50 * size,
-      190 * size
-    ),
-    coat(
-      "paint-second",
-      second,
-      "var(--foreground)",
-      innerWidth,
-      slab,
-      90 * size
-    ),
-  ];
-  const tall = under + slab + 50 * size + 190 * size * 1.25 + 60;
-  document.body.append(...coats);
-  root.toggleAttribute("data-painting", true);
+  const width = innerWidth;
+  const row = innerHeight / STROKES.length;
+  const tall = row * THICK;
+  const long = width * LONG;
+  const time = arriving ? 2500 : 1800;
 
-  const move = (running = document.startViewTransition(change));
+  const strokes = STROKES.map((src, n) => ({
+    src,
+    back: src.includes("back"),
+    top: row * (n + 0.5) - tall / 2 + (Math.random() - 0.5) * row * 0.25,
+    // Each begins while the one before is still finishing.
+    from: n * 0.155,
+    to: n * 0.155 + 0.38,
+  }));
+  /** Where a stroke is at a moment from 0 to 1. */
+  const place = (
+    { back, top, from, to }: (typeof strokes)[number],
+    t: number
+  ) => {
+    const p = Math.min(1, Math.max(0, (t - from) / (to - from)));
+    const gone = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2;
+    // From just outside the page until its full tail covers the page.
+    const slid = gone * long;
+    const x = back ? width - slid : slid - long;
+    return { x, y: top + (slid / long - 0.75) * SLOPE * tall };
+  };
+  const moments = Array.from({ length: 76 }, (_, i) => i / 75);
+
+  // The wet tips. Added while the page is frozen, and see-through on the page
+  // itself, so they are only ever seen inside the transition.
+  const tips = document.createElement("div");
+  tips.className = "wet-paint";
+  const addTips = () => {
+    const ink = getComputedStyle(root).getPropertyValue("--foreground");
+    for (const [n, { src, back }] of strokes.entries()) {
+      const tip = document.createElement("i");
+      tip.style.cssText = `
+        view-transition-name: tip-${n};
+        width: ${width * TIP}px;
+        height: ${tall}px;
+        background: linear-gradient(to ${back ? "left" : "right"}, transparent, ${arriving ? PAINT[n] : ink} 45%);
+        mask: url(${src}) ${back ? "0" : "100%"} 0 / ${long}px 100%`;
+      tips.append(tip);
+    }
+    document.body.append(tips);
+  };
+
+  root.toggleAttribute("data-painting", true);
+  const move = (running = document.startViewTransition(() => {
+    change();
+    addTips();
+  }));
   move.ready
-    .then(() => {
-      const timing = {
-        duration: arriving ? 2100 : 1500,
-        easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)",
-        fill: "both" as const,
-      };
-      const animate = (part: string, frames: PropertyIndexedKeyframes) =>
-        root.animate(frames, {
-          ...timing,
+    .then(async () => {
+      const moving: Animation[] = [];
+      const animate = (part: string, frames: PropertyIndexedKeyframes) => {
+        const animation = root.animate(frames, {
+          duration: time,
+          fill: "both",
           pseudoElement: `::view-transition-${part}`,
         });
-      const fall = (from: number) => ({
-        transform: [
-          `translateY(${from - tall}px)`,
-          `translateY(${from + page + 20}px)`,
-        ],
-      });
-      animate("group(paint-second)", fall(0));
-      animate("group(paint-first)", fall(under));
-      // The drips stretch as they run.
-      animate("new(paint-first)", {
-        transform: ["scaleY(0.7)", "scaleY(1.25)"],
-      });
-      // The new page ends halfway up the second coat.
-      const line = slab * 0.55;
-      const above = (y: number) =>
-        `polygon(0 -9999px, 100% -9999px, 100% ${y}px, 0 ${y}px)`;
+        animation.pause();
+        moving.push(animation);
+      };
+      const px = (s: (typeof strokes)[number], t: number) => {
+        const { x, y } = place(s, t);
+        return `${x}px ${y}px`;
+      };
       animate("new(root)", {
-        clipPath: [above(line - tall), above(line + page + 20)],
+        maskPosition: moments.map(t => strokes.map(s => px(s, t)).join(",")),
       });
+      for (const [n, s] of strokes.entries())
+        animate(`group(tip-${n})`, {
+          transform: moments.map(t => {
+            const { x, y } = place(s, t);
+            const shift = s.back ? 0 : long - width * TIP;
+            return `translate(${x + shift}px, ${y}px)`;
+          }),
+        });
+      // Let the browser get its pictures ready first, or the clock runs without
+      // it and the first stroke turns up halfway across.
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      for (const animation of moving) animation.play();
     })
     .catch(() => {}); // skipped: the change itself has still been made
+  root.style.setProperty(
+    "--strokes",
+    strokes.map(s => `url(${s.src})`).join(",")
+  );
+  root.style.setProperty("--stroke-size", `${long}px ${tall}px`);
   move.finished.finally(() => {
-    for (const c of coats) c.remove();
+    tips.remove();
     if (running !== move) return;
     running = undefined;
     root.removeAttribute("data-painting");
+    root.style.removeProperty("--strokes");
+    root.style.removeProperty("--stroke-size");
   });
 }
