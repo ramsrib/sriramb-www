@@ -1,97 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Diagram of the two-tap XMOS XU316 audio pipeline showing why v2 trained on laptop mic and channel 0 while microWakeWord only hears channel 1">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="448" viewBox="0 0 740 448" role="img" aria-label="Why v2 never heard the wake-word microphone. The puck’s dual MEMS mics feed the XMOS XU316. After hardware AEC, IC and NS, ch0 goes through automatic gain control to the Vapi live call. Its 84 clips were v2 negatives. The 22 v2 positive takes came from the laptop mic in Audacity, bypassing XMOS. Neither used ch1. Only ch1, tapped before AGC with +4× gain, feeds microWakeWord, 57 KB streaming on ESP32. mic_tap captured 108 live room clips from ch1 over Wi-Fi for v3, with 66 for training, 16 for validation and 26 for testing.">
   <defs>
     <style>
-      .bg { fill: #fafafa; }
-      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .sub { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #475569; }
-      .lbl { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
-      .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; fill: #475569; }
-      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; font-weight: 700; }
+      @font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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)}
+      text,tspan{font-family:"Patrick Hand"}
+      text{font-size:18px;fill:#24201C;color:#24201C}
+      .title,.head,.bold{stroke:currentColor;stroke-width:0.5px;paint-order:stroke;stroke-linejoin:round}
+      .title{font-size:32px;stroke-width:0.9px}
+      .head{font-size:23px}
+      .bold{font-size:21px}
+      .bold.hit{font-size:22px}
+      .note{fill:#61574D;color:#61574D;font-size:17.5px}
+      .miss{fill:#A84A17;color:#A84A17}
+      .hit{fill:#24634A;color:#24634A}
+      tspan[font-weight="400"]{stroke:none}
+      .ink,.route{stroke:#24201C;stroke-width:2.35;stroke-linejoin:round;stroke-linecap:round;fill:none;filter:url(#nib)}
+      .route{stroke-width:2.5}
+      .thin{stroke-width:2}
+      .wash{filter:url(#wash)}
     </style>
-    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
-    </marker>
-    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
-    </marker>
+    <filter id="nib" x="-5%" y="-8%" width="110%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="3" seed="11" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wash" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".105 .19" numOctaves="4" seed="24" result="pool"/>
+      <feDisplacementMap in="SourceGraphic" in2="pool" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".65"/>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".24 .53" numOctaves="3" seed="6"/>
+      <feColorMatrix values="0 0 0 0 .38  0 0 0 0 .34  0 0 0 0 .30  .082 0 0 0 -.027"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <rect id="sheet" width="740" height="448" rx="6" fill="#FAF5EC"/>
   </defs>
+  <use href="#sheet"/>
+  <use href="#sheet" filter="url(#paper)"/>
 
-  <rect width="760" height="400" rx="10" class="bg"/>
+  <text class="title" x="370" y="40" text-anchor="middle">Why v2 never heard the wake-word microphone</text>
+  <path class="wash" fill="#E07B1F" opacity=".66" d="M189 46 Q255 41 330 44 L323 48 Q270 46 192 51Z"/>
 
-  <!-- Header -->
-  <text x="24" y="30" class="title">Why v2 never heard the wake-word microphone</text>
-  <text x="24" y="48" class="sub">Two taps inside the XMOS XU316 pipeline vs. where v2 and v3 training audio actually came from.</text>
+  <!-- The dual microphones on the little table -->
+  <g class="wash" fill="#DFC9A6">
+    <path opacity=".48" d="M17 223Q61 212 111 220L124 226Q79 231 26 228Z"/>
+    <path d="M36 178L46 180 40 224 31 222ZM92 182L102 179 110 222 101 225ZM65 185L73 185 71 216 63 216Z"/>
+    <path fill="#E8CDAD" d="M22 168 Q30 155 65 155T116 164L115 180Q66 194 24 180Z"/>
+    <path d="M24 171Q71 182 115 170L116 178Q79 192 25 180Z"/>
+    <path fill="#61574D" opacity=".29" d="M41 164Q53 157 92 162L99 167Q70 173 41 166Z"/>
+  </g>
+  <g class="ink">
+    <path d="M37 182Q34 196 31 219Q31 225 40 222L46 184M65 186L63 214Q65 217 71 215L73 186M93 184Q98 203 100 222Q103 225 109 221L102 182"/>
+    <path d="M24 166C28 154 107 154 115 165Q117 169 115 177C110 188 36 188 25 178Q23 175 24 166Z"/>
+    <path class="thin" d="M25 168C35 178 104 177 114 168"/>
+    <path fill="#FAF5EC" d="M46 145C45 135 92 135 93 145L92 160C91 168 49 168 46 160Z"/>
+    <path d="M53 128L46 120M68 123L67 111M83 127L91 117"/>
+  </g>
+  <path class="wash" fill="#DFC9A6" opacity=".5" d="M47 147Q54 160 92 149L92 159Q78 169 46 161Z"/>
+  <g class="ink thin">
+    <path opacity=".62" stroke="#61574D" d="M50 149Q71 155 89 149"/>
+    <path d="M61 145h1M69 143h1M76 145h1M69 147h1"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="head" x="69" y="253">Puck mics</text>
+    <text class="note" x="69" y="273">Dual MEMS</text>
+  </g>
 
-  <!-- Left input: Puck mics -->
-  <rect x="24" y="132" width="84" height="52" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.25"/>
-  <text x="66" y="155" text-anchor="middle" class="lbl">Puck mics</text>
-  <text x="66" y="170" text-anchor="middle" class="mono-sm">dual MEMS</text>
+  <!-- Hardware stages, then the two taps -->
+  <g transform="rotate(-1.2 225 181)">
+  <g class="ink" fill="#DFC9A6">
+    <path fill="#DFC9A6" d="M172 127l-1-10 8-1 1 11M196 127v-11h8l1 11M221 127v-11l8 1v10M246 127l1-11h8l-1 11M270 127v-11l8 1v10
+      M171 234v11l8 1 1-11M196 234l1 12h8v-12M221 234v12l8-1v-11M245 234v11h8l1-11M270 234v11l8 1v-12"/>
+    <path fill="#DFC9A6" d="M158 129Q160 125 169 126C208 127 250 124 288 126Q294 126 294 133L295 226Q295 236 287 236L167 236Q158 236 158 229Z"/>
+  </g>
+  <path fill="#FAF5EC" d="M159 130L289 128L291 230L159 232Z"/>
+  <g class="wash" fill="#E8CDAD">
+    <path opacity=".57" d="M158 127L293 125 290 232 161 233Z"/>
+    <path opacity=".8" d="M161 126L178 126 168 140 166 214Q207 225 280 215L292 200 292 229 159 233Z"/>
+  </g>
+  <g class="ink thin">
+    <path d="M158 136L158 225Q158 232 165 232Q227 230 285 231Q291 232 291 224L290 132Q290 125 282 126"/>
+    <path d="M168 136l1 0"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="head" x="225" y="158">XMOS XU316</text>
+    <text x="225" y="181">4-stage DSP</text>
+    <text class="bold" x="225" y="211">AEC + IC + NS</text>
+  </g></g>
+  <g class="route">
 
-  <line x1="108" y1="158" x2="132" y2="158" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-s)"/>
+    <path d="M103 145Q128 145 147 158M140 148L148 158 136 160"/>
+    <path d="M295 181L329 181C328 159 327 125 340 112Q349 103 372 104M363 98L373 104 363 110"/>
+    <path d="M329 181C330 203 325 228 343 239Q352 245 372 244M363 237L373 244 363 250"/>
+    <path fill="#24201C" d="M326 181a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+  </g>
 
-  <!-- XMOS XU316 container -->
-  <rect x="136" y="68" width="320" height="184" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="5 3"/>
-  <text x="150" y="88" class="mono" style="font-weight:700;fill:#475569">XMOS XU316 (4-stage DSP)</text>
+  <g class="wash">
+    <path fill="#E8CDAD" opacity=".8" d="M382 91Q414 83 438 91L440 115Q412 123 382 117Z"/>
+    <path fill="#24634A" opacity=".21" d="M381 231Q406 223 437 228L440 257Q409 262 381 257Z"/>
+  </g>
+  <g class="ink">
+    <path d="M403 86C432 82 444 92 441 106C438 124 385 130 380 108Q375 91 404 86"/>
+    <path d="M407 226C427 225 441 229 441 244C441 265 383 271 380 246C378 233 392 226 409 226"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="head" x="410" y="110">ch0</text>
+    <text x="417" y="146">After auto gain (AGC)</text>
+    <text class="head hit" x="410" y="250">ch1</text>
+    <text x="410" y="285">Before AGC</text>
+    <text x="410" y="305">+4× gain</text>
+  </g>
+  <g class="route">
+    <path d="M449 104Q478 102 514 103M504 96L515 103 505 110"/>
+    <g stroke="#24634A">
+      <path d="M449 244Q477 245 514 243M504 237L515 243 505 250"/>
+      <path stroke-dasharray="6 7" d="M481 244C479 276 483 320 481 351Q481 365 494 365L513 365"/>
+      <path d="M504 358L515 365 505 371"/>
+      <path fill="#24634A" d="M478 244a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+    </g>
+  </g>
+  <g class="wash">
+    <path fill="#E07B1F" opacity=".27" d="M522 127Q569 121 632 123L627 138Q578 137 523 143Z"/>
+    <path fill="#24634A" opacity=".18" d="M523 381Q609 379 714 378L709 394 525 396Z"/>
+    <path fill="#E07B1F" opacity=".26" d="M150 375Q188 372 249 373L247 388 149 391Z"/>
+  </g>
+  <text class="head" x="528" y="108">Vapi live call</text>
+  <text class="bold miss" x="528" y="136">v2 negatives</text>
+  <text x="528" y="158">84 call clips</text>
 
-  <!-- Shared front block: AEC + NS -->
-  <rect x="150" y="130" width="108" height="56" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="204" y="154" text-anchor="middle" class="lbl" style="font-size:11px">Hardware AEC</text>
-  <text x="204" y="170" text-anchor="middle" class="mono-sm">+ IC + NS</text>
+  <text class="head hit" x="528" y="248">microWakeWord</text>
+  <text x="528" y="271">Listens only to ch1</text>
+  <text class="note" x="528" y="292">57 KB streaming on ESP32</text>
 
-  <!-- Split to Top branch (ch0 - AGC) -->
-  <path d="M 258 148 L 284 148 L 284 118 L 306 118" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
-  <rect x="312" y="98" width="132" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="378" y="116" text-anchor="middle" class="lbl" style="font-size:11px;fill:#1d4ed8">Auto Gain (AGC)</text>
-  <text x="378" y="131" text-anchor="middle" class="mono-sm" fill="#1e40af">Channel 0 (post-AGC)</text>
+  <text class="head" x="528" y="363">mic_tap <tspan class="note">over Wi-Fi</tspan></text>
+  <text class="bold hit" x="528" y="390">v3 · 108 live room clips</text>
+  <text class="note" x="528" y="412">66 train · 16 val · 26 test</text>
 
-  <!-- Split to Bottom branch (ch1 - pre-AGC) -->
-  <path d="M 258 168 L 284 168 L 284 202 L 306 202" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-t)"/>
-  <rect x="312" y="180" width="132" height="44" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
-  <text x="378" y="199" text-anchor="middle" class="lbl" style="font-size:11px;fill:#0f766e">Taps before AGC</text>
-  <text x="378" y="214" text-anchor="middle" class="mono-sm" fill="#115e59">Channel 1 (+4x gain)</text>
-
-  <!-- Arrow Ch0 -> Vapi live call -->
-  <line x1="444" y1="118" x2="546" y2="118" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
-  <text x="498" y="110" text-anchor="middle" class="mono-sm" fill="#1d4ed8">ch0</text>
-
-  <rect x="554" y="88" width="182" height="60" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.25"/>
-  <text x="645" y="109" text-anchor="middle" class="lbl" fill="#1e3a8a">Vapi live call</text>
-  <rect x="568" y="118" width="154" height="21" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
-  <text x="645" y="132" text-anchor="middle" class="badge" fill="#92400e">v2 negs: 84 call clips</text>
-
-  <!-- Arrow Ch1 -> microWakeWord -->
-  <line x1="444" y1="202" x2="546" y2="202" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-t)"/>
-  <text x="498" y="194" text-anchor="middle" class="mono-sm" style="font-weight:700;fill:#0f766e">ch1</text>
-
-  <rect x="554" y="176" width="182" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="645" y="199" text-anchor="middle" class="lbl" fill="#0f766e">microWakeWord</text>
-  <text x="645" y="215" text-anchor="middle" class="mono-sm" fill="#115e59">57 KB streaming on ESP32</text>
-
-  <!-- Dashed tap from ch1 -> mic_tap (v3) -->
-  <line x1="498" y1="202" x2="498" y2="288" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <line x1="498" y1="288" x2="546" y2="288" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-t)"/>
-
-  <rect x="554" y="256" width="182" height="68" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="645" y="276" text-anchor="middle" class="lbl" style="font-size:11px;fill:#166534">mic_tap (WiFi capture)</text>
-  <text x="645" y="292" text-anchor="middle" class="mono-sm" style="font-weight:700;fill:#15803d">v3: 108 live room clips</text>
-  <text x="645" y="307" text-anchor="middle" class="mono-sm" fill="#166534">66 train · 16 val · 26 test</text>
-
-  <!-- Detached mismatch box (bottom-left): Laptop mic in Audacity -->
-  <rect x="24" y="264" width="236" height="60" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-  <text x="38" y="284" class="lbl" style="font-size:11px;fill:#92400e">Laptop mic in Audacity</text>
-  <text x="38" y="299" class="mono-sm" style="font-weight:700;fill:#b45309">v2 positives: 22 takes</text>
-  <text x="38" y="314" class="mono-sm" fill="#92400e">different mic, zero XMOS DSP</text>
-
-  <!-- Red dashed mismatch line toward ch1 -->
-  <line x1="260" y1="294" x2="424" y2="294" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
-  <rect x="278" y="283" width="132" height="20" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="344" y="297" text-anchor="middle" class="badge" fill="#b91c1c">never saw channel 1</text>
-
-  <!-- Bottom summary pill -->
-  <rect x="24" y="346" width="712" height="34" rx="6" fill="#f1f5f9"/>
-  <text x="380" y="367" text-anchor="middle" class="mono" style="fill:#334155">v2 trained on laptop audio + ch0 call clips. microWakeWord only ever listens to ch1.</text>
+  <!-- The laptop recording never enters the puck signal chain. -->
+  <g transform="rotate(-2 80 376)">
+  <g class="wash">
+    <path fill="#DFC9A6" opacity=".58" d="M19 411L121 407 143 414Q107 421 20 417Z"/>
+    <path fill="#E8CDAD" d="M38 343L120 341 117 399 134 412 23 412 41 397Z"/>
+    <path fill="#DFC9A6" d="M27 405Q96 412 129 404L135 414 24 414Z"/>
+  </g>
+  <g class="ink">
+    <path d="M41 396L37 347Q36 341 43 341L115 340Q121 340 120 347L117 396M41 396Q83 397 117 396L134 409Q133 415 127 415L30 415Q24 415 23 410Z"/>
+    <path fill="#FAF5EC" class="thin" d="M44 348L113 347 111 390Q76 391 47 390Z"/>
+    <path class="thin" d="M24 410Q76 411 133 409M43 401L114 401M69 406H88"/>
+    <path fill="#E07B1F" d="M73 359C73 352 84 352 84 359L84 369C84 376 73 375 73 369Z"/>
+    <path class="thin" d="M68 367C67 382 90 382 89 366M79 379L79 384M73 384H85M59 362L63 365M98 361L94 365"/>
+  </g>
+  </g>
+  <text class="head" x="155" y="358">Laptop mic in Audacity</text>
+  <text class="bold miss" x="155" y="385">v2 positives <tspan font-weight="400" fill="#24201C">· 22 takes</tspan></text>
+  <text class="note" x="155" y="408">No XMOS DSP or ch1</text>
+  <g class="route" style="stroke:#E07B1F">
+    <path stroke-dasharray="6 7" d="M345 381Q402 374 409 344"/>
+    <path d="M401 322Q407 328 418 339M418 321L401 340"/>
+  </g>
 </svg>
