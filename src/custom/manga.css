@@ -19,7 +19,7 @@ kbd {
 }
 
 /* Day and night drawings */
-[class^="ink-"] {
+img[class^="ink-"] {
   display: none !important;
 }
 [data-theme="light"]:not([data-theme-choice="colour"]) .ink-day,
@@ -761,38 +761,36 @@ html:not([data-theme-choice="colour"]) [data-coloured] {
   display: none;
 }
 
-/* The brush that paints the page when colour goes on or off (paint.ts) */
-.wet-paint {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
+/* The old look, lying over the new one and fading away (paint.ts) */
+.ink-cover {
+  position: absolute;
+  isolation: isolate;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.001; /* at 0 the browser leaves it out of the transition too */
-}
-.wet-paint i {
-  position: absolute;
-  top: 0;
-  left: 0;
+  will-change: opacity;
 }
 html[data-painting] {
-  :not(.wet-paint i) {
+  * {
     view-transition-name: none !important;
   }
-  &::view-transition {
-    pointer-events: none;
-    overflow: clip;
+  .scene img {
+    transition: none;
   }
-  &::view-transition-group(*),
-  &::view-transition-old(*),
-  &::view-transition-new(*) {
-    animation: none;
-    mix-blend-mode: normal;
+  /* The small touches of colour come along at the same pace. */
+  .app-prose a,
+  .weather-btn svg,
+  .heart path,
+  .astro-code code,
+  .frames {
+    transition: 1s ease-in-out;
+    transition-property:
+      color, text-decoration-color, fill, stroke, filter, background-image;
   }
+  /* Black paper to white, or back, when colour needs the other one */
+  &::view-transition-group(root),
+  &::view-transition-old(root),
   &::view-transition-new(root) {
-    mask-image: var(--strokes);
-    mask-size: var(--stroke-size);
-    mask-repeat: no-repeat;
-    mask-position: 0 -300vh;
+    animation-duration: 0.35s;
+    animation-timing-function: ease-in-out;
   }
 }

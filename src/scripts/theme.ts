@@ -1,4 +1,4 @@
-import { paint, warm } from "@/custom/paint";
+import { paint, settle, warm } from "@/custom/paint";
 
 const THEME_KEY = "theme";
 const CHOICES = ["system", "light", "dark", "colour"] as const;
@@ -27,15 +27,15 @@ function persist(): void {
   }
 }
 
-function reflect(): void {
-  const dark = choice === "dark" || (choice !== "light" && systemDark.matches);
+const isDark = () =>
+  choice === "dark" || (choice !== "light" && systemDark.matches);
+
+/** Black or white page. */
+function reflectPaper(): void {
+  const dark = isDark();
   const root = document.documentElement;
   root.setAttribute("data-theme", dark ? "dark" : "light");
-  root.setAttribute("data-theme-choice", choice); // picks the button's icon
   root.classList.toggle("dark", dark);
-  const button = document.querySelector("#theme-btn");
-  button?.setAttribute("aria-label", `Theme: ${choice}`);
-  button?.setAttribute("title", `Theme: ${choice}`);
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.
@@ -45,6 +45,20 @@ function reflect(): void {
     ?.setAttribute("content", bg);
 }
 
+/** Ink or colour, and the button's icon. */
+function reflectChoice(): void {
+  document.documentElement.setAttribute("data-theme-choice", choice);
+  const button = document.querySelector("#theme-btn");
+  button?.setAttribute("aria-label", `Theme: ${choice}`);
+  button?.setAttribute("title", `Theme: ${choice}`);
+}
+
+function reflect(): void {
+  settle();
+  reflectPaper();
+  reflectChoice();
+}
+
 function setup(): void {
   reflect();
   const button = document.querySelector("#theme-btn");
@@ -52,17 +66,21 @@ function setup(): void {
     const before = choice;
     choice = next();
     persist();
-    if (choice === "colour") {
-      const now = choice;
-      await warm(systemDark.matches);
-      if (now !== choice) return; // clicked again while it was loading
-      paint(reflect, true);
-    } else if (before === "colour") paint(reflect, false);
-    else reflect();
+    if (choice !== "colour" && before !== "colour") {
+      reflect();
+      return;
+    }
+    const now = choice;
+    const arriving = now === "colour";
+    await warm(systemDark.matches, arriving);
+    if (now !== choice) return; // clicked again while it was loading
+    const flips =
+      document.documentElement.classList.contains("dark") !== isDark();
+    paint(reflectPaper, reflectChoice, { arriving, flips });
   });
   // Colour is one click away: have its pictures ready.
   button?.addEventListener("pointerenter", () => {
-    if (next() === "colour") warm(systemDark.matches);
+    if (next() === "colour") warm(systemDark.matches, true);
   });
 }
 
