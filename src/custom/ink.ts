@@ -152,7 +152,10 @@ export const inkPictures = () => ({
 
 type Node = { type: string; value?: string; children?: Node[] };
 
-/** Swaps pictures in posts for their two ink versions; CSS shows the right one. */
+/**
+ * Swaps pictures in posts for their two ink versions; CSS shows the right one.
+ * Clicking one opens the original, in colour (data-colour, in the post page).
+ */
 export const rehypeInk = () => (tree: Node) => {
   const swap = (html: string) =>
     html.replace(/<img\b[^>]*>/g, tag => {
@@ -162,7 +165,10 @@ export const rehypeInk = () => (tree: Node) => {
         .map(t =>
           tag
             .replace(src, inked(src, t))
-            .replace("<img", `<img class="ink-${t}" loading="lazy"`)
+            .replace(
+              "<img",
+              `<img class="ink-${t}" loading="lazy" data-colour="${src}"`
+            )
         )
         .join("");
     });

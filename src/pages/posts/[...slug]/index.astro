@@ -584,7 +584,12 @@ const ogImage = ogImageUrl
     }
 
     function activate(image) {
-      open(image.currentSrc || image.src, image.alt, image);
+      // The page shows pictures in ink; up close they are in colour.
+      open(
+        image.dataset.colour || image.currentSrc || image.src,
+        image.alt,
+        image
+      );
     }
 
     article.addEventListener("click", e => {
