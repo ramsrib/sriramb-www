@@ -102,8 +102,8 @@ body:has([data-layout="index"]) header > div {
 .scene .night {
   mix-blend-mode: screen;
 }
-/* Snow falls outside: the mask is the sky between the window bars. */
-.window-snow {
+/* The weather falls outside: the mask is the sky between the window bars. */
+.window-weather {
   position: absolute;
   inset: 0;
   width: 100%;

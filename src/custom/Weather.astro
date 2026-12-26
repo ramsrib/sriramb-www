@@ -1,21 +1,23 @@
 ---
-// Quiet snow, in two places: down the empty margins beside the page, never over
-// the words, and outside the window in the home page drawing (.window-snow). By
-// day flakes are small inked circles, by night white dots. While someone reads,
-// it slows down and gets fainter. Any [data-snow-toggle] button turns it on or
-// off, and the reader's choice is remembered.
+// Quiet weather: snow, rain, leaves or petals, to suit the season where the
+// reader is (see season.ts; mood.ts can fix one for everybody). It falls in two
+// places: down the empty margins beside the page, never over the words, and
+// outside the window in the home page drawing (.window-weather). By day it is
+// inked outlines, by night white shapes. While someone reads, it slows down and
+// gets fainter. Any [data-weather-toggle] button turns it on or off, and the
+// reader's choice is remembered. Add ?weather=rain to an address to try one.
 import { mood } from "./mood";
 ---
 
 <canvas
-  id="snow"
-  data-default={mood.snow ? "on" : "off"}
-  transition:persist="snow"
+  id="weather"
+  data-kind={mood.weather}
+  transition:persist="weather"
   aria-hidden="true"
 ></canvas>
 
 <style>
-  #snow {
+  #weather {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -26,7 +28,9 @@ import { mood } from "./mood";
 </style>
 
 <script>
-  const KEY = "snow";
+  import { KINDS, type Kind, weatherFor } from "./season";
+
+  const KEY = "snow"; // its first name, kept so readers' choices still count
   const FADE = 40; // px over which flakes fade out beside the page
   const FRAME = 1000 / 30;
 
@@ -41,7 +45,29 @@ import { mood } from "./mood";
   };
 
   const root = document.documentElement;
-  const canvas = document.querySelector<HTMLCanvasElement>("#snow")!;
+  const canvas = document.querySelector<HTMLCanvasElement>("#weather")!;
+  const kind: Kind = (() => {
+    const asked = [
+      new URLSearchParams(location.search).get("weather"),
+      canvas.dataset.kind,
+    ];
+    return (
+      KINDS.find(k => asked.includes(k)) ??
+      weatherFor(
+        new Date().getMonth(),
+        Intl.DateTimeFormat().resolvedOptions().timeZone ?? ""
+      )
+    );
+  })();
+  // How each falls: speed and sway against snow's, and how few there are.
+  const { speed, sway, rare } = {
+    snow: { speed: 1, sway: 1, rare: 1 },
+    rain: { speed: 15, sway: 0, rare: 1.1 },
+    leaves: { speed: 1.7, sway: 3, rare: 3.4 },
+    petals: { speed: 1.3, sway: 2.2, rare: 2 },
+  }[kind];
+  const SLANT = 0.1; // of the rain
+
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
   // Storage can be blocked; then the choice lasts until the page is reloaded.
@@ -60,14 +86,14 @@ import { mood } from "./mood";
     }
   }
 
-  let on = (saved() ?? canvas.dataset.default) === "on";
-  let level = on ? 1 : 0; // eases between 0 and 1, so snow starts and stops gently
+  let on = (saved() ?? (canvas.dataset.kind === "off" ? "off" : "on")) === "on";
+  let level = on ? 1 : 0; // eases between 0 and 1, so it starts and stops gently
   let calm = 1; // eases down to 0.55 while someone reads a post
   let clock = 0; // runs slower when calm, so flakes sway slower too
   let timer = 0;
   let last = 0;
 
-  /** One canvas of snow. `side` keeps x out of the page in the middle. */
+  /** One canvas of weather. `side` keeps x out of the page in the middle. */
   class Sky {
     flakes: Flake[] = [];
     w = 0;
@@ -99,15 +125,18 @@ import { mood } from "./mood";
       if (w === this.w && margin === this.margin) return;
       this.w = w;
       this.margin = margin;
-      const count = Math.min(280, Math.round((margin * 2 * h) / this.density));
+      const count = Math.min(
+        280,
+        Math.round((margin * 2 * h) / (this.density * rare))
+      );
       this.flakes = Array.from({ length: count }, () => {
         const near = Math.random() ** 2; // mostly far away: small and slow
         return {
           x: this.place(),
           y: Math.random() * h,
           r: (1.1 + near * 2) * this.scale,
-          speed: (9 + near * 15) * this.scale,
-          sway: 5 + Math.random() * 10,
+          speed: (9 + near * 15) * this.scale * speed,
+          sway: (5 + Math.random() * 10) * sway,
           phase: Math.random() * Math.PI * 2,
         };
       });
@@ -115,11 +144,73 @@ import { mood } from "./mood";
     fall(dt: number) {
       for (const f of this.flakes) {
         f.y += f.speed * dt;
-        if (f.y > this.h + 6) {
-          f.y = -6;
+        if (kind === "rain") f.x -= f.speed * SLANT * dt;
+        if (f.y > this.h + 24) {
+          f.y = -12;
           f.x = this.place();
         }
       }
+    }
+    shape(f: Flake, x: number, night: boolean) {
+      const { pen } = this;
+      if (kind === "rain") {
+        const long = 7 + f.r * 5;
+        pen.strokeStyle = night ? "#f0f0f0" : "#111";
+        pen.lineWidth = 0.5 + f.r * 0.2;
+        pen.beginPath();
+        pen.moveTo(x, f.y);
+        pen.lineTo(x + long * SLANT, f.y - long);
+        pen.stroke();
+        return;
+      }
+      pen.beginPath();
+      if (kind === "snow") {
+        pen.arc(x, f.y, f.r, 0, Math.PI * 2);
+        pen.fill();
+        if (!night) pen.stroke();
+        return;
+      }
+      // Leaves and petals rock from side to side and turn over as they fall.
+      const t = clock / 2.6 + f.phase;
+      const long = f.r * (kind === "leaves" ? 3.4 : 2.1);
+      const wide = long * (0.25 + 0.35 * Math.abs(Math.cos(t * 0.9)));
+      pen.save();
+      pen.translate(x, f.y);
+      pen.rotate(f.phase + Math.cos(t) * 0.9);
+      pen.moveTo(-long, 0);
+      if (kind === "leaves") {
+        pen.quadraticCurveTo(0, -wide * 2, long, 0);
+        pen.quadraticCurveTo(0, wide * 2, -long, 0);
+      } else {
+        // Round at one end, with the little notch of a cherry petal.
+        pen.bezierCurveTo(
+          -long * 0.2,
+          -wide * 1.7,
+          long,
+          -wide * 1.3,
+          long,
+          -wide * 0.2
+        );
+        pen.lineTo(long * 0.7, 0);
+        pen.lineTo(long, wide * 0.2);
+        pen.bezierCurveTo(long, wide * 1.3, -long * 0.2, wide * 1.7, -long, 0);
+      }
+      pen.fill();
+      if (!night) pen.stroke();
+      if (kind === "leaves") {
+        // The rib, and a bit of stalk.
+        pen.strokeStyle = "#111";
+        pen.beginPath();
+        pen.moveTo(-long, 0);
+        pen.lineTo(long * 0.6, 0);
+        pen.stroke();
+        pen.strokeStyle = night ? "#f0f0f0" : "#111";
+        pen.beginPath();
+        pen.moveTo(-long, 0);
+        pen.lineTo(-long * 1.45, 0);
+        pen.stroke();
+      }
+      pen.restore();
     }
     paint(strength: number) {
       const { pen, w, h } = this;
@@ -129,15 +220,15 @@ import { mood } from "./mood";
       pen.strokeStyle = "#111";
       pen.lineWidth = 1;
       const page = this.middle();
+      // Rain is only a line, so outside the window it needs more ink.
+      const ink =
+        kind !== "rain" ? [0.5, 0.8] : page ? [0.32, 0.42] : [0.75, 0.75];
       for (const f of this.flakes) {
         const x = f.x + Math.sin(clock / 2.6 + f.phase) * f.sway * this.scale;
         const gap = page ? (Math.abs(x - w / 2) - page / 2) / FADE : 1;
         if (gap <= 0) continue;
-        pen.globalAlpha = strength * Math.min(1, gap) * (night ? 0.8 : 0.5);
-        pen.beginPath();
-        pen.arc(x, f.y, f.r, 0, Math.PI * 2);
-        pen.fill();
-        if (!night) pen.stroke();
+        pen.globalAlpha = strength * Math.min(1, gap) * ink[night ? 1 : 0];
+        this.shape(f, x, night);
       }
     }
   }
@@ -194,12 +285,12 @@ import { mood } from "./mood";
   }
 
   function label() {
-    for (const b of document.querySelectorAll("[data-snow-toggle]"))
+    for (const b of document.querySelectorAll("[data-weather-toggle]"))
       b.setAttribute("aria-pressed", String(on));
   }
 
   document.addEventListener("click", e => {
-    if (!(e.target as Element).closest("[data-snow-toggle]")) return;
+    if (!(e.target as Element).closest("[data-weather-toggle]")) return;
     on = !on;
     save(on ? "on" : "off");
     label();
@@ -212,8 +303,9 @@ import { mood } from "./mood";
   document.addEventListener("visibilitychange", run);
   still.addEventListener("change", run);
   document.addEventListener("astro:page-load", () => {
-    const glass = document.querySelector<HTMLCanvasElement>(".window-snow");
-    outside = glass && new Sky(glass, 0.9, 1900, () => 0);
+    const glass = document.querySelector<HTMLCanvasElement>(".window-weather");
+    outside =
+      glass && new Sky(glass, 0.9, kind === "rain" ? 1100 : 1900, () => 0);
     label();
     resize();
     run();

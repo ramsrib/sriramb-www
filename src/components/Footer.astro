@@ -18,13 +18,13 @@ const currentYear = new Date().getFullYear();
   class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
-  {/* Petting the cat turns the snow on or off (see Snow.astro). */}
+  {/* Petting the cat turns the weather on or off (see Weather.astro). */}
   {mood.cat && (
     <button
       type="button"
       class="footer-cat"
-      data-snow-toggle
-      aria-label="Snow"
+      data-weather-toggle
+      aria-label="Weather"
       title="Pet the cat"
     >
       <img src="/ink-art/cat-asleep.png" alt="" />

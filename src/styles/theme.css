@@ -26,7 +26,6 @@
   --outside: #fcfcfc;
   --shadow: transparent;
   --pines: #111111;
-  --snow: #111111;
 }
 
 [data-theme="dark"] {
@@ -41,5 +40,4 @@
   --outside: #0e0e0e;
   --shadow: transparent;
   --pines: #f0f0f0;
-  --snow: #f0f0f0;
 }

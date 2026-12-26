@@ -7,6 +7,9 @@ export const mood = {
   cat: true,
   /** Typed pines at the bottom of the side margins. */
   trees: false,
-  /** Whether it snows until a reader says otherwise (by clicking the cat). */
-  snow: true,
+  /**
+   * What falls outside: "auto" suits the season where each reader is. "snow",
+   * "rain", "leaves" or "petals" gives everybody the same, "off" starts it off.
+   */
+  weather: "auto",
 };
