@@ -84,7 +84,10 @@ an unrelated Day-1 keyword hit to a Day-15 semantic hit and turn two misses into
 winner.
 
 <figure>
-  <img src="/images/recall-v04/session-vs-chunk-rrf.svg" alt="Diagram comparing session-level fusion with chunk-level RRF and pure MaxP" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/recall-v04/session-vs-chunk-rrf-phone.svg" />
+    <img src="/images/recall-v04/session-vs-chunk-rrf.svg" alt="Diagram comparing session-level fusion with chunk-level RRF and pure MaxP" />
+  </picture>
   <figcaption>How a 13,029-chunk session beat a focused one until I moved RRF down to the chunk level.</figcaption>
 </figure>
 
@@ -131,8 +134,8 @@ Then I ran hybrid mode, which is the default and what my agents actually call:
 | `qwen3-embedding:4b@1024` | 1024 | 542 MB | 0.828 | 1.000 | 1.000 | 0.902 | 0.891 | 1,481 |
 | `qwen3-embedding:4b@512` | 512 | 484 MB | 0.810 | 1.000 | 1.000 | 0.897 | 0.887 | 1,296 |
 
-That table caught me off guard. **In hybrid mode, `embeddinggemma` beat both
-`qwen3-embedding:0.6b` and the 4B model on every single metric**, inside a 508 MB database
+That table caught me off guard. **In hybrid mode, `embeddinggemma` matched or beat
+both `qwen3-embedding:0.6b` and the 4B model on every single metric**, inside a 508 MB database
 running **9.4x faster** than the old baseline. Full re-indexing on the RTX 3060 took about
 30 minutes for `embeddinggemma` against 71 minutes for `qwen3-embedding:4b`.
 
@@ -142,7 +145,10 @@ searches, agents mostly pass `--limit 5` or default `--limit 20` and scan the sh
 to the top.
 
 <figure>
-  <img src="/images/recall-v04/benchmark-rollercoaster.svg" alt="Line chart of hybrid Recall@1 dropping across early upgrades and recovering with chunk-level RRF and embeddinggemma" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/recall-v04/benchmark-rollercoaster-phone.svg" />
+    <img src="/images/recall-v04/benchmark-rollercoaster.svg" alt="Line chart of hybrid Recall@1 dropping across early upgrades and recovering with chunk-level RRF and embeddinggemma" />
+  </picture>
   <figcaption>Every "upgrade" hurt hybrid Recall@1 before chunk-level fusion and embeddinggemma recovered it at 9.4x the speed.</figcaption>
 </figure>
 
@@ -165,8 +171,8 @@ multi-signal retrieval order. Blending the reranker rank back in via RRF
 | **`embeddinggemma` + `mxbai-rerank-base-v2` (rrf)** | hybrid | **0.879** | **1.000** | **1.000** | **0.935** | **0.915** | 1,719 |
 
 In semantic-only mode, reranking is a real leap: +8.6 points on Recall@1 and +6.1 on MRR.
-In hybrid mode, `embeddinggemma` plus `mxbai-rerank-base-v2` beat the old 2.33 GB baseline
-on every metric while running 7.1x faster.
+In hybrid mode, `embeddinggemma` plus `mxbai-rerank-base-v2` matched or beat the old 2.33 GB
+baseline on every metric while running 7.1x faster.
 
 And I left it off.
 
@@ -176,7 +182,10 @@ a persistent Python/CUDA daemon for a single query is a bad trade. The flag stay
 binary, off by default.
 
 <figure>
-  <img src="/images/recall-v04/hybrid-tradeoff.svg" alt="Scatter plot of hybrid MRR vs latency showing embeddinggemma in the top-left sweet spot" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/recall-v04/hybrid-tradeoff-phone.svg" />
+    <img src="/images/recall-v04/hybrid-tradeoff.svg" alt="Scatter plot of hybrid MRR vs latency showing embeddinggemma in the top-left sweet spot" />
+  </picture>
   <figcaption>Why a 300M model won the default, and why the GPU reranker stayed off.</figcaption>
 </figure>
 

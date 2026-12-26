@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="628" viewBox="0 0 360 628" role="img" aria-label="The prompt-conditioning trap in recall. Hardcoded bge-m3 prefixes silently worsen qwen3-embedding vectors. Model-aware conditioning keeps bge-m3 unchanged and gives qwen3-embedding bare documents and instruction-aware queries.">
+  <style>
+    text, tspan { font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #475569 }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    .heading { font-size: 13px; font-weight: 700; fill: #0f172a }
+    .title { font-size: 16px }
+    .model { font-size: 13px; font-weight: 700; fill: #1e293b }
+    .bad { fill: #b91c1c; font-weight: 700 }
+    .warn { fill: #dc2626; font-weight: 700 }
+    .good { fill: #15803d; font-weight: 700 }
+    .fixed { fill: #166534; font-weight: 700 }
+    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 600 }
+    .panel { fill: white; stroke-width: 1.25 }
+  </style>
+  <rect width="360" height="628" rx="12" fill="#fafafa"/>
+  <text class="sans heading title" x="16" y="28">The prompt-conditioning trap in recall</text>
+  <text class="sans" x="16" y="49" style="font-size:13px">The wrong prefix makes embeddings slightly worse</text>
+  <text class="sans" x="16" y="66" style="font-size:13px">without triggering an error.</text>
+
+  <g transform="translate(0 80)">
+    <rect class="panel" x="10" width="340" height="255" rx="8" stroke="#fecaca"/>
+    <rect x="22" y="12" width="60" height="22" rx="4" fill="#fee2e2"/>
+    <text class="bad" x="30" y="27">BEFORE</text>
+    <text class="sans heading" x="92" y="27">One prefix pair for every model</text>
+    <text class="sans" x="22" y="52">Hardcoded <tspan class="model">bge-m3</tspan> prefixes</text>
+
+    <text class="model" x="22" y="78">bge-m3</text>
+    <rect x="22" y="86" width="316" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="label" x="32" y="106">Doc</text>
+    <text x="84" y="106">search_document: &lt;chunk&gt;</text>
+    <text class="good" x="312" y="106">OK</text>
+    <text class="label" x="32" y="127">Query</text>
+    <text x="84" y="127">search_query: &lt;query&gt;</text>
+    <text class="good" x="312" y="127">OK</text>
+
+    <text class="model" style="fill:#991b1b" x="22" y="161">qwen3-embedding</text>
+    <rect x="22" y="169" width="316" height="74" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+    <text class="label" x="32" y="185">Doc</text>
+    <text x="84" y="185">search_document: &lt;chunk&gt;</text>
+    <text class="warn" x="84" y="200">unexpected prefix</text>
+    <text class="label" x="32" y="221">Query</text>
+    <text x="84" y="221">search_query: &lt;query&gt;</text>
+    <text class="warn" x="84" y="236">missing Instruct: wrapper</text>
+  </g>
+
+  <g transform="translate(0 347)">
+    <rect class="panel" x="10" width="340" height="270" rx="8" stroke="#bbf7d0"/>
+    <rect x="22" y="12" width="52" height="22" rx="4" fill="#dcfce7"/>
+    <text class="good" x="30" y="27">AFTER</text>
+    <text class="sans heading" x="84" y="27">Model-aware conditioning</text>
+    <text x="22" y="52">internal/embed/ollama.go</text>
+
+    <text class="model" x="22" y="78">bge-m3</text>
+    <rect x="22" y="86" width="316" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="label" x="32" y="106">Doc</text>
+    <text x="84" y="106">search_document: &lt;chunk&gt;</text>
+    <text class="good" x="312" y="106">OK</text>
+    <text class="label" x="32" y="127">Query</text>
+    <text x="84" y="127">search_query: &lt;query&gt;</text>
+    <text class="good" x="312" y="127">OK</text>
+
+    <text class="model fixed" x="22" y="161">qwen3-embedding</text>
+    <rect x="22" y="169" width="316" height="89" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+    <text class="label" x="32" y="185">Doc</text>
+    <text class="fixed" x="84" y="185">&lt;chunk&gt; (bare text)</text>
+    <text class="good" x="84" y="200">no prefix</text>
+    <text class="label" x="32" y="221">Query</text>
+    <text class="fixed" x="84" y="221">Instruct: &lt;task&gt; \n</text>
+    <text class="fixed" x="84" y="236">Query: &lt;query&gt;</text>
+    <text class="good" x="84" y="251">instruction-aware</text>
+  </g>
+</svg>

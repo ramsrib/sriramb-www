@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="Why both gain knobs fail on a 2 cm board. Echo and voice share one mic and keep the same ratio. A hard-mute echo gate stops listening during playback.">
+<defs>
+<style>
+text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#475569}
+.m,.m text,tspan{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.b,.m .b{font-weight:700;fill:#1e293b}
+.title{font-size:16px;font-weight:700;fill:#0f172a}
+.h{font-size:13px;font-weight:700;fill:#0f172a}
+.red,.m .red{fill:#991b1b}
+.blue,.m .blue{fill:#1d4ed8}
+.green{fill:#166534}
+</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#64748b"/></marker>
+</defs>
+<rect width="360" height="640" rx="12" fill="#fafafa"/>
+<text x="14" y="26" class="title">Why both gains fail on a <tspan>2</tspan> cm board</text>
+<text x="14" y="46">Both knobs scale echo and voice by the same amount.</text>
+<rect x="10" y="58" width="340" height="245" rx="8" fill="white" stroke="#e2e8f0"/>
+<g text-anchor="middle" class="m">
+<rect x="22" y="70" width="150" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="97" y="88" class="b red">Speaker</text>
+<text x="97" y="104">vol 85 (default)</text>
+<rect x="188" y="70" width="150" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="263" y="88" class="b blue">My voice</text>
+<text x="263" y="104">across the desk</text>
+<path d="M97 114L142 149" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M146 152L134 149 141 140Z" fill="#dc2626"/>
+<path d="M263 114L218 149" stroke="#006cac" stroke-width="1.8" stroke-dasharray="4 3"/>
+<path d="M214 152L219 142 225 149Z" fill="#006cac"/>
+<rect x="42" y="127" width="54" height="22" rx="4" fill="#fee2e2"/>
+<text x="69" y="142" class="b red">2 cm</text>
+<rect x="244" y="140" width="94" height="22" rx="4" fill="#dbeafe"/>
+<text x="291" y="155" class="b blue">40 cm (20x)</text>
+<rect x="124" y="155" width="112" height="40" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="180" y="171" class="b">Mic</text>
+<text x="180" y="187">echo + voice</text>
+<path d="M124 175H73V210" stroke="#64748b" fill="none" stroke-width="1.6" marker-end="url(#arrow)"/><path d="M124 234H142" stroke="#64748b" fill="none" stroke-width="1.6" marker-end="url(#arrow)"/><path d="M207 234H224" stroke="#64748b" fill="none" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="22" y="212" width="102" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="73" y="230" class="b red">Analog gain</text>
+<text x="73" y="246">30 → 18 dB</text>
+<rect x="144" y="212" width="63" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="175.5" y="230" class="b">AEC</text>
+<text x="175.5" y="246">shallow</text>
+<rect x="226" y="212" width="112" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="282" y="230" class="b red">Makeup gain</text>
+<text x="282" y="246">+12 dB digital</text>
+<path d="M73 257V280H282V257" fill="none" stroke="#dc2626" stroke-dasharray="3 3"/>
+<rect x="89" y="269" width="182" height="22" rx="4" fill="#fee2e2"/>
+<text x="180" y="284" class="b red">Same echo/voice ratio</text>
+</g>
+<rect x="10" y="311" width="340" height="176" rx="8" fill="#fffbfa" stroke="#fecaca"/>
+<rect x="22" y="322" width="96" height="22" rx="4" fill="#fee2e2"/>
+<text x="30" y="337" class="m b red">WRONG KNOBS</text>
+<text x="129" y="337" class="h">Probe results at <tspan>vol 85</tspan></text>
+<text x="22" y="362" class="m b">30 dB mic (default) · peak 25,355</text>
+<text x="22" y="378">Echo <tspan>+8.8 dB</tspan> over AEC ref.</text>
+<text x="22" y="413" class="m b">18 dB mic · echo -3.2 dB vs AEC ref</text>
+<text x="22" y="429">Echo gone, my voice buried too. <tspan>0</tspan> user lines.</text>
+<text x="22" y="452" class="m b">+12 dB post · voice and echo return</text>
+<text x="22" y="470">Clips. Echo persists at <tspan>vol 85→60 (-12.5 dB)</tspan>.</text>
+<text x="22" y="393" class="red">AEC fails. The assistant talks to itself.</text>
+<rect x="10" y="495" width="340" height="136" rx="8" fill="#f8fcfa" stroke="#bbf7d0"/>
+<rect x="22" y="505" width="96" height="22" rx="4" fill="#dcfce7"/>
+<text x="30" y="520" class="m b green">WHAT WORKED</text>
+<text x="126" y="520" class="h">Stop listening during playback</text>
+<rect x="22" y="535" width="316" height="40" rx="6" fill="white" stroke="#86efac"/>
+<text x="32" y="551" class="m b green">Hard-mute echo gate (playout clock)</text>
+<text x="32" y="567">Assistant audible → mic peak = <tspan>0 (101/101 shut)</tspan></text>
+<rect x="22" y="581" width="316" height="41" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+<text x="32" y="597" class="b">Final edge tuning as the gate opens</text>
+<text x="32" y="613"><tspan>24 dB</tspan> mic · <tspan>+6 dB</tspan> makeup · speaker <tspan>vol 90</tspan></text>
+</svg>

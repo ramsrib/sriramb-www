@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="The rewrite rollercoaster. Hybrid Recall@1 across 58 real queries fell from 0.879 to 0.776 and 0.569, then recovered to 0.845 and 0.862. The new default is 9.4x faster.">
+<style>
+text{font:12px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#0f172a}
+.title{font-size:16px;font-weight:700}
+.m,.axis text,.points text,.tag text{font-family:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.b,.points text,.tag text{font-weight:700}
+.sub{fill:#475569}
+.axis text,.legend{fill:#64748b}
+.grey{color:#475569;fill:#e2e8f0}
+.red{color:#b91c1c;fill:#fee2e2}
+.blue{color:#006cac;fill:#dbeafe}
+.green{color:#15803d;fill:#dcfce7}
+.tag text,.points text,.note{fill:currentColor}
+</style>
+<rect width="360" height="640" rx="12" fill="#fafafa"/>
+<text x="16" y="24" class="title">The rewrite rollercoaster</text>
+<text x="16" y="43" class="sub"><tspan class="m">58</tspan> real queries, hybrid mode</text>
+<text x="16" y="63">After two drops, chunk-level RRF and</text>
+<text x="16" y="79"><tspan class="m">embeddinggemma</tspan> recovered recall <tspan class="m">9.4x</tspan> faster.</text>
+<rect x="8.5" y="91.5" width="343" height="251" rx="8" fill="white" stroke="#e2e8f0"/>
+<text x="18" y="111" class="b">Hybrid Recall@1</text>
+<path stroke="#94a3b8" stroke-dasharray="5 4" d="M145 107h22 M54 137.66H340"/>
+<text x="173" y="111" class="legend">Old baseline <tspan class="m">0.879 @ 12.1s</tspan></text>
+<g class="axis" text-anchor="end">
+<text x="47" y="132">0.90</text>
+<text x="47" y="178">0.80</text>
+<text x="47" y="224">0.70</text>
+<text x="47" y="270">0.60</text>
+<text x="47" y="316">0.50</text>
+</g>
+<path stroke="#e2e8f0" d="M54 128H340M54 174H340M54 220H340M54 266H340M54 312H340"/>
+<!-- y = 312 - (recall - 0.50) * 460 -->
+<path d="M74 137.66L135 185.04 196 280.26 257 153.3 318 145.48" fill="none" stroke="#006cac" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="white" stroke-width="2">
+<circle cx="74" cy="137.66" r="5.5" fill="#64748b"/>
+<circle cx="135" cy="185.04" r="5.5" fill="#b91c1c"/>
+<circle cx="196" cy="280.26" r="5.5" fill="#b91c1c"/>
+<circle cx="257" cy="153.3" r="5.5" fill="#006cac"/>
+<circle cx="318" cy="145.48" r="5.5" fill="#15803d"/>
+</g>
+<g class="points" text-anchor="middle">
+<text x="73" y="164" class="grey">0.879</text>
+<text x="145" y="166" class="red">0.776</text>
+<text x="196" y="301" class="red">0.569</text>
+<text x="265" y="192" class="blue">0.845</text>
+<text x="318" y="166" class="green">0.862</text>
+<text x="74" y="332" class="grey">v0</text>
+<text x="135" y="332" class="red">v1</text>
+<text x="196" y="332" class="red">v5</text>
+<text x="257" y="332" class="blue">v6</text>
+<text x="318" y="332" class="green">v0.4</text>
+</g>
+<rect x="8.5" y="350.5" width="343" height="281" rx="8" fill="white" stroke="#e2e8f0"/>
+<path d="M19 389H341M19 458H341M19 527H341M19 578H341" stroke="#e2e8f0"/>
+<g class="grey">
+<text x="20" y="374" class="b"><tspan class="m note">v0</tspan>  Baseline</text>
+<text x="128" y="374" class="m sub">qwen3:0.6b</text>
+<g class="tag"><rect x="259" y="359" width="81" height="21" rx="4"/><text x="267" y="374">12.1s p50</text></g>
+</g>
+<g class="red">
+<text x="20" y="410" class="b"><tspan class="m note">v1</tspan>  Cleanup</text>
+<text x="128" y="410" class="sub">hygiene bugs</text>
+<g class="tag"><rect x="259" y="395" width="81" height="21" rx="4"/><text x="267" y="410">1.61s p50</text></g>
+<rect x="20" y="420" width="320" height="32" rx="5"/>
+<text x="28" y="432" class="note">Deleted compaction summaries</text>
+<text x="28" y="447" class="note">+ stamped Day-1 title headers</text>
+<text x="20" y="479" class="b"><tspan class="m note">v5</tspan>  Fusion</text>
+<text x="128" y="479" class="sub">session-level</text>
+<g class="tag"><rect x="259" y="464" width="81" height="21" rx="4"/><text x="267" y="479">1.51s p50</text></g>
+<rect x="20" y="489" width="320" height="32" rx="5"/>
+<text x="28" y="501" class="note">Session-level fusion collisions</text>
+<text x="28" y="516" class="note">+ mega-session length bonus</text>
+</g>
+<g class="blue">
+<text x="20" y="548" class="b"><tspan class="m note">v6</tspan>  Chunk RRF</text>
+<text x="128" y="548" class="m sub">qwen3:0.6b</text>
+<g class="tag"><rect x="259" y="533" width="81" height="21" rx="4"/><text x="267" y="548">1.36s p50</text></g>
+<rect x="20" y="556" width="320" height="17" rx="4"/>
+<text x="28" y="569" class="m note">1.000 R@5 (58/58)</text>
+</g>
+<g class="green">
+<text x="20" y="599" class="b"><tspan class="m note">v0.4</tspan> Default</text>
+<text x="128" y="599" class="m sub">embeddinggemma</text>
+<g class="tag"><rect x="259" y="584" width="81" height="21" rx="4"/><text x="267" y="599">1.29s p50</text></g>
+<rect x="20" y="607" width="320" height="18" rx="4"/>
+<text x="28" y="620" class="note"><tspan class="m">300M, 508 MB DB, </tspan><tspan class="m b">9.4x</tspan> faster</text>
+</g>
+</svg>

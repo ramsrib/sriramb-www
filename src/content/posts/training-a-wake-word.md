@@ -88,7 +88,10 @@ four-stage audio pipeline:
   gain) and goes to **`microWakeWord`**.
 
 <figure>
-  <img src="/images/vapi-ha-voice/xmos-two-tap-routing.svg" alt="Diagram of the two-tap XMOS XU316 audio routing showing why v2 never saw channel 1" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/vapi-ha-voice/xmos-two-tap-routing-phone.svg" />
+    <img src="/images/vapi-ha-voice/xmos-two-tap-routing.svg" alt="Diagram of the two-tap XMOS XU316 audio routing showing why v2 never saw channel 1" />
+  </picture>
   <figcaption>The XMOS chip feeds Vapi and microWakeWord from different points in its pipeline, so v2 never saw a single clip from channel 1.</figcaption>
 </figure>
 
@@ -138,7 +141,10 @@ Here is how v1, v2, and v3 landed:
 | **v3** | **66 ch1 + room negs** | **90.3%** | n/a | **88% (23/26)** |
 
 <figure>
-  <img src="/images/vapi-ha-voice/val-vs-device-recall.svg" alt="Bar chart comparing synthetic validation recall against unseen device channel 1 recall across v1, v2, and v3" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/vapi-ha-voice/val-vs-device-recall-phone.svg" />
+    <img src="/images/vapi-ha-voice/val-vs-device-recall.svg" alt="Bar chart comparing synthetic validation recall against unseen device channel 1 recall across v1, v2, and v3" />
+  </picture>
   <figcaption>Synthetic validation dipped slightly from v2 to v3, while unseen recall on the puck's own channel jumped from 27% to 88%.</figcaption>
 </figure>
 

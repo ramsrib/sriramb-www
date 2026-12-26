@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="630" viewBox="0 0 360 630" role="img" aria-label="The $20 M5Stack AtomS3R clips onto the Atomic Echo Base. The speaker is 2 cm from the mic. With the caller 40 cm away, echo is +8.8 dB above the AEC reference.">
+  <style>
+    text {font: 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#475569}
+    .title {font-size:16px; font-weight:700; fill:#0f172a}
+    .heading {font-size:14px; font-weight:700; fill:#0f172a}
+    .mono {font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+    .tag {font-size:12px; font-weight:700; fill:#b91c1c}
+    .panel {fill:white; stroke:#e2e8f0; stroke-width:1.2}
+  </style>
+  <rect width="360" height="630" rx="12" fill="#fafafa"/>
+  <text x="16" y="26" class="title">The <tspan class="mono">$20</tspan> hardware stack</text>
+  <text x="16" y="47" class="title">M5Stack AtomS3R + Atomic Echo Base</text>
+  <text x="16" y="69">Two <tspan class="mono">24 x 24 mm</tspan> modules snap together.</text>
+  <text x="16" y="86">Tiny on a desk, brutal for acoustic echo.</text>
+
+  <rect class="panel" x="12" y="99" width="336" height="88" rx="8"/>
+  <text class="heading" x="26" y="121">M5Stack AtomS3R (top module)</text>
+  <text x="26" y="141"><tspan class="mono">ESP32-S3</tspan> · WiFi · <tspan class="mono">0.85"</tspan> screen = call button</text>
+  <text x="26" y="160" style="fill:#15803d">Press it to turn the screen green and stream</text>
+  <text x="26" y="177" style="fill:#15803d"><tspan class="mono">16 kHz</tspan> PCM over websocket.</text>
+
+  <g fill="none" stroke="#94a3b8" stroke-width="1.5">
+    <path d="M260 255 H294 Q302 255 302 247 V187"/>
+    <path d="M260 356 H294 Q302 356 302 364 V429"/>
+  </g>
+  <ellipse cx="180" cy="408" rx="96" ry="10" fill="#e2e8f0" opacity=".7"/>
+  <rect x="100" y="315" width="160" height="91" rx="13" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+  <g fill="#0f172a">
+    <rect x="125" y="348" width="110" height="6" rx="3"/>
+    <rect x="125" y="360" width="110" height="6" rx="3"/>
+    <rect x="125" y="372" width="110" height="6" rx="3"/>
+    <rect x="125" y="384" width="110" height="6" rx="3"/>
+    <circle cx="237" cy="333" r="5" stroke="#94a3b8"/>
+  </g>
+  <text class="mono" x="121" y="337" style="fill:#cbd5e1">ES8311</text>
+  <text class="mono" x="202" y="337" style="fill:#cbd5e1;font-weight:700">MIC</text>
+  <rect x="120" y="308" width="120" height="9" rx="2" fill="#64748b"/>
+  <rect x="100" y="205" width="160" height="106" rx="13" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="113" y="218" width="134" height="80" rx="8" fill="#0f172a"/>
+  <rect x="120" y="225" width="120" height="66" rx="4" fill="#16a34a"/>
+  <text class="mono" x="180" y="255" text-anchor="middle" style="fill:white;font-size:15px;font-weight:700">LISTENING</text>
+  <text class="mono" x="180" y="275" text-anchor="middle" style="fill:#dcfce7;font-size:12px;font-weight:700">vapi.websocket</text>
+  <g fill="#64748b">
+    <circle cx="260" cy="255" r="3.5"/>
+    <circle cx="260" cy="356" r="3.5"/>
+  </g>
+  <path d="M96 365 C68 365 68 333 96 333" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="14" y="336" width="53" height="26" rx="5" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="40.5" y="353" class="mono tag" text-anchor="middle">2 cm</text>
+
+  <rect class="panel" x="12" y="429" width="336" height="88" rx="8"/>
+  <text x="26" y="451" class="heading">Atomic Echo Base (clipped underneath)</text>
+  <text x="26" y="471"><tspan class="mono">ES8311</tspan> codec · MEMS mic · Built-in <tspan class="mono">1 W</tspan> speaker</text>
+  <text x="26" y="490">Loops the DAC reference into the right mic</text>
+  <text x="26" y="507">channel for AEC.</text>
+
+  <rect x="12" y="529" width="336" height="88" rx="8" fill="#fffbfa" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="25" y="541" width="83" height="22" rx="4" fill="#fee2e2"/>
+  <text class="mono tag" x="66.5" y="556" text-anchor="middle">THE CATCH</text>
+  <text x="26" y="583" style="fill:#991b1b;font-weight:700">The speaker sits <tspan class="mono">2 cm</tspan> from the microphone.</text>
+  <text x="26" y="603" style="fill:#7f1d1d">I sit <tspan class="mono">40 cm</tspan> away → echo is <tspan class="mono">+8.8 dB</tspan> over AEC ref.</text>
+</svg>

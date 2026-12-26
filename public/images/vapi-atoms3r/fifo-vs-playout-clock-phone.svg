@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="636" viewBox="0 0 360 636" role="img" aria-label="Why the first mute gate failed. The FIFO API always reported 0 ms, so the mic reopened during speech. A byte-counted clock tracks the 142 to 300 ms playout lead and eliminates echo.">
+<style>
+text {font: 12px system-ui, -apple-system, sans-serif; fill:#0f172a}
+.title {font-size:16px;font-weight:700}
+.m, tspan {font-family:ui-monospace,Menlo,monospace}
+.b {font-weight:700}
+.sub {fill:#475569}
+.red {fill:#b91c1c}
+.green {fill:#15803d}
+.blue {fill:#1e40af}
+.amber {fill:#92400e}
+</style>
+<rect width="360" height="636" rx="12" fill="#fafafa"/>
+<text class="title" x="16" y="25">Why the first mute gate failed</text>
+<text class="title" x="16" y="45">and how a <tspan>3</tspan>-line clock fixed it</text>
+<text x="16" y="67" class="sub">Audio plays <tspan>142–300 ms</tspan> after WebSocket arrival.</text>
+<text x="16" y="84" class="sub">Muting on arrival covers the wrong window.</text>
+
+<!-- Both timelines map source x to 26 + (x - 148) * 0.54. -->
+<rect x="10" y="98" width="340" height="230" rx="9" fill="white" stroke="#fecaca" stroke-width="1.25"/>
+<rect x="24" y="110" width="62" height="22" rx="4" fill="#fee2e2"/>
+<text x="55" y="125" text-anchor="middle" class="m b red">BEFORE</text>
+<text x="96" y="125" class="b red">Gate shut <tspan>12%</tspan> to <tspan>99%</tspan> at random</text>
+<text x="25" y="151" class="m b">av_render_get_audio_fifo_level()</text>
+<text x="25" y="168" class="sub">Always reports <tspan class="b red">0 ms</tspan></text>
+
+<rect x="26" y="181" width="124.2" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="88.1" y="197" text-anchor="middle" class="b blue">WS frames in</text>
+<text x="161" y="197" class="m sub">640-byte (20 ms) frames</text>
+<path d="M26 234 H88.64" stroke="#94a3b8" stroke-dasharray="3 3"/>
+<text x="57" y="227" class="m sub" text-anchor="middle">142–300</text>
+<text x="57" y="250" class="sub" text-anchor="middle"><tspan>ms</tspan> buffer</text>
+<rect x="89.72" y="221" width="124.2" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="151.82" y="238" text-anchor="middle" class="b amber">Assistant audible</text>
+<path d="M191.24 247 V264" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="26" y="264" width="141.48" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+<text x="96.74" y="281" text-anchor="middle" class="b red">Mic gate shut</text>
+<rect x="168.56" y="264" width="45.36" height="26" rx="4" fill="#dc2626"/>
+<text x="191.24" y="281" text-anchor="middle" class="m b" style="fill:white">ECHO</text>
+<text x="224" y="271" class="red b">Echo leaks</text>
+<text x="224" y="287" class="red">mid-sentence</text>
+<text x="25" y="313" class="sub">Muted on arrival <tspan>+ 400 ms</tspan>. Mic reopens too early.</text>
+
+<rect x="10" y="340" width="340" height="286" rx="9" fill="white" stroke="#bbf7d0" stroke-width="1.25"/>
+<rect x="24" y="352" width="56" height="22" rx="4" fill="#dcfce7"/>
+<text x="52" y="367" text-anchor="middle" class="m b green">AFTER</text>
+<text x="90" y="367" class="b green" style="font-size:14px">Byte-counted playout clock</text>
+<text x="25" y="395" class="m">16 kHz → 20 ms/frame</text>
+<text x="335" y="395" text-anchor="end" class="green b">Lead <tspan>142–300 ms</tspan></text>
+<rect x="26" y="408" width="124.2" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="88.1" y="424" text-anchor="middle" class="b blue">WS frames in</text>
+<text x="161" y="424" class="m sub">playout_end += 20 ms</text>
+<path d="M26 461 H88.64" stroke="#94a3b8" stroke-dasharray="3 3"/>
+<text x="57" y="454" text-anchor="middle" class="sub">Tracked</text>
+<text x="57" y="477" text-anchor="middle" class="sub">lead</text>
+<rect x="89.72" y="448" width="124.2" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="151.82" y="465" text-anchor="middle" class="b amber">Assistant audible</text>
+<rect x="89.72" y="491" width="163.08" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+<text x="171.26" y="508" text-anchor="middle" class="b green">Mic gate shut · <tspan>0</tspan> echo</text>
+<rect x="257.12" y="491" width="77.76" height="26" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+<text x="296" y="508" text-anchor="middle" class="b blue">My turn</text>
+<text x="25" y="539" class="sub">Muted until <tspan>playout_end + 400 ms</tspan> tail.</text>
+<path d="M25 552 H335" stroke="#e2e8f0"/>
+<g text-anchor="end">
+<text x="25" y="571" text-anchor="start" class="b sub">Measured log</text>
+<text x="183" y="571" class="b sub">Shut</text>
+<text x="249" y="571" class="b sub">Lead</text>
+<text x="335" y="571" class="b sub">POST-gate</text>
+<text x="25" y="592" text-anchor="start" class="b green">Assistant</text>
+<text x="183" y="592" class="m">101/101</text>
+<text x="249" y="592" class="m">177 ms</text>
+<text x="335" y="592" class="m">0</text>
+<text x="25" y="612" text-anchor="start" class="b blue">My turn</text>
+<text x="183" y="612" class="m">0/101</text>
+<text x="249" y="612" class="m">187 ms</text>
+<text x="335" y="612" class="m">1773</text>
+</g>
+</svg>

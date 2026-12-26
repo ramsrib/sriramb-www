@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" width="360" height="560" role="img" aria-label="Ctrl-G in Tarp v0.1.1 keeps multi-line typing for Claude Code and Codex with 0 toolbar buttons. Warp's full agent composer becomes a quiet text box with +1 flag (50) while the agent is running.">
+  <style>
+    text {font: 13px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#52525b}
+    .title {font-size:16px;font-weight:700;fill:#18181b}
+    .heading {font-size:14px;font-weight:700}
+    .mono, tspan {font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    .mono {font-size:12px}
+    .tags rect {fill:#fee2e2;stroke:#fca5a5}
+    .tags text {fill:#b91c1c;font-weight:700;text-anchor:middle}
+    .red {fill:#991b1b}
+    .green {fill:#3f5c2e;font-weight:700}
+  </style>
+  <rect width="360" height="560" rx="12" fill="#fafafa"/>
+  <text x="16" y="29" class="title">The one feature I turned back on</text>
+  <text x="16" y="50" class="title"><tspan>Ctrl-G (v0.1.1)</tspan></text>
+  <text x="16" y="74">Keep multi-line typing for Claude Code and Codex.</text>
+  <text x="16" y="92">Strip every toolbar button around it.</text>
+
+  <text x="16" y="123" class="heading red">Warp agent composer</text>
+  <rect x="16" y="134" width="328" height="164" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3"/>
+  <rect x="17" y="178" width="326" height="76" fill="white"/>
+  <path d="M16 178H344 M16 254H344" stroke="#fecaca"/>
+  <g class="tags">
+    <rect x="28" y="144" width="53" height="24" rx="4"/>
+    <text x="54.5" y="160" class="mono">Brand</text>
+    <rect x="88" y="144" width="53" height="24" rx="4"/>
+    <text x="114.5" y="160" class="mono">Files</text>
+    <rect x="148" y="144" width="61" height="24" rx="4"/>
+    <text x="178.5" y="160" class="mono">Attach</text>
+    <rect x="216" y="144" width="116" height="24" rx="4"/>
+    <text x="274" y="160" class="mono">Context chips</text>
+    <rect x="28" y="264" width="106" height="24" rx="4"/>
+    <text x="81" y="280" class="mono">Model picker</text>
+    <rect x="141" y="264" width="116" height="24" rx="4"/>
+    <text x="199" y="280" class="mono">Settings gear</text>
+  </g>
+  <text x="30" y="204" class="mono">Rank custom tab titles first in fuzzy</text>
+  <text x="30" y="223" class="mono">search and render the tab color dot...</text>
+  <text x="180" y="319" text-anchor="middle" class="mono red">Full agent wrapper chrome</text>
+
+  <rect x="50" y="340" width="110" height="26" rx="5" fill="#f3f7f0" stroke="#9db88c"/>
+  <text x="105" y="357" text-anchor="middle" class="mono green">+1 flag (50)</text>
+  <path d="M180 333V366" stroke="#4d6b3c" stroke-width="2"/>
+  <path d="M174 364H186L180 374Z" fill="#4d6b3c"/>
+  <text x="200" y="357" class="mono">agent running</text>
+
+  <text x="16" y="398" class="heading green">Tarp <tspan>v0.1.1</tspan> composer</text>
+  <rect x="16" y="409" width="328" height="106" rx="8" fill="#161816" stroke="#4d6b3c" stroke-width="1.6"/>
+  <g class="prompt">
+    <text x="30" y="433" class="mono" style="fill:#f4f4f5">Rank custom tab titles first in fuzzy</text>
+    <text x="30" y="452" class="mono" style="fill:#f4f4f5">search and render the tab color dot</text>
+    <text x="30" y="471" class="mono" style="fill:#a3c25b">next to every session row.</text>
+    <rect x="222" y="459" width="8" height="15" fill="#7E9B3F"/>
+  </g>
+  <rect x="224" y="482" width="108" height="23" rx="4" fill="#272c26" stroke="#3f4a3c"/>
+  <text x="278" y="498" text-anchor="middle" class="mono" style="fill:#a1a1aa">Esc to close</text>
+  <text x="180" y="540" text-anchor="middle" class="mono green">0 toolbar buttons · just a quiet text box</text>
+</svg>

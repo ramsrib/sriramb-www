@@ -89,7 +89,10 @@ have fed `qwen3` the wrong format on every chunk and every query, quietly handic
 and "proving" with total confidence that the old model was better.
 
 <figure>
-  <img src="/images/recall-may/prompt-conditioning-trap.svg" alt="Diagram showing hardcoded bge-m3 prefixes handicapping qwen3 before switching to model-aware conditioning" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/recall-may/prompt-conditioning-trap-phone.svg" />
+    <img src="/images/recall-may/prompt-conditioning-trap.svg" alt="Diagram showing hardcoded bge-m3 prefixes handicapping qwen3 before switching to model-aware conditioning" />
+  </picture>
   <figcaption>A mismatched prompt prefix never throws an error; it just quietly drags down one model's scores.</figcaption>
 </figure>
 
@@ -111,7 +114,10 @@ get day to day.
 | **`qwen3-embedding:0.6b`** | hybrid | **0.77** | 0.91 | 0.95 | **0.825** |
 
 <figure>
-  <img src="/images/recall-may/qwen3-vs-bge-m3-card.svg" alt="Side-by-side chart of retrieval quality and local cost for bge-m3 vs qwen3-embedding:0.6b" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/recall-may/qwen3-vs-bge-m3-card-phone.svg" />
+    <img src="/images/recall-may/qwen3-vs-bge-m3-card.svg" alt="Side-by-side chart of retrieval quality and local cost for bge-m3 vs qwen3-embedding:0.6b" />
+  </picture>
   <figcaption>Same top-5 and top-10 shortlist; qwen3's edge is purely in ranking the right session first.</figcaption>
 </figure>
 

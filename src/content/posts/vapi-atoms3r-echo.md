@@ -13,7 +13,10 @@ AtomS3R with a speaker-and-mic board clipped underneath. That board is called th
 Echo Base. Hold that thought.
 
 <figure>
-  <img src="/images/vapi-atoms3r/atoms3r-hardware-stack.svg" alt="Annotated hardware diagram of the M5Stack AtomS3R clipped onto the Atomic Echo Base" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/vapi-atoms3r/atoms3r-hardware-stack-phone.svg" />
+    <img src="/images/vapi-atoms3r/atoms3r-hardware-stack.svg" alt="Annotated hardware diagram of the M5Stack AtomS3R clipped onto the Atomic Echo Base" />
+  </picture>
   <figcaption>The $20 two-piece stack: screen-button on top, ES8311 mic and speaker clipped 2 cm apart underneath.</figcaption>
 </figure>
 
@@ -104,7 +107,10 @@ and I'd spent two flashes and two billed calls turning them, with the table sitt
 there.
 
 <figure>
-  <img src="/images/vapi-atoms3r/echo-geometry-and-gain.svg" alt="Diagram showing the 2 cm speaker-to-mic loop and why analog mic gain and digital makeup gain leave the echo-to-voice ratio unchanged" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/vapi-atoms3r/echo-geometry-and-gain-phone.svg" />
+    <img src="/images/vapi-atoms3r/echo-geometry-and-gain.svg" alt="Diagram showing the 2 cm speaker-to-mic loop and why analog mic gain and digital makeup gain leave the echo-to-voice ratio unchanged" />
+  </picture>
   <figcaption>Both gain knobs sit after the mic combines echo and voice, so neither can ever change their ratio.</figcaption>
 </figure>
 
@@ -155,7 +161,10 @@ That clock reports a lead of 142 to 300 ms on this board. Which is the real numb
 library function was reporting as zero.
 
 <figure>
-  <img src="/images/vapi-atoms3r/fifo-vs-playout-clock.svg" alt="Timeline comparing the broken FIFO level API reporting 0 ms against the byte-counted playout clock with 142 to 300 ms lead" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/vapi-atoms3r/fifo-vs-playout-clock-phone.svg" />
+    <img src="/images/vapi-atoms3r/fifo-vs-playout-clock.svg" alt="Timeline comparing the broken FIFO level API reporting 0 ms against the byte-counted playout clock with 142 to 300 ms lead" />
+  </picture>
   <figcaption>Muting on arrival reopens mid-sentence; tracking queued bytes shifts the gate onto the actual playback window.</figcaption>
 </figure>
 

@@ -54,7 +54,10 @@ business asking for my contacts. I also had to cut a startup check that made mac
 an *"access data from other apps"* dialog on every single launch.
 
 <figure>
-  <img src="/images/tarp/warp-vs-tarp-window.svg" alt="Side-by-side window anatomy comparing Warp with 187 default features and cloud/AI chrome against Tarp with 49 features and a quiet shell" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/tarp/warp-vs-tarp-window-phone.svg" />
+    <img src="/images/tarp/warp-vs-tarp-window.svg" alt="Side-by-side window anatomy comparing Warp with 187 default features and cloud/AI chrome against Tarp with 49 features and a quiet shell" />
+  </picture>
   <figcaption>Same terminal engine underneath; 138 default features, the account wall, and the cloud chrome turned off on top.</figcaption>
 </figure>
 
@@ -108,7 +111,10 @@ its toolbar: no brand icon, no file explorer, no attach button, no context chips
 settings gear. Just a quiet multi-line box that closes on `Esc`.
 
 <figure>
-  <img src="/images/tarp/ctrl-g-composer-strip.svg" alt="Comparison of Warp's crowded agent composer bar against Tarp v0.1.1's chrome-free Ctrl-G multi-line text box" />
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/tarp/ctrl-g-composer-strip-phone.svg" />
+    <img src="/images/tarp/ctrl-g-composer-strip.svg" alt="Comparison of Warp's crowded agent composer bar against Tarp v0.1.1's chrome-free Ctrl-G multi-line text box" />
+  </picture>
   <figcaption>The one feature I turned back on: Ctrl-G opens a plain multi-line box while Claude Code or Codex is running, with every toolbar button stripped.</figcaption>
 </figure>
 

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="bge-m3 vs qwen3-embedding:0.6b on 22 private queries. Qwen3 ranks the right session first more often, ties at recall@5 and @10, uses about half the disk and indexes about twice as slowly.">
+<style>
+text {font:12px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#334155}
+.m,.axis,.tag {font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.title,.section {font-weight:700;fill:#0f172a;font-size:14px}
+.title {font-size:16px}
+.b,.blue,.tag {font-weight:700}
+.blue,.tag {fill:#006cac}
+.axis {fill:#64748b;text-anchor:middle}
+.tag {text-anchor:middle}
+.panel {fill:white;stroke:#e2e8f0;stroke-width:1.25}
+.track {stroke:#e2e8f0;stroke-width:2}
+.gain {stroke:#006cac;stroke-width:3.5}
+</style>
+<rect width="360" height="640" rx="12" fill="#fafafa"/>
+<text x="16" y="24" class="title">bge-m3 vs qwen3-embedding:0.6b</text>
+<text x="16" y="44" style="fill:#475569">Same top-5 shortlist. Qwen3 ranks the right session</text>
+<text x="16" y="60" style="fill:#475569">first more often, uses half the disk and indexes 2x slower.</text>
+<rect x="8" y="72" width="344" height="286" rx="8" class="panel"/>
+<text x="20" y="95" class="section">Retrieval quality</text>
+<circle cx="168" cy="91" r="5" fill="#94a3b8"/>
+<text x="178" y="95" class="m">bge-m3</text>
+<circle cx="249" cy="91" r="5" fill="#006cac"/>
+<text x="259" y="95" class="m blue">qwen3:0.6b</text>
+<!-- x = 40 + 560 * (score - 0.50) -->
+<g transform="translate(0 120)">
+<text x="20" class="b">Recall@1 (semantic)</text>
+<text x="158" class="m">0.73</text><text x="214" class="m blue">0.82</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
+<text x="304" class="tag">+0.09</text>
+<path d="M40 15H320" class="track"/><path d="M168.8 15H219.2" class="gain"/>
+<circle cx="168.8" cy="15" r="5" fill="#94a3b8"/><circle cx="219.2" cy="15" r="5" fill="#006cac"/>
+</g>
+<g transform="translate(0 158)">
+<text x="20" class="b">MRR (semantic)</text>
+<text x="158" class="m">0.793</text><text x="214" class="m blue">0.869</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
+<text x="304" class="tag">+0.076</text>
+<path d="M40 15H320" class="track"/><path d="M204.08 15H246.64" class="gain"/>
+<circle cx="204.08" cy="15" r="5" fill="#94a3b8"/><circle cx="246.64" cy="15" r="5" fill="#006cac"/>
+</g>
+<g transform="translate(0 196)">
+<text x="20" class="b">Recall@1 (hybrid)</text>
+<text x="158" class="m">0.73</text><text x="214" class="m blue">0.77</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
+<text x="304" class="tag">+0.04</text>
+<path d="M40 15H320" class="track"/><path d="M168.8 15H191.2" class="gain"/>
+<circle cx="168.8" cy="15" r="5" fill="#94a3b8"/><circle cx="191.2" cy="15" r="5" fill="#006cac"/>
+</g>
+<g transform="translate(0 234)">
+<text x="20" class="b">MRR (hybrid)</text>
+<text x="158" class="m">0.808</text><text x="214" class="m blue">0.825</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#dbeafe"/>
+<text x="304" class="tag">+0.017</text>
+<path d="M40 15H320" class="track"/><path d="M212.48 15H222" class="gain"/>
+<circle cx="212.48" cy="15" r="4" fill="#94a3b8"/><circle cx="222" cy="15" r="4" fill="#006cac"/>
+</g>
+<g transform="translate(0 272)">
+<text x="20">Recall@5 (both)</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#f1f5f9"/>
+<text x="304" class="axis">0.91 tie</text>
+<path d="M40 15H320" class="track"/>
+<circle cx="269.6" cy="15" r="6" fill="#94a3b8"/><circle cx="269.6" cy="15" r="3.5" fill="#006cac"/>
+</g>
+<g transform="translate(0 310)">
+<text x="20">Recall@10 (both)</text>
+<rect x="268" y="-14" width="72" height="20" rx="4" fill="#f1f5f9"/>
+<text x="304" class="axis">0.95 tie</text>
+<path d="M40 15H320" class="track"/>
+<circle cx="292" cy="15" r="6" fill="#94a3b8"/><circle cx="292" cy="15" r="3.5" fill="#006cac"/>
+</g>
+<path stroke="#cbd5e1" d="M40 132v6m0 32v6m0 32v6m0 32v6m0 32v6m0 32v6 M320 132v6m0 32v6m0 32v6m0 32v6m0 32v6m0 32v6"/>
+<g transform="translate(0 346)">
+<text x="40" class="axis">0.50</text><text x="96" class="axis">0.60</text><text x="152" class="axis">0.70</text><text x="208" class="axis">0.80</text><text x="264" class="axis">0.90</text><text x="320" class="axis">1.00</text>
+</g>
+<rect x="8" y="366" width="344" height="224" rx="8" class="panel"/>
+<text x="20" y="387" class="section">Local cost</text>
+<text x="340" y="387" text-anchor="end" class="m">Both 1024-dim float32</text>
+<rect x="18" y="395" width="324" height="55" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="28" y="410" class="b">Index throughput (Mac)</text>
+<text x="332" y="410" text-anchor="end" class="m b" style="fill:#b45309">~2x slower</text>
+<text x="28" y="426" class="m">bge-m3: ~9.7/s</text><text x="184" y="426" class="m">qwen3: ~4.9/s</text>
+<text x="28" y="442" class="m" style="fill:#64748b">~21 min full re-index (~11k chunks)</text>
+<rect x="18" y="455" width="324" height="39" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="28" y="470" class="b">Query latency (p50)</text>
+<text x="332" y="470" text-anchor="end" class="m b" style="fill:#475569">comparable</text>
+<text x="28" y="486" class="m">bge-m3: 250-300 ms</text><text x="184" y="486" class="m">qwen3: 240-275 ms</text>
+<rect x="18" y="499" width="324" height="39" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+<text x="28" y="514" class="b">Model size on disk</text>
+<text x="332" y="514" text-anchor="end" class="m b" style="fill:#15803d">~half</text>
+<text x="28" y="530" class="m">bge-m3: 1.2 GB</text><text x="184" y="530" class="m b" style="fill:#166534">qwen3: 639 MB</text>
+<rect x="18" y="543" width="324" height="39" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="28" y="558" class="b">Max context window</text>
+<text x="332" y="558" text-anchor="end" class="m blue">4x</text>
+<text x="28" y="574" class="m">bge-m3: 8,192 tokens</text><text x="184" y="574" class="m blue">qwen3: 32,768 tokens</text>
+<text x="180" y="609" class="axis" style="letter-spacing:-0.35px">2026-05-31 · 22 private queries · ~213 sessions</text>
+<text x="180" y="627" class="axis">Directional, not statistically proven</text>
+</svg>

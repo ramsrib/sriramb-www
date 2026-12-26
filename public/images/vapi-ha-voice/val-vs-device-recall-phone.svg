@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" width="360" height="620" role="img" aria-label="Synthetic validation recall stayed above 90%. Unseen device channel 1 recall was unavailable for v1 and rose from 27% in v2 to 88% in v3.">
+  <defs>
+    <style>
+      text { font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill:#475569 }
+      .sans { font: 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif }
+      .title { font-size:16px; font-weight:700; fill:#0f172a }
+      .version,.value { font-size:14px; font-weight:700; fill:#0f172a }
+      .light { fill:white }
+      .teal { fill:#0f766e; font-weight:700 }
+      .tick { fill:#64748b; text-anchor:middle }
+      .synthetic { fill:#94a3b8 }
+    </style>
+    <path id="grid" d="M24 0v66 M99 0v66 M174 0v66 M249 0v66 M324 0v66" stroke="#e2e8f0"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="360" height="620" rx="12" fill="#fafafa"/>
+  <text class="sans title" x="16" y="25">Synthetic validation stayed above <tspan font-family="ui-monospace, Menlo, monospace">90%.</tspan></text>
+  <text class="sans title" x="16" y="46">The real room disagreed.</text>
+  <text class="sans" x="16" y="68">Recall at zero ambient false accepts per hour</text>
+  <rect x="16" y="83" width="12" height="12" rx="2" class="synthetic"/>
+  <text x="36" y="94">Synthetic val (0 false/hr)</text>
+  <rect x="16" y="104" width="12" height="12" rx="2" fill="#0f766e"/>
+  <text x="36" y="115" class="teal">Unseen device ch1 (26)</text>
+
+  <!-- All bars start at 24 and span 3 px per percentage point. -->
+  <rect x="8" y="130" width="344" height="411" rx="10" fill="white"/>
+  <text x="24" y="154" class="version">v1</text>
+  <text x="56" y="154">synthetic only</text>
+  <g class="ticks">
+    <text class="tick" x="24" y="177">0%</text>
+    <text class="tick" x="99" y="177">25%</text>
+    <text class="tick" x="174" y="177">50%</text>
+    <text class="tick" x="249" y="177">75%</text>
+    <text class="tick" x="324" y="177">100%</text>
+  </g>
+  <path d="M24 185v32 M99 185v32 M174 185v32 M249 185v32 M324 185v32" stroke="#e2e8f0"/>
+  <rect x="24" y="189" width="288" height="26" rx="4" class="synthetic"/>
+  <text x="34" y="207" class="value">96.0%</text>
+  <rect x="24" y="221" width="52" height="26" rx="4" fill="white" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="50" y="238" text-anchor="middle">n/a</text>
+  <text x="90" y="238">45% laptop</text>
+
+  <text x="24" y="272" class="version">v2</text>
+  <text x="56" y="272">+22 laptop, 84 ch0 negs</text>
+  <path d="M24 286v32 M99 286v32 M174 286v32 M249 286v32 M324 286v32" stroke="#e2e8f0"/>
+  <rect x="24" y="290" width="282.9" height="26" rx="4" class="synthetic"/>
+  <text x="34" y="308" class="value">94.3%</text>
+  <rect x="24" y="322" width="81" height="26" rx="4" fill="#0f766e" opacity=".72"/>
+  <text x="31" y="340" class="value light">27%</text>
+  <text x="68" y="339" class="light" font-weight="700">7/26</text>
+  <path d="M109 335H136" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="136" y="322" width="155" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="213.5" y="339" text-anchor="middle" style="fill:#92400e;font-weight:700">12% live (13/108)</text>
+
+  <path d="M100 353 Q100 380 125 380 H312 Q336 380 336 404 V485 Q336 509 312 509 H294" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <rect x="126" y="366" width="166" height="28" rx="5" fill="#f0fdfa" stroke="#14b8a6"/>
+  <text x="209" y="384" text-anchor="middle" class="teal">+61 pts on real ch1</text>
+
+  <text x="24" y="439" class="version">v3 (57 KB)</text>
+  <text x="126" y="439">+66 ch1, room negs</text>
+  <use href="#grid" y="460"/>
+  <rect x="24" y="464" width="270.9" height="26" rx="4" class="synthetic"/>
+  <text x="34" y="482" class="value">90.3%</text>
+  <rect x="24" y="496" width="264" height="26" rx="4" fill="#0f766e"/>
+  <text x="34" y="514" class="value light">88%</text>
+  <text x="69" y="513" class="light">23/26</text>
+
+  <text x="16" y="563">v3 holds 0.000 false accepts/hr on 2h</text>
+  <text x="16" y="580">held-out dinner-party speech.</text>
+  <text x="16" y="602">Device ch1: offline, fresh state per clip.</text>
+</svg>

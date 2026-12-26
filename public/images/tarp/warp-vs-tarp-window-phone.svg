@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="Same terminal engine. Warp has 187 default features with AI and cloud controls. Tarp (Rainfly) turns off 138 flags, leaving 49 default features and a native shell.">
+<style>
+text {font:12px system-ui,-apple-system,sans-serif;fill:#52525b}
+.title {font-size:16px;font-weight:700;fill:#18181b}
+.heading {font-size:14px;font-weight:700}
+.m, .term text {font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tags text {font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#b91c1c;text-anchor:middle}
+.tags rect {fill:#fee2e2;stroke:#fca5a5;rx:4px}
+.red {fill:#991b1b}
+.green {fill:#3f5c2e}
+.term text {fill:#b8b8bf}
+.term .prompt {fill:#a3c25b}
+.term .bright {fill:#f4f4f5}
+</style>
+<rect width="360" height="640" rx="12" fill="#fafafa"/>
+<text class="title" x="14" y="24">Same terminal engine underneath,</text>
+<text class="title" x="14" y="44"><tspan class="m">138</tspan> features off on top</text>
+<text x="14" y="63">Warp’s agentic IDE vs. Tarp’s stripped-back window</text>
+<text x="14" y="79">Day <tspan class="m">1</tspan> defaults, before the <tspan class="m">Ctrl-G</tspan> box</text>
+
+<text class="heading red" x="14" y="102">Warp · <tspan class="m">187</tspan> default features</text>
+<rect x="12" y="110" width="336" height="202" rx="8" fill="white"/>
+<path fill="#fef2f2" d="M12 145V118Q12 110 20 110H340Q348 110 348 118V145Z"/>
+<circle cx="25" cy="128" r="4" fill="#fca5a5"/>
+<circle cx="37" cy="128" r="4" fill="#fcd34d"/>
+<circle cx="49" cy="128" r="4" fill="#86efac"/>
+<g class="tags">
+<rect x="63" y="117" width="30" height="22"/>
+<text x="78" y="132">AI</text>
+<rect x="99" y="117" width="50" height="22"/>
+<text x="124" y="132">Drive</text>
+<rect x="155" y="117" width="96" height="22"/>
+<text x="203" y="132">Code Review</text>
+<rect x="272" y="117" width="67" height="22" style="fill:#dc2626;stroke:none"/>
+<text x="305.5" y="132" style="fill:white">Sign in</text>
+</g>
+<rect x="282" y="145" width="66" height="104" fill="#fff5f5"/>
+<path d="M12 145H348M282 145V249" stroke="#fecaca"/>
+<g class="tags">
+<text x="315" y="166">Warp</text>
+<text x="315" y="181">Drive</text>
+<text x="315" y="208">Files</text>
+<text x="315" y="232">Chats</text>
+</g>
+<text class="m" x="25" y="164">~/project $ claude</text>
+<rect x="24" y="174" width="246" height="64" rx="6" fill="#fef2f2" stroke="#f87171"/>
+<g text-anchor="middle">
+<text x="147" y="192" class="m red" style="font-weight:700">Welcome / Sign up modal</text>
+<text x="147" y="210" class="m">+ macOS launch popup:</text>
+<text x="147" y="227" class="m">"access data from other apps"</text>
+</g>
+<rect x="12" y="249" width="336" height="36" fill="#fef2f2"/>
+<path d="M12 249H348" stroke="#fecaca"/>
+<g class="tags">
+<rect x="20" y="256" width="49" height="22"/>
+<text x="44.5" y="271">Agent</text>
+<rect x="73" y="256" width="165" height="22"/>
+<text x="155.5" y="271">auto (cost-efficient)</text>
+<rect x="242" y="256" width="20" height="22"/>
+<text x="252" y="271">@</text>
+<rect x="266" y="256" width="20" height="22"/>
+<text x="276" y="271">/</text>
+<rect x="290" y="256" width="51" height="22"/>
+<text x="315.5" y="271">Attach</text>
+<path fill="#fee2e2" d="M12 285H348V304Q348 312 340 312H20Q12 312 12 304Z"/>
+<text x="180" y="303">Use Agent footer · CLI agent bar</text>
+</g>
+<rect x="12" y="110" width="336" height="202" rx="8" fill="none" stroke="#fecaca" stroke-width="1.3"/>
+<text x="180" y="331" text-anchor="middle" class="red"><tspan class="m">13</tspan> settings tabs · Telemetry on · <tspan class="m">6</tspan> OS permissions</text>
+
+<path d="M129 341V365" stroke="#4d6b3c" stroke-width="2"/>
+<path d="M123 362H135L129 371Z" fill="#4d6b3c"/>
+<rect x="144" y="343" width="96" height="25" rx="5" fill="#f3f7f0" stroke="#9db88c"/>
+<text class="m green" x="192" y="360" text-anchor="middle" style="font-weight:700">-138 flags</text>
+
+<text class="heading green" x="14" y="390">Tarp · <tspan class="m">49</tspan> default features (Rainfly)</text>
+<rect x="12" y="399" width="336" height="162" rx="8" fill="#1e211e"/>
+<rect x="12" y="433" width="336" height="100" fill="#161816" stroke="#2d332c"/>
+<g fill="#52525b">
+<circle cx="25" cy="416" r="4"/><circle cx="37" cy="416" r="4"/><circle cx="49" cy="416" r="4"/>
+</g>
+<g class="term">
+<rect x="63" y="405" width="74" height="22" rx="4" fill="#272c26" stroke="#7E9B3F"/>
+<circle cx="75" cy="416" r="3.5" fill="#7E9B3F"/>
+<text x="86" y="420" class="bright">api</text>
+<rect x="143" y="405" width="74" height="22" rx="4" fill="#1a1d1a"/>
+<circle cx="155" cy="416" r="3.5" fill="#38bdf8"/>
+<text x="166" y="420">web</text>
+<rect x="223" y="405" width="74" height="22" rx="4" fill="#1a1d1a"/>
+<circle cx="235" cy="416" r="3.5" fill="#f59e0b"/>
+<text x="246" y="420">docs</text>
+<rect x="24" y="441" width="312" height="57" rx="5" fill="#1d201d" stroke="#2d332c"/>
+<text x="35" y="456" class="prompt">~/project git:(main)</text>
+<text x="35" y="473" class="bright">$ git status -sb</text>
+<text x="35" y="490">## main...origin/main</text>
+<text x="25" y="519" class="prompt">~/project</text>
+<text x="98" y="519" class="bright">$</text>
+<rect x="112" y="508" width="8" height="14" fill="#7E9B3F"/>
+</g>
+<text x="334" y="519" text-anchor="end" style="fill:#b8b8bf">Boots straight into native shell <tspan class="m">PS1</tspan></text>
+<text x="180" y="551" text-anchor="middle" style="fill:#b8b8bf">Plain input line · zero AI buttons · zero footers</text>
+<rect x="12" y="399" width="336" height="162" rx="8" fill="none" stroke="#4d6b3c" stroke-width="1.6"/>
+<text x="180" y="580" text-anchor="middle" class="green" style="font-weight:600"><tspan class="m">4</tspan> settings tabs · Telemetry off · <tspan class="m">0</tspan> extra OS permissions</text>
+<path d="M14 593H346" stroke="#e4e4e7"/>
+<text x="14" y="611"><tspan font-weight="700">Kept:</tspan> Metal GPU rendering, blocks, modern input</text>
+<text x="14" y="627">editor, completions, corrections, themes, SSH.</text>
+</svg>

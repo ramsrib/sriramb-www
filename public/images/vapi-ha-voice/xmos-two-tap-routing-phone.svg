@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-label="Why v2 never heard the wake-word microphone. XMOS XU316 channel 0 feeds Vapi after AGC. Channel 1 feeds microWakeWord and v3 mic_tap before AGC. v2 used laptop positives and Vapi negatives.">
+  <defs>
+    <style>
+      text { text-anchor:middle; font: 700 13px system-ui,-apple-system,sans-serif; fill:#0f172a }
+      .title { font-size:16px }
+      .m { font: 12px ui-monospace,SFMono-Regular,Menlo,monospace; fill:#475569 }
+      .bold { font-weight:700 }
+      .blue { fill:#1d4ed8 }
+      .teal { fill:#0f766e }
+      .amber { fill:#92400e }
+      .green { fill:#166534 }
+      rect { stroke-width:1.25 }
+    </style>
+    <marker id="gray" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path fill="#64748b" d="M0 0 8 4 0 8Z"/></marker>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path fill="#2563eb" d="M0 0 8 4 0 8Z"/></marker>
+    <marker id="teal" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path fill="#0f766e" d="M0 0 8 4 0 8Z"/></marker>
+  </defs>
+  <rect width="360" height="640" rx="12" fill="#fafafa"/>
+  <text class="title" x="180" y="26">Why v2 never heard the</text>
+  <text class="title" x="180" y="46">wake-word microphone</text>
+  <rect x="71" y="61" width="218" height="33" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="180" y="82">Puck mics <tspan class="m">· dual MEMS</tspan></text>
+  <path d="M180 95V112" stroke="#64748b" stroke-width="1.5" marker-end="url(#gray)"/>
+  <rect x="12" y="115" width="336" height="163" rx="8" fill="white" stroke="#cbd5e1" stroke-dasharray="5 3"/>
+  <text x="180" y="136" class="m bold">XMOS XU316 (4-stage DSP)</text>
+  <rect x="60" y="146" width="240" height="34" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="180" y="168">Hardware AEC <tspan class="m">+ IC + NS</tspan></text>
+  <g fill="none">
+    <path d="M137 181V191H100V202" stroke="#2563eb" stroke-width="1.6" marker-end="url(#blue)"/>
+    <path d="M223 181V191H260V202" stroke="#0f766e" stroke-width="2" marker-end="url(#teal)"/>
+  </g>
+  <rect x="24" y="205" width="152" height="62" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="100" y="223" class="blue">Auto Gain (AGC)</text>
+  <text x="100" y="241" class="m blue bold">Channel 0</text>
+  <text x="100" y="257" class="m">post-AGC</text>
+  <rect x="184" y="205" width="152" height="62" rx="6" fill="#f0fdfa" stroke="#14b8a6"/>
+  <text x="260" y="223" class="teal">Taps before AGC</text>
+  <text x="260" y="241" class="m teal bold">Channel 1</text>
+  <text x="260" y="257" class="m">+4x gain</text>
+  <path d="M100 268V299" stroke="#2563eb" stroke-width="1.6" marker-end="url(#blue)"/>
+  <path d="M260 268V299" stroke="#0f766e" stroke-width="2" marker-end="url(#teal)"/>
+  <path d="M260 285H341V431H317" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#teal)"/>
+  <circle cx="260" cy="285" r="3" fill="#0f766e"/>
+  <rect x="16" y="302" width="160" height="80" rx="7" fill="white" stroke="#93c5fd"/>
+  <text x="96" y="323">Vapi live call</text>
+  <rect x="26" y="332" width="140" height="41" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text class="m bold amber" x="96" y="349">v2 negatives</text>
+  <text class="m bold amber" x="96" y="365">84 call clips</text>
+  <rect x="184" y="302" width="144" height="80" rx="7" fill="#f0fdfa" stroke="#0f766e"/>
+  <text x="256" y="325" class="teal">microWakeWord</text>
+  <text x="256" y="346" class="m">57 KB streaming</text>
+  <text x="256" y="363" class="m">on ESP32</text>
+  <rect x="46" y="397" width="268" height="68" rx="7" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="180" y="417" class="green"><tspan class="m bold green">mic_tap</tspan> (WiFi capture)</text>
+  <text x="180" y="436" class="m bold green">v3: 108 live room clips</text>
+  <text x="180" y="454" class="m">66 train · 16 val · 26 test</text>
+  <rect x="46" y="480" width="268" height="68" rx="7" fill="#fffbeb" stroke="#d97706"/>
+  <text x="180" y="500" class="amber">Laptop mic in Audacity</text>
+  <text x="180" y="519" class="m bold amber">v2 positives: 22 takes</text>
+  <text x="180" y="537" class="m">different mic, zero XMOS DSP</text>
+  <path d="M180 549V559" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <rect x="94" y="559" width="172" height="23" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="180" y="575" class="m bold" style="fill:#b91c1c">never saw channel 1</text>
+  <rect x="12" y="591" width="336" height="41" rx="6" fill="#f1f5f9"/>
+  <text x="180" y="608" class="m">v2 trained on laptop mic + ch0 call clips.</text>
+  <text x="180" y="624" class="m bold">microWakeWord only listens to ch1.</text>
+</svg>
