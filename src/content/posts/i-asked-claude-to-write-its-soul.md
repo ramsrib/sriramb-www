@@ -6,29 +6,34 @@ draft: false
 tags: ["agents", "claude-code", "codex", "openclaw", "workflow"]
 ---
 
-At 8:30 on a Sunday night in February, I opened a fresh Claude Code session at the root of
-my personal second-brain project and typed one word:
+Less than three weeks after I ended [my last post](/posts/i-open-cursor-from-claude-code/)
+complaining that I couldn't keep track of my terminal tabs, I had a different problem:
+every fresh Claude Code session still woke up with amnesia.
+
+After spending a weekend giving my project's root agent memory and identity in plain
+markdown files, I opened a fresh session at 8:30 on a Sunday night to wake it up for the
+first time. Borrowing the summoning line from *Solo Leveling*, I typed one word:
 
 ```text
 Arise
 ```
 
-Claude loaded its identity from markdown, checked a shared task queue across my project,
-and answered:
+Instead of waiting for me to re-explain my personal second-brain project from scratch,
+Claude loaded its identity from markdown, checked a shared task queue across the backend,
+frontend, and mobile apps, found all fourteen pending tasks, figured out which ones it
+owned, and greeted me:
 
 > Good morning, Sriram.
 
-It was 8:30 at night.
+It clearly still didn't have a clock. Everything else worked.
 
 <figure>
   <img src="/images/file-based-agent-identity/arise.webp" width="1500" height="1000" alt="Watercolour of someone in an orange hoodie thrusting out an arm over a laptop at 8:30 at night and saying Arise. Shadow knights kneel in dark green smoke, and in front of them a small orange robot waves, holding a stack of paper labelled 14 tasks, and says Good morning, Sriram." />
   <figcaption>How it felt, roughly.</figcaption>
 </figure>
 
-It had, however, found all fourteen pending tasks across the backend, frontend, and mobile
-apps and figured out which ones it was responsible for. Less than three weeks earlier, I'd
-ended [a blog post](/posts/i-open-cursor-from-claude-code/) complaining that I couldn't
-keep track of my terminal tabs.
+Getting from blank-slate terminal sessions to that moment started with a tool I had
+uninstalled five days earlier.
 
 ## I uninstalled OpenClaw before I understood it
 
