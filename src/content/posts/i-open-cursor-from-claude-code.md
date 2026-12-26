@@ -52,7 +52,7 @@ same editor window. Claude 3.5 Sonnet was built for inline edits and fast autoco
 Opus 4.5 could chew through an entire migration without much back-and-forth.
 
 <figure>
-  <img src="/images/cursor-to-claude-code/eight-months-later.svg" alt="Timeline tracking Claude model launches alongside my workflow: June 2024 Claude 3.5 Sonnet inside Cursor, February 24, 2025 Claude 3.7 Sonnet and Claude Code preview, May 22, 2025 Claude 4 and Claude Code GA when I predicted it could replace Cursor, November 24, 2025 Opus 4.5 finishing a week of migration in a day, and January 25, 2026 spending a full Sunday in Claude Code" />
+  <img src="/images/cursor-to-claude-code/desk-on-every-model.webp" width="1448" height="1086" alt="Four hand-drawn scenes. Someone in an orange hoodie types at the same small desk on a tortoise labelled Claude 3.5, on a horse labelled Claude 4 while saying this could replace my editor, and tied to the roof of a car with nobody driving, labelled Opus 4.5. In the last scene, labelled one Sunday, they are inside the car and the desk is left on the grass." />
   <figcaption>The models kept moving underneath Cursor until one Sunday in January finally flipped where I worked.</figcaption>
 </figure>
 
@@ -85,8 +85,8 @@ I'd been using Claude to fix email links a few hours earlier. Now it was uninsta
 JetBrains.
 
 <figure>
-  <img src="/images/cursor-to-claude-code/sunday-with-claude-code.svg" alt="Two-column record of Sunday January 25, 2026 showing five project directories, backend and frontend email link fixes, a highlighted home directory row for disk cleanup, and a retrieval pipeline rewrite" />
-  <figcaption>Twelve hours in Claude Code on January 25. The highlighted row is the one that never belonged in a code editor.</figcaption>
+  <img src="/images/cursor-to-claude-code/disk-cleanup.webp" width="1536" height="1024" alt="Watercolour of a giant laptop stuffed like a garden shed, with boxes labelled caches and old Pythons. A small orange robot carries a crate labelled JetBrains to a skip while someone in an orange hoodie watches with a coffee." />
+  <figcaption>The disk cleanup, roughly as I remember it.</figcaption>
 </figure>
 
 ## What I liked about the terminal
