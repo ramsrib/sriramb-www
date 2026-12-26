@@ -16,11 +16,13 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { inkPictures, rehypeInk } from "./src/custom/ink";
 import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
   integrations: [
+    inkPictures(),
     mdx(),
     sitemap({
       filter: page =>
@@ -36,7 +38,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeCallouts, rehypeTableWrapper],
+      rehypePlugins: [rehypeInk, rehypeCallouts, rehypeTableWrapper],
     }),
     shikiConfig: {
       themes: { light: "vitesse-light", dark: "vitesse-dark" },
@@ -65,12 +67,22 @@ export default defineConfig({
     },
     // Paragraphs. To try another reading font, change the name (e.g. "Literata").
     {
-      name: "Google Sans",
+      name: "Klee One",
       cssVariable: "--font-read",
       provider: fontProviders.google(),
       fallbacks: ["sans-serif"],
       weights: [400, 600],
-      styles: ["normal", "italic"],
+      styles: ["normal"],
+      formats: ["woff2"],
+    },
+    // Lettering: titles, headings and menus.
+    {
+      name: "Shantell Sans",
+      cssVariable: "--font-hand",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [500, 800],
+      styles: ["normal"],
       formats: ["woff2"],
     },
     // Only for drawing the social preview images, which can't read woff2.

@@ -11,39 +11,35 @@
   --font-app: var(--font-google-sans-code);
 }
 
-/*
- * Pine by day and by night. Green (accent) is for titles and links. Orange
- * (spark) belongs to the cat, and to a few small things around it.
- */
+/* Ink on paper by day, paper on ink by night. No colours, and no greys but the
+ * dots: --muted is only for things like the scrollbar and code. */
 :root,
 [data-theme="light"] {
-  --background: #f8fbf8;
-  --foreground: #26302a;
-  --accent: #24634a;
-  --accent-foreground: #ffffff;
-  --spark: #a84a17;
-  --muted: #e2ebe4;
-  --muted-foreground: #526058;
-  --border: #d8e3da;
-  /* Around the page */
-  --outside: #dce7df;
-  --shadow: rgb(38 70 52 / 0.08);
-  --pines: #93b09d;
-  --snow: #ffffff;
+  --background: #fcfcfc;
+  --foreground: #111111;
+  --accent: #111111;
+  --accent-foreground: #fcfcfc;
+  --spark: #111111;
+  --muted: #ececec;
+  --muted-foreground: #555555;
+  --border: #111111;
+  --outside: #fcfcfc;
+  --shadow: transparent;
+  --pines: #111111;
+  --snow: #111111;
 }
 
 [data-theme="dark"] {
-  --background: #1f2925;
-  --foreground: #dae3dd;
-  --accent: #8accaa;
-  --accent-foreground: #1f2925;
-  --spark: #efa36c;
-  --muted: #313f39;
-  --muted-foreground: #99aaa0;
-  --border: #36453e;
-  /* Around the page */
-  --outside: #161d1a;
-  --shadow: rgb(0 0 0 / 0.2);
-  --pines: #3a4f45;
-  --snow: #7f9188;
+  --background: #0e0e0e;
+  --foreground: #f0f0f0;
+  --accent: #f0f0f0;
+  --accent-foreground: #0e0e0e;
+  --spark: #f0f0f0;
+  --muted: #262626;
+  --muted-foreground: #a8a8a8;
+  --border: #f0f0f0;
+  --outside: #0e0e0e;
+  --shadow: transparent;
+  --pines: #f0f0f0;
+  --snow: #f0f0f0;
 }

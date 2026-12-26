@@ -3,27 +3,39 @@ import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
+import { coverOf } from "@/custom/ink";
+import Inked from "@/custom/Inked.astro";
 
 type Props = {
   variant?: "h2" | "h3";
 } & CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const { variant: Heading = "h2", id, data, filePath, body } = Astro.props;
 
 const { title, description, ...props } = data;
+const cover = coverOf(body);
 ---
 
-<li class="my-6">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "inline-block text-lg font-medium text-accent",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(id)}>{title}</Heading>
-  </a>
-  <Datetime {...props} />
-  <p>{description}</p>
+<li class="card">
+  <span class:list={["thumb", { lines: !cover }]} aria-hidden="true">
+    {cover ? (
+      <Inked src={cover} />
+    ) : (
+      <img class="cutout" src="/ink-art/cat-looking.png" alt="" />
+    )}
+  </span>
+  <div>
+    <a
+      href={getPostUrl(id, filePath, Astro.currentLocale)}
+      class:list={[
+        "inline-block text-lg font-medium text-accent",
+        "decoration-dashed underline-offset-4 hover:underline",
+        "focus-visible:no-underline focus-visible:underline-offset-0",
+      ]}
+    >
+      <Heading transition:name={toTransitionName(id)}>{title}</Heading>
+    </a>
+    <Datetime {...props} />
+    <p>{description}</p>
+  </div>
 </li>

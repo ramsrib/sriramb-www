@@ -33,3 +33,6 @@ public/pagefind
 compose.override.yaml
 .vercel
 .env*
+
+# Drawn from public/images by src/custom/ink.ts
+public/ink/

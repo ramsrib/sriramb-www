@@ -1,0 +1,39 @@
+---
+// The home page's posts, laid out like a page of manga: panels with slanted
+// gutters, read left to right and down.
+import type { CollectionEntry } from "astro:content";
+import Datetime from "@/components/Datetime.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import { coverOf } from "./ink";
+import Inked from "./Inked.astro";
+
+type Props = { posts: CollectionEntry<"posts">[] };
+const { posts } = Astro.props;
+---
+
+<ul class="panels">
+  {posts.map(post => {
+    const cover = coverOf(post.body);
+    return (
+      <li class="panel">
+        <a href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}>
+          <span class:list={["art", { lines: !cover }]}>
+            {cover ? (
+              <Inked src={cover} />
+            ) : (
+              <img class="cutout" src="/ink-art/cat-looking.png" alt="" />
+            )}
+          </span>
+          <span class="caption">
+            <h3 transition:name={toTransitionName(post.id)}>
+              {post.data.title}
+            </h3>
+            <span class="about">{post.data.description}</span>
+            <Datetime pubDatetime={post.data.pubDatetime} />
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ul>

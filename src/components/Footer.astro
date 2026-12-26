@@ -3,7 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import Socials from "./Socials.astro";
 import { useTranslations } from "@/i18n";
 import { stripBase } from "@/utils/withBase";
-import Cat from "@/custom/Cat.astro";
 
 type Props = {
   noMarginTop?: boolean;
@@ -21,7 +20,7 @@ const currentYear = new Date().getFullYear();
   class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
-  {!isHome && <Cat class="ms-auto" />}
+  {!isHome && <img class="footer-cat" src="/ink-art/cat-asleep.png" alt="" />}
   <div class="flex flex-col items-center justify-between border-t border-border py-6 sm:flex-row-reverse sm:py-4">
     <Socials />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">

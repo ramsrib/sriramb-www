@@ -1,0 +1,9 @@
+---
+// A post's picture in ink, day and night.
+import { inked } from "./ink";
+type Props = { src: string };
+const { src } = Astro.props;
+---
+
+<img class="ink-day" src={inked(src, "day")} alt="" loading="lazy" />
+<img class="ink-night" src={inked(src, "night")} alt="" loading="lazy" />
