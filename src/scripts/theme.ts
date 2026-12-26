@@ -1,4 +1,4 @@
-import { paint, settle, warm } from "@/custom/paint";
+import { dissolve, paint, settle, warm } from "@/custom/paint";
 
 const THEME_KEY = "theme";
 const CHOICES = ["system", "light", "dark", "colour"] as const;
@@ -27,8 +27,12 @@ function persist(): void {
   }
 }
 
-const isDark = () =>
-  choice === "dark" || (choice !== "light" && systemDark.matches);
+const isDark = (c = choice) =>
+  c === "dark" || (c !== "light" && systemDark.matches);
+const flips = () =>
+  document.documentElement.classList.contains("dark") !== isDark();
+/** Has the pictures of a choice ready, so none is blank when it comes. */
+const ready = (c: Choice) => warm(isDark(c), c === "colour");
 
 /** Black or white page. */
 function reflectPaper(): void {
@@ -53,10 +57,14 @@ function reflectChoice(): void {
   button?.setAttribute("title", `Theme: ${choice}`);
 }
 
-function reflect(): void {
-  settle();
+function reflectBoth(): void {
   reflectPaper();
   reflectChoice();
+}
+
+function reflect(): void {
+  settle();
+  reflectBoth();
 }
 
 function setup(): void {
@@ -66,22 +74,17 @@ function setup(): void {
     const before = choice;
     choice = next();
     persist();
-    if (choice !== "colour" && before !== "colour") {
-      reflect();
-      return;
-    }
     const now = choice;
-    const arriving = now === "colour";
-    await warm(systemDark.matches, arriving);
+    await ready(now);
     if (now !== choice) return; // clicked again while it was loading
-    const flips =
-      document.documentElement.classList.contains("dark") !== isDark();
-    paint(reflectPaper, reflectChoice, { arriving, flips });
+    if (now === "colour" || before === "colour") {
+      const arriving = now === "colour";
+      paint(reflectPaper, reflectChoice, { arriving, flips: flips() });
+    } else if (flips()) dissolve(reflectBoth);
+    else reflect();
+    ready(next());
   });
-  // Colour is one click away: have its pictures ready.
-  button?.addEventListener("pointerenter", () => {
-    if (next() === "colour") warm(systemDark.matches, true);
-  });
+  button?.addEventListener("pointerenter", () => ready(next()));
 }
 
 function next(): Choice {
@@ -107,4 +110,8 @@ document.addEventListener("astro:before-swap", event => {
 });
 
 // Follow the OS when it switches; reflect() ignores it on "light" and "dark".
-systemDark.addEventListener("change", reflect);
+systemDark.addEventListener("change", async () => {
+  if (!flips()) return;
+  await ready(choice);
+  dissolve(reflectBoth);
+});

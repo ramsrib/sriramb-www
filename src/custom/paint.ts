@@ -73,6 +73,26 @@ function cover(img: HTMLImageElement) {
   };
 }
 
+/**
+ * Black paper to white, or back: the whole page changes in one soft fade.
+ * False if another click cut it short.
+ */
+export async function dissolve(change: () => void) {
+  settle();
+  if (calm.matches || !document.startViewTransition) {
+    change();
+    return true;
+  }
+  const mine = ++turn;
+  root.toggleAttribute("data-painting", true);
+  const fade = document.startViewTransition(change);
+  fade.ready.catch(() => {}); // cut short by another click
+  await fade.finished;
+  if (mine !== turn) return false;
+  settle();
+  return true;
+}
+
 const frame = () => new Promise(requestAnimationFrame);
 
 /**
@@ -90,12 +110,9 @@ export async function paint(
     pictures();
     return;
   }
+  if (flips && !(await dissolve(paper))) return;
   const mine = ++turn;
   root.toggleAttribute("data-painting", true);
-  if (flips && document.startViewTransition) {
-    await document.startViewTransition(paper).finished;
-    if (mine !== turn) return;
-  } else paper();
 
   const seen = [
     ...document.querySelectorAll<HTMLImageElement>(PICTURES),
