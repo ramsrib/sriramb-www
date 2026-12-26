@@ -1,6 +1,8 @@
 ---
 // A few pines typed in the site's own font, standing at the bottom of the side
 // margins. Hidden when the window has no margins to stand in.
+import { mood } from "./mood";
+
 const tall = [
   "    .    ",
   "   /\\   ",
@@ -33,25 +35,26 @@ const sides = [
 ] as const;
 ---
 
-{sides.map(({ side, trees }) => (
-  <div class:list={["pines", side]} aria-hidden="true">
-    {trees.map(([rows, at, size, depth]) => (
-      <div
-        class="pine"
-        style={`--at:${at}rem;--size:${size}rem;--depth:${depth}`}
-      >
-        {rows.join("\n")}
-      </div>
-    ))}
-  </div>
-))}
+{mood.trees &&
+  sides.map(({ side, trees }) => (
+    <div class:list={["pines", side]} aria-hidden="true">
+      {trees.map(([rows, at, size, depth]) => (
+        <div
+          class="pine"
+          style={`--at:${at}rem;--size:${size}rem;--depth:${depth}`}
+        >
+          {rows.join("\n")}
+        </div>
+      ))}
+    </div>
+  ))}
 
 <style>
   .pines {
     position: fixed;
     bottom: 0;
     z-index: -1;
-    width: calc((100vw - 48rem) / 2 - 1.5rem);
+    width: calc((100vw - 52rem) / 2);
     height: 11rem;
     overflow: hidden;
     container-type: inline-size;
@@ -85,12 +88,12 @@ const sides = [
     right: calc(var(--at) + 0.5rem);
   }
   /* Only as many trees as fit whole. */
-  @container (width < 15rem) {
+  @container (width < 13.5rem) {
     .pine:not(:first-child) {
       display: none;
     }
   }
-  @media (width < 62rem) {
+  @media (width < 65rem) {
     .pines {
       display: none;
     }

@@ -3,6 +3,29 @@
  * reading font (--font-read, set in astro.config.ts). Headings, menus, dates and
  * code stay in the typed font.
  */
+/* The page: a sheet of paper with the weather outside it. Small screens are all
+ * page, so there the snow is only a faint fleck. */
+@media (width >= 56rem) {
+  body {
+    background: var(--outside);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0 auto 0 50%;
+    z-index: -1;
+    width: 52rem;
+    translate: -50% 0;
+    background: var(--background);
+    box-shadow: 0 0 40px var(--shadow);
+  }
+}
+@media (width < 56rem) {
+  html {
+    --snow: var(--muted-foreground) !important;
+  }
+}
+
 main :is(p, blockquote, figcaption),
 .app-prose :is(li, td, th) {
   font-family: var(--font-read);
@@ -70,7 +93,7 @@ main h1 {
 
 /* Code blocks sit on the page's own colours, not the code theme's. */
 .astro-code {
-  --shiki-light-bg: #f1f6f2 !important;
+  --shiki-light-bg: #eef4ef !important;
   --shiki-dark-bg: #19221e !important;
 }
 

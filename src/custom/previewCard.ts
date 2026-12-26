@@ -3,10 +3,10 @@
  * cat sitting on a line. Colours match src/styles/theme.css (satori can't read
  * CSS variables).
  */
-const ink = "#2a322d";
-const pine = "#2b6e52";
-const quiet = "#616f67";
-const spark = "#bd5620";
+const ink = "#26302a";
+const pine = "#24634a";
+const quiet = "#526058";
+const spark = "#a84a17";
 
 const CAT = [" /\\_/\\", "( o.o )__", " (_ _)__)~"];
 
@@ -29,7 +29,7 @@ export function previewCard(card: {
       flexDirection: "column",
       justifyContent: "space-between",
       padding: "72px 80px 56px",
-      background: "#fafcfa",
+      background: "#e4ede6",
       color: ink,
       fontFamily: "Google Sans Code",
     },
@@ -60,7 +60,7 @@ export function previewCard(card: {
           },
           CAT.map(row => box({ whiteSpace: "pre" }, row))
         ),
-        box({ height: 2, width: "100%", background: "#cfdad2" }, null),
+        box({ height: 2, width: "100%", background: "#b9cbbe" }, null),
         box({ marginTop: 22, fontSize: 28, color: quiet }, card.footer),
       ]),
     ]

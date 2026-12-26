@@ -5,6 +5,8 @@
 export const mood = {
   /** A small typed cat on the home page and above the footer. */
   cat: true,
+  /** Typed pines at the bottom of the side margins. */
+  trees: true,
   /** Whether it snows until a reader says otherwise (by clicking the cat). */
   snow: true,
 };

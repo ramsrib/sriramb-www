@@ -26,8 +26,8 @@ import { mood } from "./mood";
 <script>
   const KEY = "snow";
   const GLYPHS = ["*", "*", ".", ".", ".", "+"];
-  const TEXT_WIDTH = 768; // max-w-app
-  const FADE = 90; // px over which flakes fade out beside the text
+  const PAGE_WIDTH = 832; // the sheet in base.css
+  const FADE = 30; // px over which flakes fade out beside the page
   const FRAME = 1000 / 30;
 
   const canvas = document.querySelector<HTMLCanvasElement>("#snow")!;
@@ -71,20 +71,18 @@ import { mood } from "./mood";
   // 1 out in the margins, fading to 0 at the text. Small screens have no
   // margins, so there it is faint everywhere.
   function strength(x: number) {
-    if (innerWidth < TEXT_WIDTH + FADE * 2) return 0.15;
-    const gap = Math.abs(x - innerWidth / 2) - TEXT_WIDTH / 2;
+    if (innerWidth < PAGE_WIDTH + FADE * 2) return 0.15;
+    const gap = Math.abs(x - innerWidth / 2) - PAGE_WIDTH / 2;
     return Math.min(1, Math.max(0, gap / FADE));
   }
 
   function paint(now: number) {
     const style = getComputedStyle(document.body);
     pen.clearRect(0, 0, innerWidth, innerHeight);
-    const white = style.getPropertyValue("--snow");
-    pen.fillStyle = white || style.getPropertyValue("--muted-foreground");
-    const ink = white ? 1 : 0.6;
+    pen.fillStyle = style.getPropertyValue("--snow");
     for (const f of flakes) {
       const x = f.x + Math.sin(now / 2800 + f.phase) * 10;
-      pen.globalAlpha = strength(x) * level * ink;
+      pen.globalAlpha = strength(x) * level;
       pen.font = `${f.size}px ${style.fontFamily}`;
       pen.fillText(f.glyph, x, f.y);
     }
