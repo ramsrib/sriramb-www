@@ -72,7 +72,7 @@ entirely (the glob is `**/[^_]*.{md,mdx}`), which is a useful way to park a work
 ```sh
 pnpm install       # pnpm, not npm — there's a pnpm-workspace.yaml and a pnpm-lock.yaml
 pnpm dev           # http://localhost:4321
-pnpm build         # also runs astro check; catches frontmatter schema errors
+pnpm build         # also type-checks; catches frontmatter schema errors
 ```
 
 **`pnpm build` is the frontmatter test.** A bad `pubDatetime` or a missing `description` fails

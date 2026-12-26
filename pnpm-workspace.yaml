@@ -1,5 +1,32 @@
-# pnpm < 10.5 refuses a workspace file without `packages`
 packages: ["."]
+
+# Supply-chain rules. pnpm applies them on every install and re-checks the
+# lockfile against them, so a bad version can't slip in through a hand edit.
+
+# Wait 3 days (in minutes) before accepting a new version. Hijacked releases are
+# usually caught and pulled within hours.
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+
+# Refuse a version published with weaker proof of origin than earlier ones.
+trustPolicy: no-downgrade
+
+# Packages our packages pull in must come from the registry, not git or a URL.
+blockExoticSubdeps: true
+
+# Only these may run code at install time. Anything new fails until reviewed.
+strictDepBuilds: true
 allowBuilds:
-  esbuild: true
   sharp: true
+
+engineStrict: true
+
+audit:
+  level: moderate
+
+# Patched versions of packages svgo and the typography plugin pull in.
+overrides:
+  domutils@<4.1.0: ^4.1.0
+  css-what@<8.1.0: ^8.1.0
+  postcss-selector-parser@<6.1.6: ^6.1.6
