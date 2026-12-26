@@ -1,0 +1,156 @@
+---
+// Preview only: the base-layer choices being compared. Nothing here ships.
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap"
+/>
+<script is:inline>
+  (() => {
+    const names = ["palette", "type", "size"];
+    const url = new URLSearchParams(location.search);
+    for (const n of names)
+      if (url.get(n)) localStorage.setItem("pick-" + n, url.get(n));
+    window.__pick = () => {
+      for (const n of names)
+        document.documentElement.dataset[n] =
+          localStorage.getItem("pick-" + n) || "now";
+    };
+    window.__pick();
+    document.addEventListener("astro:after-swap", window.__pick);
+  })();
+</script>
+<style is:inline>
+  /* ---- Palettes ---- */
+  html[data-palette="softer"][data-theme="light"] {
+    --background: #fcfcfd;
+    --foreground: #2e3138;
+    --accent: #2a6a96;
+    --muted: #e6e9ed;
+    --muted-foreground: #667080;
+    --border: #e4e7eb;
+  }
+  html[data-palette="softer"][data-theme="dark"] {
+    --background: #212737;
+    --foreground: #d9dee8;
+    --accent: #eda06a;
+    --accent-foreground: #212737;
+    --muted: #343d55;
+    --muted-foreground: #9ea9bc;
+    --border: #3a4359;
+  }
+  html[data-palette="blue"][data-theme="light"] {
+    --background: #fafbfd;
+    --foreground: #2b3240;
+    --accent: #2f63a8;
+    --muted: #e3e8f0;
+    --muted-foreground: #64708a;
+    --border: #e1e6ee;
+  }
+  html[data-palette="blue"][data-theme="dark"] {
+    --background: #1f2636;
+    --foreground: #d8dfec;
+    --accent: #8fb8ec;
+    --accent-foreground: #1f2636;
+    --muted: #323c54;
+    --muted-foreground: #98a5bd;
+    --border: #374158;
+  }
+  html[data-palette="pine"][data-theme="light"] {
+    --background: #fafcfb;
+    --foreground: #29332f;
+    --accent: #2b6e58;
+    --muted: #e1eae6;
+    --muted-foreground: #62716b;
+    --border: #dfe8e4;
+  }
+  html[data-palette="pine"][data-theme="dark"] {
+    --background: #1e2a2a;
+    --foreground: #d8e2de;
+    --accent: #86c7ab;
+    --accent-foreground: #1e2a2a;
+    --muted: #304141;
+    --muted-foreground: #97aaa3;
+    --border: #354746;
+  }
+  html[data-palette="plum"][data-theme="light"] {
+    --background: #fcfbfd;
+    --foreground: #322e3a;
+    --accent: #76509a;
+    --muted: #eae6f0;
+    --muted-foreground: #6f6a7c;
+    --border: #e7e3ed;
+  }
+  html[data-palette="plum"][data-theme="dark"] {
+    --background: #26243a;
+    --foreground: #e0ddec;
+    --accent: #c3a6ea;
+    --accent-foreground: #26243a;
+    --muted: #3b3856;
+    --muted-foreground: #a5a1ba;
+    --border: #403d5b;
+  }
+
+  /* ---- Type: shared tuning for every option but "now" ---- */
+  html:not([data-type="now"]) {
+    & main h1 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    & #hero h1 {
+      font-size: 2.25rem;
+    }
+    & #article :is(h2, h3, h4) {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    & #article h2 {
+      font-size: 1.375em;
+      margin-top: 2.2em;
+    }
+    & #article h3 {
+      font-size: 1.125em;
+    }
+    & #article {
+      line-height: 1.8;
+    }
+    & #article strong {
+      font-weight: 600;
+    }
+    & #article :not(pre) > code {
+      font-weight: 400;
+      font-size: 0.875em;
+      padding: 0.1em 0.3em;
+    }
+  }
+  html[data-type="sans"] {
+    --read: "Google Sans", sans-serif;
+    --step: 1.0625;
+  }
+  html[data-type="serif"] {
+    --read: "Literata", serif;
+    --step: 1.0625;
+  }
+  html:is([data-type="sans"], [data-type="serif"]) {
+    &
+      main
+      :is(p, blockquote, figcaption, #article li, #article td, #article th) {
+      font-family: var(--read);
+    }
+    & main > * li > p,
+    & #hero p {
+      font-size: 1.0625rem;
+    }
+  }
+  /* ---- Size of the text in a post ---- */
+  html[data-size="now"] #article {
+    font-size: calc(1rem * var(--step, 1));
+  }
+  html[data-size="m"] #article {
+    font-size: calc(1.0625rem * var(--step, 1));
+  }
+  html[data-size="l"] #article {
+    font-size: calc(1.125rem * var(--step, 1));
+  }
+</style>
