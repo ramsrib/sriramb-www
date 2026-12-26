@@ -2,12 +2,16 @@ const THEME_KEY = "theme";
 const LIGHT = "light";
 const DARK = "dark";
 
-function getPreferredTheme(): string {
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
+function systemTheme(): string {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? DARK
     : LIGHT;
+}
+
+function getPreferredTheme(): string {
+  const stored = localStorage.getItem(THEME_KEY);
+  if (stored) return stored;
+  return systemTheme();
 }
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
@@ -15,8 +19,11 @@ let themeValue: string =
   (window as unknown as { __theme?: { value: string } }).__theme?.value ??
   getPreferredTheme();
 
+// Remember a choice only while it differs from the system. Toggling back to
+// what the system uses means "follow the system" again.
 function persist(): void {
-  localStorage.setItem(THEME_KEY, themeValue);
+  if (themeValue === systemTheme()) localStorage.removeItem(THEME_KEY);
+  else localStorage.setItem(THEME_KEY, themeValue);
   reflect();
 }
 
@@ -64,6 +71,7 @@ document.addEventListener("astro:before-swap", event => {
 window
   .matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", ({ matches }) => {
+    if (localStorage.getItem(THEME_KEY)) return;
     themeValue = matches ? DARK : LIGHT;
-    persist();
+    reflect();
   });
