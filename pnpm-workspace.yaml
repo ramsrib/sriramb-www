@@ -15,10 +15,9 @@ trustPolicy: no-downgrade
 # Packages our packages pull in must come from the registry, not git or a URL.
 blockExoticSubdeps: true
 
-# Only these may run code at install time. Anything new fails until reviewed.
+# Nothing we install needs to run code at install time. If a package starts to,
+# the install fails until it is reviewed and listed under allowBuilds.
 strictDepBuilds: true
-allowBuilds:
-  sharp: true
 
 engineStrict: true
 

@@ -60,7 +60,7 @@ tags: ["embeddings", "search", "evaluation"]
 
 Site timezone is `America/Los_Angeles` (`astro-paper.config.ts`), so a bare offset of `-07:00`
 (PDT) or `-08:00` (PST) matches it. A `pubDatetime` in the **future** makes the post *scheduled*:
-it stays hidden until that moment, with a 15-minute margin (`posts.scheduledPostMargin`). Don't
+it stays hidden until the start of that day in the site timezone (at the next build). Don't
 post-date a draft by accident and then wonder why it isn't rendering.
 
 Filename becomes the slug: `src/content/posts/evaluating-embeddings.md` → `/posts/evaluating-embeddings/`.
@@ -104,6 +104,9 @@ Search (`pagefind`) indexes at build time, so a new post won't appear in site se
 after a build.
 
 ## Deploy
+
+**No new pull requests here** (Sriram, 2026-12-25). Do larger changes on a local branch, get
+them reviewed locally, then merge to `main` and push.
 
 Vercel, on push to `main`. There is no staging environment, so **run `pnpm build` locally
 before pushing**; a failed Vercel build just leaves the last good deploy up, but you won't

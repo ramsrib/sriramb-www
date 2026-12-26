@@ -7,7 +7,7 @@ import {
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
+import { unified } from "@astrojs/markdown-remark";
 import rehypeCallouts from "rehype-callouts";
 import {
   transformerNotationDiff,
@@ -16,10 +16,6 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
-import {
-  inlineTocDeprecation,
-  rehypeInlineToc,
-} from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
 
 export default defineConfig({
@@ -30,7 +26,6 @@ export default defineConfig({
       filter: page =>
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
-    inlineTocDeprecation(),
   ],
   i18n: {
     locales: ["en"],
@@ -41,12 +36,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      rehypePlugins: [
-        rehypeHeadingIds,
-        rehypeInlineToc,
-        rehypeCallouts,
-        rehypeTableWrapper,
-      ],
+      rehypePlugins: [rehypeCallouts, rehypeTableWrapper],
     }),
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },
