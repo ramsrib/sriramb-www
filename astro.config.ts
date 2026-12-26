@@ -107,10 +107,10 @@ export default defineConfig({
     // Only for drawing the social preview images, which can't read woff2.
     // Kept apart so browsers never download these larger files.
     {
-      name: "Google Sans Code",
+      name: "Shantell Sans",
       cssVariable: "--font-og-image",
       provider: fontProviders.google(),
-      weights: [400, 700],
+      weights: [500, 800],
       styles: ["normal"],
       formats: ["woff", "ttf"],
     },

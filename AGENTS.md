@@ -115,12 +115,21 @@ the link. To take a post back down, set `draft: true` and push.
 
 ## Design
 
-Pine with an orange cat (chosen by Sriram, 2026-12-25). Colours are in `src/styles/theme.css`,
-reading type and the page itself in `src/custom/base.css`, and the reading font is one name in
-`astro.config.ts` (`--font-read`). The extras (cat, trees, snow) live in `src/custom/` and switch
-off in `src/custom/mood.ts`. No blue. **Nothing moves or sits over the text while someone is
-reading a post**; `src/custom/Reading.astro` handles that, so new extras should respect
-`[data-reading]`.
+A black and white manga (Sriram, 2026-12-26): ink on white by day, white on black by night,
+hand lettering, ruled panels. Everything of ours is in `src/custom/`; colours are in
+`src/styles/theme.css`, the look in `src/custom/manga.css`, fonts in `astro.config.ts`.
+
+- **Post pictures are drawn as ink by the build** (`src/custom/ink.ts`). Add the painting to
+  `public/images/` as usual, with dark outlines on plain cream paper. The first picture in a post
+  is also its panel in lists and its link preview, so every post needs one.
+- **The theme button has four choices:** system (the default), light, dark, and colour, which is
+  system with the original paintings. `src/custom/paint.ts` fades between them.
+- **Calm is the bar.** Sriram turned down drips, brush strokes and anything else that crosses the
+  page. Animate opacity or transform on small things only: a mask or repaint over the whole page
+  stutters on his screen, which Chrome draws at 6016 x 3384.
+- **Nothing moves or sits over the text while someone is reading a post**; `src/custom/Reading.astro`
+  handles that, so new extras should respect `[data-reading]`.
+- Weather follows the visitor's rough area (`src/custom/Weather.astro`). No blue anywhere.
 
 ## Conventions
 

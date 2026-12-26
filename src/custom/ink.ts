@@ -158,21 +158,28 @@ async function draw(from: string, to: (look: Look) => string) {
   }
 
   // Reach a little past the edge, so outlines turn white on the black.
-  const { data: reach } = await gray(sharp(paper, raw).blur(4.5));
+  const dark = await colour(from, to, paper);
+  const { data: reach } = await gray(sharp(dark, raw).blur(4.5));
   const night = Buffer.alloc(w * h);
   for (let i = 0; i < night.length; i++) {
     const t = Math.min(1, (reach[i] / 255) * 9);
     night[i] = Math.round(day[i] * (1 - t) + (255 - day[i]) * t);
   }
   await save(night, "night");
-  await colour(from, to, paper);
 }
 
 const WHITE = 252; // --background in theme.css, by day
 const BLACK = 14; // and by night
 
-/** The painting itself, with its cream paper swapped for the page's. */
-async function colour(from: string, to: (look: Look) => string, paper: Buffer) {
+/**
+ * The painting itself, with its cream paper swapped for the page's. Gives back
+ * everything that goes dark at night, so the ink version matches.
+ */
+async function colour(
+  from: string,
+  to: (look: Look) => string,
+  paper: Buffer
+): Promise<Buffer> {
   const { data: c, info } = await sharp(from)
     .resize({ width: WIDTH })
     .flatten({ background: "#fff" })
@@ -194,7 +201,7 @@ async function colour(from: string, to: (look: Look) => string, paper: Buffer) {
   // A painting that fills its frame has no paper to swap.
   if (bare < w * h * 0.08) {
     await Promise.all([save(c, "colour-day"), save(c, "colour-night")]);
-    return;
+    return paper;
   }
   const tint = counts.map(count => {
     let sum = 0;
@@ -275,7 +282,11 @@ async function colour(from: string, to: (look: Look) => string, paper: Buffer) {
     }
   }
   await save(night, "colour-night");
+  return dark;
 }
+
+/** Where a picture's ink version is on disk. */
+export const inkFile = (src: string) => join("public", inked(src, "day"));
 
 /** Astro integration: draws whatever is missing before dev or a build. */
 export const inkPictures = () => ({
