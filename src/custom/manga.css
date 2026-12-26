@@ -715,32 +715,3 @@ footer > div:not(.cat-walkway) {
     transition: none;
   }
 }
-
-/* ---- Pictures in posts: colour, ink, or ink that gets painted in ---- */
-.app-prose .art {
-  display: grid;
-}
-.app-prose .art > img {
-  grid-area: 1 / 1;
-}
-[data-theme="dark"] .app-prose .colour {
-  filter: brightness(0.84);
-}
-html:not([data-art]) .app-prose .art > :not(.colour),
-[data-art="ink"] .app-prose .colour {
-  display: none !important;
-}
-/* A wide soft brush sweeps across, once, when the picture is reached. */
-[data-art="paint"] .app-prose .colour {
-  mask: linear-gradient(105deg, #000 40%, transparent 60%) 100% 0 / 300% 100%
-    no-repeat;
-  transition: mask-position 2.2s cubic-bezier(0.4, 0.1, 0.3, 1) 0.4s;
-}
-[data-art="paint"] .app-prose .painted .colour {
-  mask-position: 0 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-art="paint"] .app-prose .colour {
-    transition: none;
-  }
-}
