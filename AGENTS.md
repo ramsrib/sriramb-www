@@ -123,7 +123,7 @@ hand lettering, ruled panels. Everything of ours is in `src/custom/`; colours ar
   `public/images/` as usual, with dark outlines on plain cream paper. The first picture in a post
   is also its panel in lists and its link preview, so every post needs one.
 - **Projects are panels too, and tags are books on a shelf.** Each project's drawing is
-  `public/images/projects/<file name>.webp`: the little orange robot doing one job. Without one the
+  `public/images/projects/<file name>.webp` (lower case, both of them): the little orange robot doing one job. Without one the
   panel shows burst lines. The shelf (`src/custom/TagShelf.astro`) needs nothing for a new tag.
 - **The theme button has four choices:** system (the default), light, dark, and colour, which is
   system with the original paintings. `src/custom/paint.ts` fades between them.

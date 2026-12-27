@@ -282,10 +282,36 @@ body:has([data-layout="index"]) header > div {
   .panel:nth-child(5n + 4) .caption {
     padding-left: 1.9rem;
   }
-  .panel:nth-child(5n) > a {
+  /* The whole row: every fifth, and a last one with nobody beside it. */
+  .panel:is(
+    :nth-child(5n),
+    :nth-child(5n + 1):last-child,
+    :nth-child(5n + 3):last-child
+  ) {
+    grid-column: span 10;
+    margin-right: 0;
+    --outer: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    --inner: polygon(
+      3px 3px,
+      calc(100% - 3px) 3px,
+      calc(100% - 3px) calc(100% - 3px),
+      3px calc(100% - 3px)
+    );
+  }
+  .panel:is(
+      :nth-child(5n),
+      :nth-child(5n + 1):last-child,
+      :nth-child(5n + 3):last-child
+    )
+    > a {
     flex-direction: row;
   }
-  .panel:nth-child(5n) .caption {
+  .panel:is(
+      :nth-child(5n),
+      :nth-child(5n + 1):last-child,
+      :nth-child(5n + 3):last-child
+    )
+    .caption {
     width: 44%;
     align-content: center;
     padding: 1.4rem 1.8rem;
