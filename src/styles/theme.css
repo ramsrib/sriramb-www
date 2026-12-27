@@ -28,9 +28,9 @@
   --pines: #111111;
 }
 
-/* The colour choice: same page, with green for links and orange for touches. */
+/* The colour choice: the pictures get the colour, the lettering stays ink, and
+ * orange marks links and other small touches. */
 [data-theme-choice="colour"][data-theme="light"] {
-  --accent: #24634a;
   --spark: #b9530f;
 }
 
@@ -49,6 +49,5 @@
 }
 
 [data-theme-choice="colour"][data-theme="dark"] {
-  --accent: #8accaa;
   --spark: #f4a259;
 }

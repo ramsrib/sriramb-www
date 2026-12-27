@@ -126,7 +126,8 @@ hand lettering, ruled panels. Everything of ours is in `src/custom/`; colours ar
   `public/images/projects/<file name>.webp` (lower case, both of them): the little orange robot doing one job. Without one the
   panel shows burst lines. The shelf (`src/custom/TagShelf.astro`) needs nothing for a new tag.
 - **The theme button has four choices:** system (the default), light, dark, and colour, which is
-  system with the original paintings. `src/custom/paint.ts` fades between them.
+  system with the original paintings. Only the pictures get coloured: lettering stays ink, and orange
+  marks links. `src/custom/paint.ts` fades between them.
 - **Calm is the bar.** Sriram turned down drips, brush strokes and anything else that crosses the
   page. Animate opacity or transform on small things only: a mask or repaint over the whole page
   stutters on his screen, which Chrome draws at 6016 x 3384.

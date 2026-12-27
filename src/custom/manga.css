@@ -782,15 +782,11 @@ footer > div:not(.cat-walkway) {
   .astro-code code {
     filter: none;
   }
-  .app-prose a:not(.heading-link) {
-    color: var(--accent);
+  main a {
     text-decoration-color: var(--spark);
   }
   .weather-btn svg {
     color: var(--spark);
-  }
-  main h1 {
-    color: var(--foreground);
   }
 }
 html:not([data-theme-choice="colour"]) [data-coloured] {
