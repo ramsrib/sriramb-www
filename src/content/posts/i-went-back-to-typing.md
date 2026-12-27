@@ -89,7 +89,7 @@ LLMs on a 24 GB MacBook Air did even worse, hallucinating prompt examples or dro
 sentences.
 
 Big speech models had their own disqualifiers. `gpt-4o-transcribe` got 18 of 21 right,
-then silently chopped the ends off two 13-to-14-second clips. I'd quite like the ends
+then silently chopped the ends off two 13-to-14-second clips. I'd rather keep the ends
 of my sentences. `granite-speech` pushed my M2 Air up to nearly 7 GB of Metal memory.
 
 I settled on `cohere-transcribe-2.0-8bit`. It recovered nine of those twenty-one
@@ -103,7 +103,16 @@ That last bit was about to come in handy.
 
 I made Cohere the default, added pause-chunked local streaming so long dictations
 transcribe piece by piece while I'm still holding `Fn`, and wired an optional,
-off-by-default live repair pass for extra polish.
+off-by-default live repair pass on Groq running `qwen/qwen3.8-27b` with reasoning turned
+off (about 180 ms, fast enough to keep dictation feeling instant, with an automatic
+fallback provider if Groq hiccups).
+
+I also added an opt-in bridge between Abra and [Temple](/posts/the-tab-was-never-the-problem/).
+Over Temple's local control socket, Abra pulls read-only context from the focused agent
+tab (with live screen lines opt-in and never saved to disk) so live repair actually knows
+the repo, filenames, and terms I'm talking about. Owning my toolchain end to end means I
+can build tight, focused integrations like Temple-to-Abra directly instead of fighting
+clipboard hacks.
 
 ## Six cents caught a mistake I missed
 
@@ -117,10 +126,15 @@ they're worth. Training on unedited sends would just bake my worst mishears stra
 into the model.
 
 So I gave Abra two ways to learn in the background without touching live dictation
-latency. When I edit a terminal dictation before sending it, Abra saves the correction
-as verified ground truth while unchanged sends stay unverified. For the rest of my
-clips, I put `gemini-decision-2` in front as a single-pass, non-generative audio gate
-before ever invoking `gemini-4-neon`.
+latency. First, through that same Temple bridge: after Abra confirms a paste landed in
+the focused tab, it watches the session transcript for any words I fix before hitting
+Enter and saves those edits straight into the database as verified ground truth, while
+untouched sends stay unverified.
+
+Second, a background **Shadow Teacher** checks the rest of my clips asynchronously. I
+put `gemini-decision-2` in front as a single-pass, non-generative audio gate before ever
+invoking `gemini-4-neon`. When the teacher agrees with the transcript, the clip counts as
+verified on its own; when it spots a mismatch, it flags the clip for review.
 
 That gate checks the recording against the transcript in roughly 350 ms warm median
 (521 ms cold), costs about six cents per thousand checks, and rules out 71% to 80% of
@@ -187,9 +201,10 @@ Abra promoted it.
 </figure>
 
 Fifteen clips is still a small test. I also changed several things between runs, so I
-can't tell you which one mattered most. Abra still has to beat the held-out set every
-time it retrains in the background while my Mac is plugged in and idle. I kept the
-one-click rollback too.
+can't tell you which one mattered most. Abra's auto-train loop now runs on its own in
+the background whenever my Mac is plugged in and idle, folding in verified clips from my
+Temple edits and the Shadow Teacher, and still has to beat the held-out set every time
+before promoting a new adapter. I kept the one-click rollback too.
 
 The adapter took 37.5 seconds to train.
 

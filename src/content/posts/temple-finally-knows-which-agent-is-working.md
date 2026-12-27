@@ -1,7 +1,7 @@
 ---
-title: "The dot finally stopped guessing"
+title: "Temple finally knows which agent is working"
 description: "Five months into Temple, I patched Ghostty for OSC 7501 so three harnesses could report their own state, then gave the agents a CLI to wait on each other."
-pubDatetime: 2026-12-24T20:00:00-07:00
+pubDatetime: 2026-12-24T20:00:00-08:00
 draft: false
 tags: ["temple", "ghostty", "ai-agents", "macos", "cli"]
 ---
@@ -29,17 +29,19 @@ remote host and pastes the path into the prompt.
 
 All of that was nice. The dot was still guessing.
 
-## I patched Ghostty for a dot
+## I patched Ghostty for a status light
 
 In early October, Mitchell Hashimoto published the Program Status Protocol (`OSC 7501`),
 an escape sequence letting a terminal program tell the terminal directly when it's
 working, blocked on permission or a question, done, or errored. By early December, all
 three of my harnesses spoke `OSC 7501`.
 
-When I upgraded Temple to Ghostty `v1.4.0` on December 4, I finally retired my old CPU
-patch from [October](/posts/i-just-wanted-to-add-ssh/) and briefly got back into
-compliance with my own rule against carrying custom Ghostty patches. That weekend I broke
-the rule for one 356-line file.
+I had been waiting on Ghostty's next stable release for months (`v1.3.1` shipped back in
+March, and `v1.4.0` didn't land until late October). When I upgraded Temple to Ghostty
+`v1.4.0` on December 4, I finally retired my old CPU patch from
+[October](/posts/adding-ssh-to-temple-took-253-commits/) and all the old SDK build shims, and briefly
+got back into compliance with my own rule against carrying custom Ghostty patches. The
+very next day, I broke the rule again for one 356-line file.
 
 Ghostty `v1.4.0` parsed `OSC 7501` inside `libghostty-vt`, yet the embedded app runtime
 silently dropped `.program_status` reports and never answered the `OSC 7501 ; ?`

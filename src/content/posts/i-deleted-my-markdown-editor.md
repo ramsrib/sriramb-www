@@ -64,7 +64,39 @@ into the agent session**.
 
 Once I admitted that, every painful part of V1 evaporated.
 
-## What deleting the editor unlocked
+## Why I killed the iOS app too
+
+Deleting the iOS target wasn't an afterthought. It was the end of a six-month wall I kept
+running into.
+
+When I started Folio in June, I wanted the classic setup: read and write my Markdown
+notes on my Mac, and pull up the same files from my pocket on iOS. Every way I tried to
+get past that mobile wall ran straight into the platform.
+
+On macOS, Folio opens any git repository and its sibling agent worktrees straight off
+disk, with `FSEvents` reloading the page the moment an agent writes to a file. On iOS,
+the sandbox forces you through a cloud folder picker and security-scoped bookmarks
+pointed at iCloud Drive, which never matched where my real Markdown actually lived. My
+file watcher on iOS sat there as a no-op stub from day one. Even on Tuesday afternoon, I
+was still writing stale-bookmark renewal and background-kill recovery code so edits
+wouldn't disappear if iOS suspended the app, all for a target that hadn't even left the
+simulator.
+
+Other workarounds hit their own walls. Pushing Markdown one-way into a cloud database
+just dumped flat, unorganized files disconnected from git. Trying to sync local and
+encrypted git repositories onto a phone kept turning a simple reading problem into a
+fragile sync problem.
+
+Eventually I stopped trying to sync my files onto my phone at all, and my whole approach
+flipped.
+
+Instead of building yet another mobile interface for *me* to browse repositories from my
+pocket, I focused on making my **agents** accessible from my pocket, and building clean
+interfaces for the agents to search and read those local repos on my Mac. When I'm away
+from my desk, asking an agent to pull up a note or summarize a spec beats fighting iCloud
+folder pickers every time.
+
+## What deleting both unlocked
 
 Throwing away every write path meant zero autosave races against an agent editing the
 same file on disk, zero conflict dialogs, and zero rename-rewriting bugs. On the rare
@@ -95,10 +127,8 @@ notes vault, I could build the things I actually missed:
 - **Headless visual layout tests.** Because agents maintain Folio too, `VisualLayoutTests`
   renders real pages in a headless `WKWebView` and checks layout invariants automatically.
 
-I cut the iOS target for the same honest reason: making a repo reader good on a phone is
-a remote git sync problem, not an iCloud folder picker problem. A tiny 31-line
-`DocumentSource` protocol keeps the door open without carrying a half-working mobile app
-today.
+A tiny 31-line `DocumentSource` protocol still leaves the door open if I ever want a
+remote phone reader later, without carrying a half-working iOS app today.
 
 It felt mildly ridiculous deleting a 493-line save-safety test suite twenty-seven hours
 after writing it. It felt even better opening a spec an agent just updated, hitting `⌘D`

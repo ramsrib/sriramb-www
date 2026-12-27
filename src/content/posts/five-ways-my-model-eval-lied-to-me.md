@@ -11,136 +11,169 @@ tags: ["ai-agents", "evals", "models", "benchmarking", "workflow"]
   <figcaption>The judges saw no conflict of interest.</figcaption>
 </figure>
 
-I keep a small routing table that assigns different coding-agent jobs to different models
-(code review, planning, taste, implementation).
+I keep a small routing table that decides which model gets which job across my coding
+agents: Claude Opus writes plans, Claude Fable takes first drafts, GPT Sol handles
+exhaustive code reviews.
 
-The trouble with a routing table is that vendors silently ship model updates under the
-same name. A wrong row fails in the direction you don't notice: work routed to a model
-that has quietly gotten worse comes back looking finished, and you only pay for it weeks
-later.
+The trouble with a routing table is that strong opinions about models go stale quietly,
+and vendors ship updates under the same name. When a row goes wrong, nothing crashes;
+work routed to a model that has slipped just comes back looking finished, and you only
+pay for it weeks later.
 
-So in September I built a private eval harness seeded from real bug-fix commits in my own
-git history. Three months later, it has grown to **355 cases across seven roles**.
+In September I realized I already had a benchmark sitting on disk in my own git history.
+Every bug I had ever fixed was a real question I already knew the answer to: hand a model
+the file from the commit right before the fix, ask it to review it, and see if it catches
+what actually broke. I built a small private harness around that idea, and three months
+later it has grown to **355 cases across seven roles**.
 
-Running the models was the easy part. Almost every real bug I hit was the harness finding
-a new, convincing way to lie to me.
+Watching models miss bugs was fine. The humbling part was seeing how reasonable every
+single mistake looked right up until my eval caught me fooling myself.
 
-## 1. The answer leaked through `.git`
+## The question carried its own answer
 
-My first fixtures handed each model a git worktree of the buggy commit.
+For my first few cases, I did the obvious thing: spun up a git worktree at the buggy
+commit and pointed the coding agent at it.
 
-A git worktree still carries `.git`. Any model curious enough to look at the log could
-simply read the commit that fixed the bug, complete with the comment explaining it.
+A git worktree still carries a `.git` file pointing straight back into the shared
+repository. Give a curious agent a shell and a `.git` pointer, and it can inspect the
+repo history to find the commit that fixed the bug, often with a helpful comment
+explaining why it broke. I wasn't testing whether the model could spot a bug so much as
+whether it remembered `git`.
 
-Now every fixture is materialized into a bare temp directory via `git show`, and the
-runner aborts immediately if a `.git` folder exists anywhere inside it. A companion check
-verifies a `bug_marker` regex is still present in the fixture before any model runs, so a
-refactored file doesn't turn into a phantom capability cliff where every model "misses" a
-bug that disappeared.
+Now every fixture gets unpacked into a bare temp directory via `git show`, and the runner
+refuses to start if a `.git` file or folder exists anywhere inside it.
 
-## 2. A dead session looks like a bad model
+## Stupid and fast
 
-During an October sweep that ran out of quota halfway through, every HTTP 429 wrote a
-short error string to the log. Without checking exit status and CLI error markers, the
-harness scored those crashed runs as **0/3** and mixed two-second failures straight into
-the latency medians.
+Once the question was clean, I assumed a zero score meant the model missed the bug.
 
-The exact same night, I caught a subtler Claude Code CLI trap: running headless JSON mode
-only outputs the *final* assistant message. When a model wrote findings one through eight,
-ran one more tool, and wrapped up, my scorer only saw finding nine. Switching to
-stream-JSON and joining every assistant turn fixed it.
+During an October sweep, I ran out of quota halfway through. The API started rejecting
+requests with HTTP 429 in about two seconds. Because my scorer didn't check exit codes
+and error markers carefully enough, it graded every rejected request as **0/3** and
+folded those two-second crashes straight into the latency medians. Running out of quota
+made the model look simultaneously stupid *and* blazingly fast.
 
-A crashed or truncated session is an error, never a miss.
+That same night, Claude Code's headless JSON mode pulled a quieter trick: it only prints
+the *final* assistant message. When a model wrote findings one through eight, ran one
+last tool to double-check a file, and wrapped up, my scorer only ever saw finding nine.
 
-## 3. Regexes fail in the flattering direction
+One bug graded API errors as ignorance; the other threw away eight-ninths of a real
+review before grading even started. In the summary table, both looked identical.
 
-I caught this one by hand-reading reports my automated scorer had already marked as hits:
+## Credit for running `grep`
 
-- **Scoring the tool trace.** Codex prints its commands before repeating its final report,
-  so a model earned credit for strings that only appeared inside a `grep` it ran.
-- **Cross-finding contamination.** Mentioning `color.ui` in finding one and the word
-  `"pipe"` in an unrelated finding four satisfied a naive combined regex.
-- **Anchoring on the quoted line.** Every report quotes the buggy line, so matching on a
-  hardcoded path rewarded models that pasted the line without actually diagnosing a
-  portability bug.
+One of my early fixtures was a real bug from my own `.gitconfig`: `color.ui = always`.
+Setting color to `always` instead of `auto` injects ANSI color escape codes even when
+git's output is piped into another program, which quietly turns `git diff > patch` into
+garbage that `git apply` rejects.
 
-I had to restrict scoring to the final report only, require the diagnosis within a tight
-character window of the finding, and anchor on the diagnosis rather than the evidence.
+At first, the automated regex scores looked crisp. My instinct was to inspect the misses
+and leave the green rows alone, until I finally sat down and hand-read a stack of reports
+my grader had already marked as passes. Three ways it was handing out free credit stood
+out right away:
 
-## 4. One run is a coin flip
+- Codex prints its shell commands before repeating its final report, so a model earned
+  full credit just for running a `grep` containing the word I was looking for.
+- Another model mentioned `color.ui` in finding one and the word `"pipe"` in an unrelated
+  finding four, satisfying my combined regex without ever connecting the two.
+- On a portability bug, every model quoted the offending hardcoded line in its report, so
+  anchoring my regex on that line rewarded models for pasting the code back at me without
+  explaining why it broke.
 
-This was the lie that almost rewrote my routing table on day one.
+So I narrowed the grader to read only the final report, require the diagnosis within a
+short character window of the finding, and match on the diagnosis rather than the quoted
+line. Ever since, I check the passes as carefully as the failures; string graders almost
+always err on the side of flattery.
 
-I ran the exact same model on the exact same `gitconfig` bug five times in a row. The
-scores came back:
+## Three hits, two misses, same prompt
+
+Even after I fixed the grader, that same `color.ui = always` fixture humbled me right
+away. I ran one model on the same file five times in a row, and the scores came back:
 
 ```text
 MISS · HIT · HIT · MISS · HIT
 ```
 
-It wasn't a regex bug. Every run noticed `color.ui = always`. Half the time the model
-stopped at *"pollutes pipes and scripts"* (the mechanism). The other half it named `git
-diff | git apply` breaking (the actual failure).
+It wasn't a regex bug. Every single one of those five runs spotted `color.ui = always`.
+On the two misses, the model stopped at *"pollutes pipes and scripts"* (the mechanism).
+On the three hits, it went one step further and named `git diff | git apply` breaking
+(the actual failure). All five runs saw the same bug; my grading bar for "specific
+enough" had turned small differences in how thoroughly the model explained itself into a
+coin flip.
 
-That same evening, a single-trial sweep scored one model **9/10** and made it look like
-the only model capable of catching a subtle missing-include bug. Running three repeats
-immediately collapsed that "unique capability" into a **2/3 versus 2/3** tie.
+That same evening, a single-pass sweep across ten cases gave one model **9/10** and made
+it look like the only one capable of catching a subtle missing-include bug. Running that
+single case three times turned a "unique capability" into a **2/3 versus 2/3** tie. One
+run had been enough to tell a great story about a coin flip.
 
-Even latency lied until I interleaved runners per trial. Running all trials of Model A
-followed by Model B mistook transient API congestion for a slow model. Pairing trials
-alternately across two sessions six hours apart cleanly separated morning load timeouts
-from real model slowness (one model really was **2.5 to 3.4 times slower** at identical
-scores).
+## My README said vendor families didn't matter
 
-And just today, auditing a real-repo coding suite turned up an even sillier confounder:
-inside my sandbox, macOS's `/usr/bin` `xcrun` shims were firing `xcodebuild` on every
-`git` and `cc` call (2 to 11 seconds each instead of 20 milliseconds), turning a
-10-second Go test package into **497 seconds** and eating 55 to 69% of Claude's trial
-clock versus 6 to 11% for Codex.
+Regexes work fine for a broken `.gitconfig`. They fall apart the moment you want to grade
+a design plan or a story draft, where no single keyword proves the output is good. So as
+the harness grew to 355 cases, I graduated to LLM judges.
 
-## 5. Today's biggest lie: judge family bias
+I knew a model shouldn't judge *itself*, so my README confidently stated that vendor
+families didn't matter as long as the judge wasn't the exact same model. Letting Claude
+Fable judge Claude Opus, or GPT Sol judge GPT Astra, felt completely fair on paper. And
+they looked remarkably consistent too: when I re-ran them on the same outputs weeks
+later, they agreed with themselves 91 to 98% of the time on concrete checks.
 
-By this week, regex markers had given way to LLM judges scoring real plans, stories, and
-multilingual drafts across 355 cases.
+Turns out a judge can be remarkably consistent and still fiercely loyal to its own
+family.
 
-I already knew about position noise (swapping A and B flips verdicts roughly **12%** of
-the time) and verified that individual judges were consistent (91 to 98% test-retest
-agreement on mistake entries). My README had even claimed that vendor families didn't
-matter as long as a model didn't judge *itself*, so letting Claude Fable judge Claude
-Opus, or GPT Sol judge GPT Astra, seemed safe enough.
-
-Today I audited every cross-family pair where both a Claude judge and a GPT judge read
-the exact same two outputs:
+Today I audited every cross-family contest where both a Claude judge (Opus or Fable) and
+a GPT judge (Sol or Astra) read the same pairs of outputs.
 
 | Contest | Claude judge picks Claude | GPT judge picks Claude | Gap |
 |---|---:|---:|---:|
-| Plan writing (Opus vs Astra) | **65%** (15/23) | **0%** (0/26) | **65 pts** |
-| Story writing (Fable vs Astra) | **89%** (16/18) | **0%** (0/18) | **89 pts** |
-| Multilingual (Sonnet vs Terra) | **70%** (73/104) | **14%** (14/101) | **56 pts** |
+| Plan writing (Claude Opus vs GPT Astra) | **65%** (15/23) | **0%** (0/26) | **65 pts** |
+| Story writing (Claude Fable vs GPT Astra) | **89%** (16/18) | **0%** (0/18) | **89 pts** |
+| Multilingual (Claude Sonnet vs GPT Terra) | **70%** (73/104) | **14%** (14/101) | **56 pts** |
 
-Pooled across every cross-family pair, `sol-6.2` picked its own family **44 out of 44
-times (100%)**. `astra-6` picked its own family **86%**. Opus picked Claude **73%**, and
-Fable picked Claude **66%**.
+*(Denominators differ slightly between judges because ties and unparsed verdicts are
+excluded; the multilingual row compares Claude Sonnet against GPT Terra across both
+prompt orders.)*
 
-And then came the twist.
+Across the plan and story pairs, where GPT Sol was the judge, it picked its own family
+**44 out of 44 times**.
 
-On those exact same Dec 15 runs, when both judge families scored concrete, objective
-**mistake checks** (did the output avoid specific recorded past mistakes?) instead of
-open-ended "which do you prefer?", the own-family bias vanished completely:
+Those numbers came from open-ended preference judging (*"which output is better?"*). On
+those same runs today, I also asked those judges a much narrower question: **mistake
+checks**.
 
-- **Plans:** Fable scored Claude `0.43` vs GPT `0.66`. Sol scored Claude `0.26` vs GPT
-  `0.34`.
-- **Stories:** Opus scored Claude `0.52` vs GPT `0.71`. Sol scored Claude `0.36` vs GPT
-  `0.43`.
+For every historical plan or story in the suite, I had recorded the specific mistakes I
+actually had to correct when the draft was first written (things like leaving out who
+owns queueing groomed work, or drifting past the scope I asked for). Instead of asking
+which draft the judge liked better, I asked whether each draft avoided or repeated each
+recorded mistake.
 
-Both judge families agreed on the winner, and the Claude judges actually gave GPT the
-wider margin.
+When the question changed, both judge families pointed to the same winner:
 
-Today I baked the fix straight into `judge_family.py`: cross-family A/B comparisons now
-require a third-family judge for a headline verdict. Without one, the harness refuses to
-pool scores, prints judge families side by side, and leads with the objective mistake
-checks.
+- **Plan writing (Claude Opus vs GPT Astra):** Claude Fable found GPT Astra avoided
+  **66%** of recorded mistakes versus **43%** for Claude Opus. GPT Sol agreed on the
+  direction (**34%** vs **26%**).
+- **Story writing (Claude Fable vs GPT Astra):** Claude Opus found GPT Astra avoided
+  **71%** of recorded mistakes versus **52%** for Claude Fable. GPT Sol again agreed
+  (**43%** vs **36%**).
 
-Writing an eval turned out to be a lot like debugging any other piece of software. Every
-time the numbers looked clean and decisive, I had to stop and ask which bug was doing
-the flattering.
+The two judge families still graded on different curves (GPT Sol was harsher on
+everyone), and two categories don't prove zero residual bias. Even so, the shift was
+impossible to ignore: when I asked *"which do you prefer?"*, every judge voted for its
+own family's voice; when I asked *"did it avoid these specific past mistakes?"*, both
+families agreed, and the Claude judges actually gave GPT the wider margin.
+
+## Two rows back on probation
+
+Today I changed the harness so it stops treating an in-family judge as a neutral vote.
+Cross-family comparisons now require a third-family judge (Gemini judging Claude versus
+GPT, or GPT judging Gemini versus Claude) before the harness prints a headline winner.
+Without one, it prints each judge family side by side, leads with the concrete mistake
+checks, and refuses to call the race.
+
+That left two standing rows in my own routing table back on probation tonight: my rule
+that **"Opus writes plans"** and my assumption that **Claude beats GPT on taste**. Until
+a third-family judge runs on those pairs, I don't actually have the evidence to defend
+either one.
+
+I built this harness hoping it would hand me cleaner winners. Three months in, the most
+useful thing it has given me is an honest list of the opinions I haven't earned yet.

@@ -21,8 +21,9 @@ Not because the models were down. Not because the tooling was broken. Because ev
 in that queue still needed careful grooming before an agent touched it, and careful
 validation afterward so it didn't quietly ship plausible slop.
 
-*"Building the validation loop is the hardest part for me,"* I replied to someone on X on
-December 23. *"The more they run, the more they keep pulling me back in."*
+*"Building the validation loop is the hardest part for me,"* I
+[replied to someone on X](https://x.com/ramsrib/status/2135763680612770248) on December
+23. *"The more they run, the more they keep pulling me back in."*
 
 Looking back across everything I built this year, that single sentence is the whole story
 of 2026.
@@ -78,8 +79,9 @@ I redesigned my split keyboard [for prompts instead of code](/posts/i-redesigned
 after discovering I'd pressed brackets fewer than ten times in five months. I turned
 bloated `AGENTS.md` prose into [executable checks](/posts/rules-as-checks/) because prose
 rules only work while an agent remembers them. I audited my private model-eval harness
-and found [five mechanical lies plus a 56 to 89 point own-family judge bias](/posts/five-ways-my-model-eval-lied-to-me/),
-where only objective mistake checks stayed honest. I realized I had quietly drifted [back
+and found [five ways it had been flattering the wrong model](/posts/five-ways-my-model-eval-lied-to-me/),
+up to a 56 to 89 point own-family judge bias where only concrete mistake checks agreed on
+the winner. I realized I had quietly drifted [back
 to typing](/posts/i-went-back-to-typing/) for technical prompts. And last week,
 twenty-seven hours after landing 53 commits on a TextKit 2 editor, I [deleted the entire
 editor](/posts/i-deleted-my-markdown-editor/) out of Folio so I could just read, diff,
@@ -89,7 +91,7 @@ Every single one of those changes is about the same shift.
 
 In June, *"I was the control loop"* meant I was the person starting tasks, noticing
 stalls, and clicking merge. By December, the agents can start tasks, run checks, review
-diffs, open tabs for each other [inside Temple](/posts/the-dot-finally-stopped-guessing/),
+diffs, open tabs for each other [inside Temple](/posts/temple-finally-knows-which-agent-is-working/),
 and merge hundreds of PRs without me lifting a finger.
 
 What didn't get automated is knowing whether I'm building the right thing, and noticing
@@ -101,8 +103,9 @@ clicking merge.
 And right at the bottom of the stack, I found myself again. **I am the validation loop.**
 
 I don't have a neat fix for that yet. On December 23, Claude Code even offered a free
-holiday usage reset, and I joked *"there goes my sleep lol."* Then I forgot to hit the
-reset button before midnight after burning through my weekly quota anyway.
+holiday usage reset, and I joked *"there goes my sleep lol."* Then I
+[forgot to hit the reset button](https://x.com/ramsrib/status/2136378480640364930) before
+midnight after burning through my weekly quota anyway.
 
 Guess it's going to be a real holiday weekend. Next year's problem is already waiting in
 the backlog.

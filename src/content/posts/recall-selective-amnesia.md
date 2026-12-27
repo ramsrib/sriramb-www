@@ -22,6 +22,12 @@ embedding models and two GPU rerankers. I assumed the hard part would be decidin
 
 The hard part was stopping my own upgrades from making search worse.
 
+Fair warning: there is a lot of search jargon and a few dense tables ahead (`nDCG`,
+`RRF`, `MaxP`, Matryoshka dimensions). If you'd rather skip the acronyms, [jump straight
+to the bottom](#what-this-still-doesnt-prove) for the plain-English takeaway (the short
+version: a 300M model beat a 4B model, and half of my clever upgrades broke search until
+the numbers caught me).
+
 <figure>
   <img src="/images/recall-v04/it-forgot-the-wrong-things.webp" width="1536" height="1024" alt="Drawing of a small robot happily sweeping up index cards while a person kneeling at the bin finds the one card that mattered" />
   <figcaption>It was a very thorough cleanup.</figcaption>
