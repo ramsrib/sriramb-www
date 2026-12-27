@@ -191,7 +191,10 @@ body:has([data-layout="index"]) header > div {
 /* One panel to a row: taller as it gets wider, so nobody loses the top of their head. */
 @media (width < 48rem) {
   .panel .art {
-    aspect-ratio: 16 / 9;
+    min-height: max(
+      17rem,
+      52vw
+    ); /* not aspect-ratio: Safari widens the panel */
   }
 }
 .panel .art img {
