@@ -1,0 +1,157 @@
+---
+// The sun beside a light page and the moon beside a dark one, on dry days, with a
+// cloud in front if it's cloudy. The moon has tonight's real shape. Weather.astro
+// sets data-sky; there's no room for it on small screens. The home page's night
+// drawing has a moon of its own, so there this one stays away.
+const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<svg
+  id="sun-moon"
+  viewBox="-60 -60 120 120"
+  transition:persist="sun-moon"
+  aria-hidden="true"
+>
+  <defs>
+    <pattern id="moon-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8"></circle>
+    </pattern>
+  </defs>
+  <g class="sun">
+    <g class="rays">
+      {rays.map((turn, i) => (
+        <path
+          d={i % 2 ? "M0 -35 Q1.5 -39 0 -43" : "M0 -35 Q-2 -42 0.5 -50"}
+          transform={`rotate(${turn})`}
+        />
+      ))}
+    </g>
+    <circle class="face" r="27"></circle>
+    <path d="M-13 -2 Q-9 -7 -5 -2 M5 -2 Q9 -7 13 -2 M-5 7 Q0 12 5 7"></path>
+  </g>
+  <g class="moon">
+    <circle class="shade" r="27"></circle>
+    <path class="lit"></path>
+  </g>
+  <path
+    class="cloud"
+    d="M-34 40 Q-46 39 -44 29 Q-42 20 -31 22 Q-28 9 -13 12 Q-4 2 9 11 Q23 9 23 21 Q36 22 34 32 Q33 40 23 40 Z"
+  ></path>
+</svg>
+
+<style>
+  #sun-moon {
+    --page: 50rem;
+    position: fixed;
+    top: 15vh;
+    /* The middle of the right margin, or close to the page on a wide screen. */
+    left: min(75vw + var(--page) / 4 - 3.5rem, 50vw + var(--page) / 2 + 7rem);
+    z-index: -1;
+    width: 7rem;
+    height: 7rem;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s;
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :global(html:has([data-layout="index"])) #sun-moon {
+    --page: 63rem;
+  }
+  #sun-moon:is([data-sky="clear"], [data-sky="cloudy"]) {
+    opacity: 0.85;
+  }
+  :global([data-reading]) #sun-moon[data-sky] {
+    opacity: 0.35;
+  }
+  #sun-moon:not([data-sky="cloudy"]) .cloud,
+  :global([data-theme="dark"]) .sun,
+  :global([data-theme="light"]) .moon {
+    display: none;
+  }
+  .face,
+  .cloud {
+    fill: var(--background);
+  }
+  .shade {
+    fill: url("#moon-dots");
+    stroke-width: 1;
+  }
+  #moon-dots circle {
+    fill: var(--foreground);
+    stroke: none;
+    opacity: 0.45;
+  }
+  .lit {
+    fill: var(--foreground);
+    stroke: none;
+  }
+  :global([data-theme-choice="colour"]) .face {
+    fill: #f0a04b;
+  }
+  :global([data-theme-choice="colour"]) .lit {
+    fill: #f6e3b4;
+  }
+  .rays {
+    animation: turn 160s linear infinite;
+  }
+  .cloud {
+    translate: 0 7px; /* below the smile */
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-9px);
+    }
+    to {
+      transform: translateX(14px);
+    }
+  }
+  :global([data-reading]) :is(.rays, .cloud) {
+    animation-play-state: paused;
+  }
+  /* Too little margin for it beside the page. */
+  @media (width < 68rem) {
+    #sun-moon {
+      display: none;
+    }
+  }
+  @media (width < 81rem) {
+    :global(html:has([data-layout="index"])) #sun-moon {
+      display: none;
+    }
+  }
+  :global(html[data-theme="dark"]:has([data-layout="index"])) #sun-moon {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rays,
+    .cloud {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Days since a known new moon (6 January 2000, 18:14 UTC), in moon months.
+  const months = (Date.now() / 86_400_000 - 10_962.76) / 29.530_588;
+  const phase = months - Math.floor(months); // 0 new, 0.5 full
+  const edge = Math.cos(phase * 2 * Math.PI);
+  const lit = document.querySelector("#sun-moon .lit")!;
+  // The outer edge, then back along the line between light and dark.
+  lit.setAttribute(
+    "d",
+    `M0 -27 A27 27 0 0 1 0 27 A${Math.abs(edge) * 27} 27 0 0 ${edge > 0 ? 0 : 1} 0 -27Z`
+  );
+  // Waxing it is lit on the right, waning on the left.
+  if (phase > 0.5) lit.setAttribute("transform", "scale(-1 1)");
+</script>

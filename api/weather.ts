@@ -3,25 +3,30 @@
 // before Open-Meteo is asked about it, and nothing is stored. Weather.astro falls
 // back to the season when this has no answer.
 type Weather = {
-  kind: "rain" | "snow" | "clear";
-  /** How much of it: 1 is an ordinary shower. */
+  kind: "rain" | "snow" | "wind";
+  /** How much of it: 1 is an ordinary shower, or a light breeze (15 km/h). */
   amount: number;
+  /** What can be seen of the sun or moon. */
+  sky: "clear" | "cloudy" | "covered";
 };
 
 /** From the WMO weather codes: https://open-meteo.com/en/docs */
-function readWeather(code: number, celsius: number): Weather {
+function readWeather(code: number, celsius: number, wind: number): Weather {
   const kind =
     (code >= 71 && code <= 77) || code === 85 || code === 86
       ? "snow"
       : code >= 51
         ? "rain"
-        : "clear";
-  // Cold and dry still gets a few flakes, so winter looks like winter.
-  if (kind === "clear")
-    return celsius <= 1 ? { kind: "snow", amount: 0.15 } : { kind, amount: 0 };
+        : "wind";
+  const sky = code <= 1 ? "clear" : code <= 3 ? "cloudy" : "covered";
+  if (kind === "wind")
+    // Cold and dry still gets a few flakes, so winter looks like winter.
+    return celsius <= 1
+      ? { kind: "snow", amount: 0.15, sky }
+      : { kind, amount: Math.min(1.6, Math.max(0.6, wind / 15)), sky };
   const light = [51, 53, 55, 56, 57, 61, 66, 71, 77, 80, 85].includes(code);
   const heavy = [65, 67, 75, 82, 86, 97, 99].includes(code);
-  return { kind, amount: light ? 0.5 : heavy ? 1.6 : 1 };
+  return { kind, amount: light ? 0.5 : heavy ? 1.6 : 1, sky };
 }
 
 const area = (header: string | null) => {
@@ -38,7 +43,7 @@ export async function GET(request: Request): Promise<Response> {
   if (latitude === null || longitude === null) return none(404);
   try {
     const answer = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code,temperature_2m`,
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code,temperature_2m,wind_speed_10m`,
       { signal: AbortSignal.timeout(2500) }
     );
     if (!answer.ok) return none(502);
@@ -46,7 +51,11 @@ export async function GET(request: Request): Promise<Response> {
     if (typeof current?.weather_code !== "number") return none(502);
     // Each reader's own browser keeps it for half an hour; nothing shared does.
     return Response.json(
-      readWeather(current.weather_code, current.temperature_2m),
+      readWeather(
+        current.weather_code,
+        current.temperature_2m,
+        current.wind_speed_10m
+      ),
       { headers: { "Cache-Control": "private, max-age=1800" } }
     );
   } catch {

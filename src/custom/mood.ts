@@ -9,7 +9,7 @@ export const mood = {
   trees: false,
   /**
    * What falls outside: "auto" is the real weather near each reader. "snow",
-   * "rain", "leaves" or "petals" gives everybody the same, "off" starts it off.
+   * "rain", "leaves", "petals" or "wind" gives everybody the same, "off" starts it off.
    */
   weather: "auto",
 };
