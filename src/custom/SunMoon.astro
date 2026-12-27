@@ -65,7 +65,8 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
   #sun-moon:is([data-sky="clear"], [data-sky="cloudy"]) {
     opacity: 0.85;
   }
-  :global([data-reading]) #sun-moon[data-sky] {
+  :global([data-reading])
+    #sun-moon:is([data-sky="clear"], [data-sky="cloudy"]) {
     opacity: 0.35;
   }
   #sun-moon:not([data-sky="cloudy"]) .cloud,
@@ -116,7 +117,8 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
       transform: translate(14px, 7px);
     }
   }
-  :global([data-reading]) :is(.rays, .cloud) {
+  :global([data-reading]) :is(.rays, .cloud),
+  #sun-moon:not([data-sky="clear"], [data-sky="cloudy"]) .rays {
     animation-play-state: paused;
   }
   /* Too little margin for it beside the page. */
@@ -142,6 +144,8 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 </style>
 
 <script>
+  import { SOUTH } from "./season";
+
   // Days since a known new moon (6 January 2000, 18:14 UTC), in moon months.
   const months = (Date.now() / 86_400_000 - 10_962.76) / 29.530_588;
   const phase = months - Math.floor(months); // 0 new, 0.5 full
@@ -152,6 +156,9 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     "d",
     `M0 -27 A27 27 0 0 1 0 27 A${Math.abs(edge) * 27} 27 0 0 ${edge > 0 ? 0 : 1} 0 -27Z`
   );
-  // Waxing it is lit on the right, waning on the left.
-  if (phase > 0.5) lit.setAttribute("transform", "scale(-1 1)");
+  // Waxing it is lit on the right, waning on the left, and south of the equator
+  // the other way round.
+  const { timeZone = "" } = Intl.DateTimeFormat().resolvedOptions();
+  if (phase > 0.5 !== SOUTH.test(timeZone))
+    lit.setAttribute("transform", "scale(-1 1)");
 </script>

@@ -5,7 +5,7 @@
 export const KINDS = ["snow", "rain", "leaves", "petals", "wind"] as const;
 export type Kind = (typeof KINDS)[number];
 
-const SOUTH =
+export const SOUTH =
   /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham)|^America\/(Argentina|Buenos_Aires|Sao_Paulo|Santiago|Montevideo|Asuncion|Punta_Arenas)|^Africa\/(Johannesburg|Maseru|Mbabane|Windhoek|Gaborone)/;
 
 // Warm all year, with a rainy season.

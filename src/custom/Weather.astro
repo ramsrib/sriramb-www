@@ -327,7 +327,9 @@ import SunMoon from "./SunMoon.astro";
 
   function paint() {
     margins.paint(level * calm);
-    if (outside && windowSeen()) outside.paint(level);
+    // Even off screen it has to be cleared, or redrawn when nothing moves.
+    if (outside && (windowSeen() || !level || still.matches))
+      outside.paint(level);
   }
 
   function step(now: number) {
@@ -347,12 +349,15 @@ import SunMoon from "./SunMoon.astro";
   function run() {
     cancelAnimationFrame(timer);
     if (document.hidden) return;
-    if (on) void look();
+    if (on && !asked) return void look(); // which runs this again
     if (!amount) {
       level = 0;
       paint();
     } else if (still.matches) {
       level = on ? 1 : 0;
+      paint();
+    } else if (!margins.flakes.length && !margins.gusts.length && !outside) {
+      level = on ? 1 : 0; // no room for weather here, on a phone for one
       paint();
     } else if (on || level > 0) {
       last = performance.now();
@@ -379,8 +384,9 @@ import SunMoon from "./SunMoon.astro";
         });
         if (!answer.ok) throw new Error("no weather");
         const now = await answer.json();
-        if (KINDS.includes(now.kind)) ({ kind, amount, sky } = now);
-        else throw new Error("odd weather");
+        if (!KINDS.includes(now.kind) || !(now.amount > 0 && now.amount <= 2))
+          throw new Error("odd weather");
+        ({ kind, amount, sky } = now);
       } catch {
         amount = 1; // the usual for the season
       }

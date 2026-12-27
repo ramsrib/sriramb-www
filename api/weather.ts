@@ -25,7 +25,7 @@ function readWeather(code: number, celsius: number, wind: number): Weather {
       ? { kind: "snow", amount: 0.15, sky }
       : { kind, amount: Math.min(1.6, Math.max(0.6, wind / 15)), sky };
   const light = [51, 53, 55, 56, 57, 61, 66, 71, 77, 80, 85].includes(code);
-  const heavy = [65, 67, 75, 82, 86, 97, 99].includes(code);
+  const heavy = [65, 67, 75, 82, 86, 99].includes(code);
   return { kind, amount: light ? 0.5 : heavy ? 1.6 : 1, sky };
 }
 
@@ -48,14 +48,12 @@ export async function GET(request: Request): Promise<Response> {
     );
     if (!answer.ok) return none(502);
     const { current } = await answer.json();
-    if (typeof current?.weather_code !== "number") return none(502);
+    const { weather_code, temperature_2m, wind_speed_10m } = current;
+    if (![weather_code, temperature_2m, wind_speed_10m].every(Number.isFinite))
+      return none(502);
     // Each reader's own browser keeps it for half an hour; nothing shared does.
     return Response.json(
-      readWeather(
-        current.weather_code,
-        current.temperature_2m,
-        current.wind_speed_10m
-      ),
+      readWeather(weather_code, temperature_2m, wind_speed_10m),
       { headers: { "Cache-Control": "private, max-age=1800" } }
     );
   } catch {
