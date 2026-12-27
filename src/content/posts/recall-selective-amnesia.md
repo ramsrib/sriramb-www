@@ -57,10 +57,18 @@ were headless and subagent runs that `recall` hides from results by default, pad
 injected harness boilerplate and crude 2,000-character splits that cut straight through
 words.
 
-The first cleanup pass stripped that boilerplate, stopped embedding hidden `exec` sessions
-(leaving them keyword-searchable), switched to boundary-aware 1,600-rune chunks with
-160-rune overlap, and paired short user turns with the next assistant reply. The database
-shrank more than 4x, and median hybrid latency dropped from 12.1 seconds to 1.6 seconds.
+For months, even tiny one-shot helper calls (like asking Codex for a three-word terminal
+tab title) wrote a full ~73 KB session rollout to disk, complete with the whole base
+prompt and `AGENTS.md`. Thousands of those throwaway rollouts had been pushed through
+Ollama and embedded into `recall` even though they were hidden from search results.
+Earlier this month I finally switched my background scripts and `recall summary` onto
+`codex exec --ephemeral` so stateless runs stop writing session files at all.
+
+The first cleanup pass stripped the injected boilerplate, stopped embedding hidden `exec`
+sessions (leaving them keyword-searchable), switched to boundary-aware 1,600-rune chunks
+with 160-rune overlap, and paired short user turns with the next assistant reply. The
+database shrank more than 4x, and median hybrid latency dropped from 12.1 seconds to 1.6
+seconds.
 
 And Recall@1 fell off a cliff. Hybrid dropped from `0.879` to `0.776`. Semantic dropped
 from `0.690` to `0.569`.
