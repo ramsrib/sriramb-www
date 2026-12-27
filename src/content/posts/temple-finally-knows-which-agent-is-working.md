@@ -65,17 +65,24 @@ On December 17 (`v0.21.0`), I gave the agents themselves five uniform commands a
 Claude Code, Codex, and Antigravity, local or remote: `new`, `send`, `wait`, `read`, and
 `activity`.
 
-The interesting one is `wait`.
+This is the piece I'm most excited about right now. My daily workflow runs agents across
+all three model families (Claude, GPT, and Gemini), and `temple sessions` turned Temple
+into the bridge between them. Instead of copy-pasting across tools or writing one-off
+glue scripts, one agent can orchestrate another model family directly through Temple over
+multiple turns, and it has been working surprisingly well.
 
-Claude Code can now open a tab for Codex, send it a prompt (refusing if the tab is
-blocked), wait for Codex to finish, and read its answer. Under the hood, `wait` watches
-each CLI's actual turn-end marker in its transcript alongside live `OSC 7501` status. In
-July I was fine calling a tab idle after fifteen seconds of quiet; I'm a lot less keen on
-handing Claude Code half an answer.
+The interesting command is `wait`.
+
+Claude Code can now open a tab for Codex or Antigravity, send it a prompt (refusing if
+the tab is blocked), wait for it to finish, and read its answer. Under the hood, `wait`
+watches each CLI's actual turn-end marker in its transcript alongside live `OSC 7501`
+status. In July I was fine calling a tab idle after fifteen seconds of quiet; I'm a lot
+less keen on handing Claude Code half an answer.
 
 Because every run lives inside a real Temple tab, I can watch the handoff happen or click
-straight into the conversation at any second. I originally built this window so I could
-tell which agent was waiting on me. Now I watch them wait on each other.
+straight into the conversation at any second if an agent needs a human call. I originally
+built this window so I could tell which agent was waiting on me. Now it's the bridge
+where my agents orchestrate and wait on each other across model families.
 
 ## The rent on three moving targets
 
