@@ -38,7 +38,7 @@ const tilt = (seed % 7) - 3;
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <path d="M27 1.5H15L1.5 13V27L15 38.5H27"></path>
+      <path d="M27 0H15L1.5 13V27L15 40H27"></path>
     </svg>
     <span class="hole" aria-hidden="true"></span>
     <span class="label" transition:name={tag}>
@@ -88,10 +88,11 @@ const tilt = (seed % 7) - 3;
   }
   .tip {
     position: absolute;
-    top: -2.5px;
+    /* Its line runs along the middle of the label's border, so the two meet. */
+    top: -1.25px;
     right: calc(100% - 1px);
     width: calc(var(--h) * 0.62);
-    height: var(--h);
+    height: calc(var(--h) - 2.5px);
     overflow: visible;
     fill: var(--fill);
     stroke: var(--foreground);
