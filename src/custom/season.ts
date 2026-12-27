@@ -1,6 +1,7 @@
-// What's in the air where the reader is, guessed from their clock: the month, and
-// the time zone for the part of the world. Nothing is looked up or sent anywhere,
-// so it is the usual weather for the season, not today's.
+// What's usually in the air where the reader is, guessed from their clock: the
+// month, and the time zone for the part of the world. Nothing is looked up or sent
+// anywhere. Weather.astro uses it when it can't find out today's weather, and to
+// know whether a clear day has leaves, petals or nothing.
 export const KINDS = ["snow", "rain", "leaves", "petals"] as const;
 export type Kind = (typeof KINDS)[number];
 

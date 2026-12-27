@@ -132,7 +132,11 @@ hand lettering, ruled panels. Everything of ours is in `src/custom/`; colours ar
   stutters on his screen, which Chrome draws at 6016 x 3384.
 - **Nothing moves or sits over the text while someone is reading a post**; `src/custom/Reading.astro`
   handles that, so new extras should respect `[data-reading]`.
-- Weather follows the visitor's rough area (`src/custom/Weather.astro`). No blue anywhere.
+- The weather is the real one near each visitor: `api/weather.ts` (a Vercel function, the only
+  server code here) asks Open-Meteo about their rough area, and `src/custom/Weather.astro` draws it.
+  Under `pnpm dev` there is no function, so it shows the season; try `?weather=rain`, `snow`,
+  `leaves`, `petals` or `clear`. Keep the Open-Meteo credit in the footer: its licence asks for it.
+- No blue anywhere.
 
 ## Conventions
 

@@ -1,1 +1,1 @@
-{ "ignore": ["src/i18n/lang/**"] }
+{ "entry": ["api/*.ts"], "ignore": ["src/i18n/lang/**"] }
