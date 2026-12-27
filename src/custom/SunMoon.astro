@@ -100,7 +100,7 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     animation: turn 160s linear infinite;
   }
   .cloud {
-    translate: 0 7px; /* below the smile */
+    transform: translateY(7px); /* below the smile */
     animation: drift 24s ease-in-out infinite alternate;
   }
   @keyframes turn {
@@ -110,10 +110,10 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
   }
   @keyframes drift {
     from {
-      transform: translateX(-9px);
+      transform: translate(-9px, 7px);
     }
     to {
-      transform: translateX(14px);
+      transform: translate(14px, 7px);
     }
   }
   :global([data-reading]) :is(.rays, .cloud) {
