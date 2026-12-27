@@ -33,6 +33,15 @@ of 2026.
 Back in July, I put a question in my GitHub bio: *How far can you push AI agents before
 they stop being useful? I build tools to find out.*
 
+People occasionally wonder what all these agents are actually working on. Most of my
+building outside work falls into two areas:
+
+- **A personal second brain:** a structured system to offload my thinking, planning, and
+  day-to-day mental stress so everything doesn't have to live in my head.
+- **An agent factory:** the tooling, harnesses, evals, and workflows around the agents
+  themselves. If I want to really wield the power of coding agents, I have to master how
+  they work, and building the factory is how I train that skill.
+
 Watching the year play out in order, every quarter solved one real bottleneck and
 immediately exposed the harder one hiding underneath it.
 
