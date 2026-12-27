@@ -38,7 +38,7 @@ building outside work falls into two areas:
 
 - **A personal second brain:** a structured system to offload my thinking, planning, and
   day-to-day mental stress so everything doesn't have to live in my head.
-- **An agent factory:** the tooling, harnesses, evals, and workflows around the agents
+- **A software factory:** the tooling, harnesses, evals, and workflows around the agents
   themselves. If I want to really wield the power of coding agents, I have to master how
   they work, and building the factory is how I train that skill.
 
