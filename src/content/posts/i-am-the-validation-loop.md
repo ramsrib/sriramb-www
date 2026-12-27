@@ -21,9 +21,12 @@ Not because the models were down. Not because the tooling was broken. Because ev
 in that queue still needed careful grooming before an agent touched it, and careful
 validation afterward so it didn't quietly ship plausible slop.
 
-*"Building the validation loop is the hardest part for me,"* I
-[replied to someone on X](https://x.com/ramsrib/status/2135763680612770248) on December
-23. *"The more they run, the more they keep pulling me back in."*
+On December 23, I replied to someone on X:
+
+<figure class="quote sri">
+<blockquote>building the validation loop is the hardest part for me. the more they run, the more they keep pulling me back in</blockquote>
+<figcaption><a href="https://x.com/ramsrib/status/2135763680612770248">@ramsrib on X</a>, Dec 23, 2026</figcaption>
+</figure>
 
 Looking back across everything I built this year, that single sentence is the whole story
 of 2026.

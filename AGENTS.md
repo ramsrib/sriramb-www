@@ -67,6 +67,22 @@ Filename becomes the slug: `src/content/posts/evaluating-embeddings.md` → `/po
 Lowercase, hyphenated, no dates in the filename. A leading `_` excludes a file from the build
 entirely (the glob is `**/[^_]*.{md,mdx}`), which is a useful way to park a work-in-progress.
 
+### Quoting an X post
+
+No embeds or their scripts. Paste this in the `.md`, with the words exactly as posted (leave out
+the @names a reply starts with):
+
+```html
+<figure class="quote sri">
+<blockquote>The words, exactly as posted.</blockquote>
+<figcaption><a href="https://x.com/ramsrib/status/…">@ramsrib on X</a>, Dec 23, 2026</figcaption>
+</figure>
+```
+
+It becomes a speech bubble, and `sri` draws him saying it. For anyone else's words leave `sri` out
+and name them in the caption. One in a post is plenty: use it for the line the post turns on, and
+an ordinary link for the rest. The look is `.quote` in `src/custom/manga.css`.
+
 ## Local preview
 
 ```sh

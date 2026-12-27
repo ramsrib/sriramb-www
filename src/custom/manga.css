@@ -445,6 +445,7 @@ main h1 {
   blockquote {
     padding: 0.9rem 1.6rem;
     font-style: normal;
+    color: var(--foreground);
     border: var(--rule) solid var(--border);
     border-radius: 2rem;
     opacity: 1;
@@ -453,6 +454,105 @@ main h1 {
     background: var(--muted);
   }
 }
+/* Something said elsewhere, on X for one: a speech bubble with its source under
+ * it. With "sri" it is his own, and he is drawn saying it. In a post:
+ *
+ *   <figure class="quote sri">
+ *   <blockquote>The words, exactly as posted.</blockquote>
+ *   <figcaption><a href="https://x.com/…">@ramsrib on X</a>, Dec 23, 2026</figcaption>
+ *   </figure>
+ */
+.app-prose .quote {
+  position: relative;
+  max-width: 42rem;
+  margin-block: 2.2rem;
+
+  blockquote {
+    position: relative;
+    max-width: none;
+    margin: 0;
+    padding: 1.2rem 1.7rem;
+    font-family: var(--font-hand);
+    font-size: 1.1em;
+    line-height: 1.5;
+    text-wrap: pretty;
+    background: var(--background);
+  }
+  blockquote::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 3.2rem;
+    width: 40px;
+    height: 34px;
+    background: var(--tail) no-repeat;
+    transform: scaleX(-1); /* down and to the left, towards who says it */
+  }
+  figcaption {
+    margin: 0.7rem 0 0 6.4rem;
+    text-align: start;
+  }
+}
+.app-prose .quote.sri {
+  display: grid;
+  grid-template: "face words" auto "face source" 1fr / 7.5rem 1fr;
+  column-gap: 2rem;
+
+  &::before {
+    content: "";
+    grid-area: face;
+    align-self: start;
+    aspect-ratio: 1;
+    background: var(--sri) center / cover;
+    border: var(--rule) solid var(--border);
+  }
+  blockquote {
+    grid-area: words;
+  }
+  blockquote::after {
+    top: min(2.4rem, 50% - 17px);
+    left: auto;
+    right: calc(100% - 4px);
+    transform: rotate(90deg);
+  }
+  figcaption {
+    grid-area: source;
+    margin: 0.6rem 0 0 1.7rem;
+  }
+}
+/* On a phone he sits under what he says */
+@media (width < 40rem) {
+  .app-prose .quote.sri {
+    grid-template: "words words" auto "face source" auto / 5.5rem 1fr;
+    gap: 1.9rem 1rem;
+
+    blockquote::after {
+      top: calc(100% - 1px);
+      right: auto;
+      left: 3.2rem;
+      transform: scaleX(-1);
+    }
+    figcaption {
+      align-self: center;
+      margin: 0;
+    }
+  }
+}
+:root {
+  --sri: url("/ink-art/sri-day.webp");
+  --tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M3 0Q14 20 38 32Q27 16 25 0' fill='%23fcfcfc' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M4.5 0H23.5V3H6z' fill='%23fcfcfc'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] {
+  --sri: url("/ink-art/sri-night.webp");
+  --tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M3 0Q14 20 38 32Q27 16 25 0' fill='%230e0e0e' stroke='%23f0f0f0' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M4.5 0H23.5V3H6z' fill='%230e0e0e'/%3E%3C/svg%3E");
+}
+[data-theme-choice="colour"] {
+  --sri: url("/ink-art/colour/sri-day.webp");
+}
+[data-theme-choice="colour"][data-theme="dark"] {
+  --sri: url("/ink-art/colour/sri-night.webp");
+}
+
 /* Charts keep their own drawing, without the colour, on the page's paper. The
  * same goes for a chart opened up close. */
 :is(.app-prose, [role="dialog"]) img[src$=".svg"] {
