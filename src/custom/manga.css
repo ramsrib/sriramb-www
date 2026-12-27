@@ -209,13 +209,13 @@ body:has([data-layout="index"]) header > div {
   padding: 0.9rem 1.4rem 1.1rem;
   border-top: var(--rule) solid var(--border);
 }
-.caption h3 {
+.caption :is(h2, h3) {
   font-size: 1.45rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.panel a:is(:hover, :focus-visible) h3,
+.panel a:is(:hover, :focus-visible) :is(h2, h3),
 .card a:hover h2,
 .card a:hover h3 {
   text-decoration: underline;

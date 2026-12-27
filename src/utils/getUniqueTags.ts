@@ -7,6 +7,15 @@ type Tag = {
   tagName: string;
 };
 
+/** How many posts carry each tag, by its slug. */
+export const countTags = (posts: CollectionEntry<"posts">[]) => {
+  const counts = new Map<string, number>();
+  for (const post of posts.filter(postFilter))
+    for (const slug of new Set(post.data.tags.map(slugifyStr)))
+      counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  return counts;
+};
+
 /**
  * Builds a de-duplicated, sorted tag list from posts.
  *

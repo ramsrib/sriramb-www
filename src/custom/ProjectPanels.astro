@@ -1,0 +1,34 @@
+---
+// The projects, laid out as a page of manga like the posts on the home page. The
+// drawings are public/images/projects/<project>.webp: the little robot in ten jobs.
+import { existsSync } from "node:fs";
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import ProjectMeta from "@/components/ProjectMeta.astro";
+import config from "@/config";
+import Inked from "./Inked.astro";
+
+type Props = { projects: CollectionEntry<"projects">[] };
+const { projects } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const drawing = (id: string) => `/images/projects/${id}.webp`;
+---
+
+<ul class="panels">
+  {projects.map(({ id, data }) => (
+    <li class="panel">
+      <a href={getRelativeLocaleUrl(locale, `projects/${id}`)}>
+        <span
+          class:list={["art", { lines: !existsSync(`public${drawing(id)}`) }]}
+        >
+          {existsSync(`public${drawing(id)}`) && <Inked src={drawing(id)} />}
+        </span>
+        <span class="caption">
+          <h2>{data.title}</h2>
+          <ProjectMeta language={data.language} status={data.status} />
+          <span class="about">{data.tagline}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

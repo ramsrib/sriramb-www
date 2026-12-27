@@ -5,13 +5,17 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import Tag from "@/components/Tag.astro";
-import { getUniqueTags } from "@/utils/getUniqueTags";
+import PaperTag from "@/custom/PaperTag.astro";
+import { countTags, getUniqueTags } from "@/utils/getUniqueTags";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
-const tags = getUniqueTags(posts);
+const counts = countTags(posts);
+// The ones with the most posts first, then by name.
+const tags = getUniqueTags(posts)
+  .map(tag => ({ ...tag, count: counts.get(tag.tag) ?? 0 }))
+  .sort((a, b) => b.count - a.count);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -23,9 +27,9 @@ const t = useTranslations(locale);
   <Breadcrumb />
 
   <Main pageTitle={t.pages.tagsTitle} pageDesc={t.pages.tagsDesc}>
-    <ul class="flex flex-wrap gap-6">
-      {tags.map(({ tag, tagName }) => (
-        <Tag {tag} {tagName} />
+    <ul class="flex flex-wrap items-center gap-x-9 gap-y-6">
+      {tags.map(tag => (
+        <PaperTag {...tag} most={tags[0].count} />
       ))}
     </ul>
   </Main>
