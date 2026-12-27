@@ -3,7 +3,7 @@ title: "I open Cursor from Claude Code"
 description: "In May 2025, I wrote that Claude Code could replace Cursor. It took me another eight months and a very long Sunday to find out."
 pubDatetime: 2026-02-05T10:00:00-08:00
 draft: false
-tags: ["claude-code", "cursor", "workflow", "terminal", "agents"]
+tags: ["claude-code", "cursor", "workflow", "terminal", "ai-agents"]
 ---
 
 At the end of December, I wrote a strange note to myself.

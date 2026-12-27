@@ -40,6 +40,8 @@ const latinOnly = (
 
 export default defineConfig({
   site: config.site.url,
+  // Tags that were merged into another.
+  redirects: { "/tags/agents": "/tags/ai-agents/" },
   integrations: [
     inkPictures(),
     mdx(),

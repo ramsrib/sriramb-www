@@ -3,7 +3,7 @@ title: "I was running errands for agents"
 description: "I could leave a coding agent alone with a hard problem and still spend my week carrying screenshots, checking quota, and chasing lost reminders. So in July I built five tiny tools."
 pubDatetime: 2026-07-30T10:00:00-07:00
 draft: false
-tags: ["workflow", "agents", "open-source", "go", "swift"]
+tags: ["workflow", "ai-agents", "open-source", "go", "swift"]
 ---
 
 <figure>

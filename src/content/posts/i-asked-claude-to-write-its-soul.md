@@ -3,7 +3,7 @@ title: "I asked Claude to write its soul"
 description: "I uninstalled OpenClaw on a Tuesday. By Sunday, I was reading its source code with Codex and asking Claude to write its own SOUL.md."
 pubDatetime: 2026-02-26T18:00:00-08:00
 draft: false
-tags: ["agents", "claude-code", "codex", "openclaw", "workflow"]
+tags: ["ai-agents", "claude-code", "codex", "openclaw", "workflow"]
 ---
 
 Less than three weeks after I ended [my last post](/posts/i-open-cursor-from-claude-code/)

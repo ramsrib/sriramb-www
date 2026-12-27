@@ -3,7 +3,7 @@ title: "I was the control loop"
 description: "Getting a week's worth of work out of my autonomous coding agents took twenty or thirty manual nudges. On Saturday it clicked why, and by Wednesday I rebuilt my runtime around it."
 pubDatetime: 2026-06-10T21:00:00-07:00
 draft: false
-tags: ["agents", "architecture", "workflow", "ai-agents"]
+tags: ["ai-agents", "architecture", "workflow"]
 ---
 
 <figure>

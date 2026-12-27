@@ -3,7 +3,7 @@ title: "GitHub thought they were all me"
 description: "I gave my coding agents separate GitHub identities and permission to disagree with each other. Claude promptly explained to Codex why it had misread the AWS docs."
 pubDatetime: 2026-04-30T10:00:00-07:00
 draft: false
-tags: ["agents", "github", "aws", "claude-code", "codex"]
+tags: ["ai-agents", "github", "aws", "claude-code", "codex"]
 ---
 
 <figure>
