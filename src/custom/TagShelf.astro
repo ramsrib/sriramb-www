@@ -1,0 +1,229 @@
+---
+// The tags as books on a shelf, in alphabetical order like a library. A topic with
+// more posts is a thicker book, and the number at its foot says how many.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
+
+type Props = { tags: { tag: string; tagName: string; count: number }[] };
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const covers = ["banded", "solid", "dots", "capped", "stripes", "fade"];
+const colours = ["green", "cream", "orange", "brown", "moss", "straw"];
+
+let last = { cover: -1, colour: -1 };
+/** One of `n`, always the same for a book, but never the same as its neighbour. */
+const pick = (seed: number, n: number, before: number) =>
+  seed % n === before ? (before + 1) % n : seed % n;
+
+const books = Astro.props.tags.map(book => {
+  const seed = [...book.tag].reduce(
+    (n, c) => (n * 31 + c.charCodeAt(0)) % 9973,
+    7
+  );
+  last = {
+    cover: pick(seed, covers.length, last.cover),
+    colour: pick(seed >> 3, colours.length, last.colour),
+  };
+  return {
+    ...book,
+    look: [covers[last.cover], colours[last.colour]],
+    // In rem. Past a dozen posts a book stops growing.
+    width: 1.95 + Math.min(book.count, 12) * 0.17,
+    height: 7 + (seed % 6) * 0.6,
+    text:
+      (book.tagName.length > 15 ? 0.76 : 0.85) +
+      Math.min(book.count, 12) * 0.036,
+  };
+});
+---
+
+<ul class="shelf">
+  {books.map(({ tag, tagName, count, look, width, height, text }) => (
+    <li>
+      <a
+        href={getRelativeLocaleUrl(locale, `tags/${tag}/`)}
+        class:list={["book", look]}
+        style={`--w:${width.toFixed(2)}rem;--tall:${height.toFixed(1)}rem;--text:${text.toFixed(2)}rem`}
+      >
+        <span class="name" transition:name={tag}>
+          {tagName}
+        </span>
+        <span class="count">
+          {count}
+          <span class="sr-only">{count === 1 ? " post" : " posts"}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+  <li class="librarian" aria-hidden="true">
+    <img
+      data-ink
+      class="cutout"
+      src="/ink-art/robot-papers.png"
+      alt=""
+      loading="lazy"
+    />
+    <img
+      data-coloured
+      class="cutout"
+      src="/ink-art/colour/robot-papers.png"
+      alt=""
+      loading="lazy"
+    />
+  </li>
+</ul>
+
+<style>
+  .shelf {
+    --row: 13.5rem;
+    --board: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 0.6rem;
+    border: var(--rule) solid var(--foreground);
+    border-bottom: 0;
+    /* The boards: two ruled lines, once for every row of books. */
+    background: linear-gradient(
+        transparent calc(100% - var(--board)),
+        var(--foreground) 0 calc(100% - var(--board) + 3px),
+        transparent 0 calc(100% - 3px),
+        var(--foreground) 0
+      )
+      0 0 / 100% var(--row);
+  }
+  .shelf li {
+    display: flex;
+    align-items: flex-end;
+    height: var(--row);
+    padding-bottom: var(--board);
+  }
+  .book {
+    --paper: var(--background);
+    --ink: var(--foreground);
+    --line: var(--foreground);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    width: var(--w);
+    min-height: var(--tall);
+    margin-right: -2px;
+    padding: 0.95rem 0 0.3rem;
+    color: var(--ink);
+    line-height: 1;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-bottom-width: 1px;
+    border-radius: 3px 3px 0 0;
+    transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .name {
+    writing-mode: vertical-rl;
+    padding: 0.35rem 0.12rem;
+    font-size: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--paper);
+    border-radius: 2px;
+  }
+  .count {
+    min-width: 1.15rem;
+    padding: 0.12rem 0.2rem;
+    font-size: 0.7rem;
+    text-align: center;
+    background: var(--paper);
+    border-radius: 2px;
+  }
+
+  .librarian {
+    margin: 0 0.8rem 0 auto;
+  }
+  .librarian img {
+    height: 9rem;
+    width: auto;
+  }
+
+  /* Covers */
+  .solid {
+    --paper: var(--foreground);
+    --ink: var(--background);
+  }
+  .banded,
+  .solid {
+    background:
+      linear-gradient(var(--ink) 0 0) 0 0.4rem / 100% 2px no-repeat,
+      linear-gradient(var(--ink) 0 0) 0 0.65rem / 100% 2px no-repeat,
+      var(--paper);
+  }
+  .capped {
+    background:
+      linear-gradient(var(--cap, var(--ink)) 0 0) 0 0 / 100% 0.75rem no-repeat,
+      var(--paper);
+  }
+  .dots {
+    background:
+      radial-gradient(var(--ink) 34%, transparent 38%) 0 0 / 5px 5px,
+      var(--paper);
+  }
+  .stripes {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        var(--ink) 0 1.5px,
+        transparent 1.5px 6px
+      ),
+      var(--paper);
+  }
+  .fade {
+    background:
+      linear-gradient(var(--paper) 25%, transparent),
+      radial-gradient(var(--ink) 40%, transparent 44%) 0 0 / 5px 5px,
+      var(--paper);
+  }
+
+  /* In colour, cloth covers: dark cloth has light lettering, light cloth has dark. */
+  :global([data-theme-choice="colour"]) .book {
+    --line: #1c1712;
+    --ink: #1c1712;
+    --cap: #6e4529; /* black would vanish into the page at night */
+  }
+  :global([data-theme-choice="colour"]) .book:is(.green, .brown) {
+    --ink: #f8edd6;
+    --cap: #f8edd6;
+  }
+  :global([data-theme-choice="colour"]) .green {
+    --paper: #2b6b50;
+  }
+  :global([data-theme-choice="colour"]) .cream {
+    --paper: #f3e6c8;
+  }
+  :global([data-theme-choice="colour"]) .orange {
+    --paper: #e58a3c;
+  }
+  :global([data-theme-choice="colour"]) .brown {
+    --paper: #6e4529;
+  }
+  :global([data-theme-choice="colour"]) .moss {
+    --paper: #a3ad6b;
+  }
+  :global([data-theme-choice="colour"]) .straw {
+    --paper: #e9bd62;
+  }
+
+  /* Pointing at a book pulls it up off the shelf. */
+  .book:is(:hover, :focus-visible) {
+    z-index: 1;
+    translate: 0 -0.6rem;
+  }
+  .book:focus-visible {
+    outline: 3px dashed var(--foreground);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book {
+      transition: none;
+    }
+  }
+</style>
