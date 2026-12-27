@@ -466,6 +466,8 @@ main h1 {
   position: relative;
   max-width: 42rem;
   margin-block: 2.2rem;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact; /* he and the tail are backgrounds */
 
   blockquote {
     position: relative;
@@ -478,10 +480,24 @@ main h1 {
     text-wrap: pretty;
     background: var(--background);
   }
+  /* A longer one, in paragraphs */
+  blockquote p {
+    margin: 0;
+    font-family: inherit;
+    -webkit-text-stroke: 0;
+
+    & + p {
+      margin-top: 0.7em;
+    }
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
   blockquote::after {
     content: "";
     position: absolute;
-    top: calc(100% - 1px);
+    top: 100%;
     left: 3.2rem;
     width: 40px;
     height: 34px;
@@ -495,7 +511,7 @@ main h1 {
 }
 .app-prose .quote.sri {
   display: grid;
-  grid-template: "face words" auto "face source" 1fr / 7.5rem 1fr;
+  grid-template: "face words" auto "face source" 1fr / 7.5rem minmax(0, 1fr);
   column-gap: 2rem;
 
   &::before {
@@ -512,7 +528,7 @@ main h1 {
   blockquote::after {
     top: min(2.4rem, 50% - 17px);
     left: auto;
-    right: calc(100% - 4px);
+    right: calc(100% - 3px);
     transform: rotate(90deg);
   }
   figcaption {
@@ -523,11 +539,11 @@ main h1 {
 /* On a phone he sits under what he says */
 @media (width < 40rem) {
   .app-prose .quote.sri {
-    grid-template: "words words" auto "face source" auto / 5.5rem 1fr;
+    grid-template: "words words" auto "face source" auto / 5.5rem minmax(0, 1fr);
     gap: 1.9rem 1rem;
 
     blockquote::after {
-      top: calc(100% - 1px);
+      top: 100%;
       right: auto;
       left: 3.2rem;
       transform: scaleX(-1);
