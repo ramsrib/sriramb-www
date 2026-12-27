@@ -11,16 +11,16 @@ tags: ["agents", "github", "aws", "claude-code", "codex"]
   <figcaption>Both IDs checked out.</figcaption>
 </figure>
 
-By April, my coding agents were opening real pull requests on my personal project, and
-GitHub had a very sensible objection.
+This month, my coding agents started opening real pull requests on my personal project,
+and GitHub had a very sensible objection.
 
 It wouldn't let me approve my own PRs.
 
 Every agent was pushing commits under my personal GitHub token. As far as GitHub was
 concerned, I was writing code, opening pull requests, and then trying to stamp them
 approved myself. In February I had given my orchestrator [a soul in four markdown
-files](/posts/i-asked-claude-to-write-its-soul/). By April, I still hadn't figured out how
-to give it a GitHub account.
+files](/posts/i-asked-claude-to-write-its-soul/). Two months later, I still hadn't
+figured out how to give it a GitHub account.
 
 ## I didn't want to manage fake people
 
@@ -39,10 +39,12 @@ committer.
 I gave the app permission to create gists so agents could upload debug logs. GitHub
 returned a `403` on the installation token anyway. So much for uploading logs.
 
-I also made it impossible to merge a PR while a bot review comment was still open, even if
-I clicked approve myself by accident. At the same time, I didn't particularly want Claude
-spending its afternoon implementing every nitpick Codex came up with. So I told it that it
-could disagree, as long as it replied with a reason and resolved the thread.
+I also turned on OpenAI's Codex GitHub PR reviewer so every pull request Claude opened
+automatically got a second pair of eyes from a different model family. Then I made it
+impossible to merge a PR while a bot review comment was still open, even if I clicked
+approve myself by accident. At the same time, I didn't particularly want Claude spending
+its afternoon implementing every nitpick Codex came up with. So I told it that it could
+disagree, as long as it replied with a reason and resolved the thread.
 
 It took me up on that.
 
@@ -52,9 +54,9 @@ Getting Codex to leave a review was one problem. Getting Claude to notice that i
 one was another.
 
 Every five minutes, my agents would wake up and ask GitHub if anything had happened, while
-polling the task queue on another timer. Over the last weekend of April, I sketched out a
-simpler replacement: one AWS SNS topic feeding one SQS queue per agent. My only rule going
-in was to keep the event bus as simple and dumb as possible.
+polling the task queue on another timer. This past weekend, I sketched out a simpler
+replacement: one AWS SNS topic feeding one SQS queue per agent. My only rule going in was
+to keep the event bus as simple and dumb as possible.
 
 On Tuesday, I wired it up and cut over from polling. I had a pretty eventful twenty-four
 hours.
@@ -122,10 +124,10 @@ Apparently, `$or` was key number one.
 I dropped `status` from the filter, kept `label_ids`, and pinned a unit test asserting
 five keys or fewer so nobody ever adds a sixth one again.
 
-At the end of April I realized I'd done almost exactly the same thing on AWS that I'd done
-on GitHub. Every runner was sharing one static access key. I replaced it with short-lived
+This week I realized I'd done almost exactly the same thing on AWS that I'd done on
+GitHub. Every runner was sharing one static access key. I replaced it with short-lived
 STS credentials tagged by user so each runner can only read its own queues.
 
-I went into April trying to convince GitHub that my agents were different people.
+I started the month trying to convince GitHub that my agents were different people.
 
-By the end of the month, I had them arguing in public.
+Now I have them arguing in public.

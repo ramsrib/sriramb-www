@@ -14,7 +14,8 @@ Under the hood is a local embedding model: text goes in, a 1024-number vector co
 and chunks that *mean* the same thing land near each other whether or not they share any
 words.
 
-I'd been running `bge-m3`. Then `qwen3-embedding:0.6b` showed up as a drop-in: same 1024
+Three days after [building recall on one SQLite file and a for loop](/posts/my-vector-index-is-a-for-loop/),
+I was running `bge-m3`. Then `qwen3-embedding:0.6b` showed up as a drop-in: same 1024
 dimensions, newer architecture, 4x the context window, and about half the size on disk.
 Because recall runs brute-force cosine math in Go over every stored vector, staying at
 1024 dimensions is the whole game. Bigger Qwen variants would bloat the index and slow

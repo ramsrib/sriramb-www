@@ -1,6 +1,6 @@
 ---
 title: "I ran out of Claude"
-description: "I ran out of Claude on Monday, spent $20 on Gemini, and shipped eight releases on Tuesday trying to get three little quota bars into my terminal."
+description: "Google released Gemini 4 Neon on November 18, and I resisted a third subscription for five days until an overnight eval emptied Claude Max. Signing up took two minutes; wiring Gemini into my daily setup took the rest of the week."
 pubDatetime: 2026-11-29T18:00:00-08:00
 draft: false
 tags: ["ai-agents", "claude-code", "codex", "gemini", "tooling"]
@@ -11,92 +11,76 @@ tags: ["ai-agents", "claude-code", "codex", "gemini", "tooling"]
   <figcaption>Monday, 0% left. Entirely my own fault.</figcaption>
 </figure>
 
+I had been ignoring Gemini all year. Earlier Gemini models just weren't good enough for
+my coding workflow, so I wasn't even thinking about Google when I ran Claude Code and
+Codex.
+
+Then Google released **Gemini 4 Neon** on November 18. I kept hearing how good it was,
+and for five days I tried to resist paying for yet another AI subscription on top of
+Claude Max and Codex Pro.
+
 On Sunday night, November 22, I kicked off an overnight model evaluation and went to
-sleep.
+sleep. I woke up Monday morning, November 23, with my personal Claude Max subscription
+sitting at 0%, after four weeks straight at 96% to 100% of my weekly limit. That broke
+whatever resistance I had left.
 
-On Monday morning, my personal Claude Max subscription was empty.
+So on Monday I installed Google's Antigravity CLI (`agy`), sent Gemini 4 Neon a prompt,
+and stopped.
 
-I had already spent four weeks in a row at 96% to 100% of my weekly Claude quota, even
-with a $200/month Codex Pro subscription sitting right next to it. Running a big eval
-on Sunday night, two days before Tuesday's reset, was entirely my own fault.
+The first thing that hit me was how pleasant it felt to talk to and work with. Coming
+off Claude Opus 5.5, which is a pure workhorse, you feel that difference right away.
+Finally, Google had shipped a model that felt genuinely good to spend hours with, right
+alongside Opus.
 
-I'd been putting off trying Gemini for months. Monday morning seemed like a good time.
+That afternoon I signed up for a third subscription: Google AI Pro at $20 a month. I
+knew twenty dollars wasn't going to last long at my pace, so I treated it as a trial run.
 
-I installed Google's Antigravity CLI (`agy`), sent Gemini 4 Neon one prompt, and
-stopped.
-
-Oh, this was good.
-
-For the first time, Google had a model I could actually see myself using alongside
-Claude Opus. That afternoon I signed up for a third subscription: Google AI Pro at $20
-a month. I knew immediately that twenty dollars wasn't going to last long at my pace,
-so I treated it as a trial run.
-
-Signing up took two minutes. Making a third coding agent actually work inside my daily
-setup took eight releases in nine hours the next day.
+Signing up took two minutes. Making a third coding agent a real part of my daily setup
+(quota metering, live tabs, session search, and routing rules) took the rest of the week.
 
 ## I just wanted a quota meter
 
-I now had three subscriptions, three different reset days, and no good answer to a
-question I ask several times a day: which one should I use next?
+First problem: I now had three subscriptions, three different reset days, and no easy way
+to answer a question I ask several times a day: which one should I use next?
 
 Back in July I had built [ccmeter](https://github.com/ramsrib/ccmeter) to show Claude
-and Codex side by side in my terminal. Adding Gemini looked like a quick afternoon
-patch.
+and Codex side by side in my terminal (each already using its own quirky undocumented
+path: a one-token Haiku probe over SSH for Claude, and JSON-RPC over a local socket for
+Codex). Adding Gemini looked like a quick afternoon patch.
 
-It turned into eight releases between 1:50 PM and 10:30 PM on Tuesday, because each
-vendor hides its remaining quota behind a completely different undocumented mechanism.
+It turned into eight releases between 1:50 PM and 10:30 PM on Tuesday.
 
-Over SSH with a setup token, checking my Claude quota meant skipping straight to a
-one-token Haiku probe just to read the rate-limit headers that came back. For Codex, I
-was speaking JSON-RPC inside WebSocket frames over a local Unix socket.
-
-Then there was Gemini.
-
-My first attempt was to shell out to `agy -p /usage`. Three seconds to check a quota.
-
-Worse, if Antigravity was logged out or running inside a sandbox without Keychain
-access, it didn't just return an error. It printed a Google login URL, popped a browser
-tab in my face, and sat there for sixty seconds.
-
-I was trying to draw a progress bar.
-
-I ended up putting a fake `open` on `PATH`. Its entire job was to recognize an
-Antigravity login URL and immediately kill its own parent process.
+My first attempt was shelling out to `agy -p /usage`, which took three seconds per check.
+Worse, if Antigravity was logged out or running inside a sandbox without Keychain access,
+it didn't just return an error: it printed a Google login URL, popped a browser tab right
+in my face, and hung for sixty seconds. All I wanted was a progress bar. I ended up
+putting a fake `open` shim on `PATH` whose entire job was spotting an Antigravity login
+URL and immediately killing its own parent process.
 
 <figure>
   <img src="/images/nov-three-subs/trying-to-draw-a-progress-bar.webp" width="1500" height="1000" alt="Watercolour of a gigantic browser window bursting out of a small laptop and pressing against the nose of someone in an orange hoodie. A small orange robot strains to push it back in. In the corner of the laptop screen is one tiny orange progress bar." />
   <figcaption>All I wanted was the little orange bar.</figcaption>
 </figure>
 
-Calling Google's quota endpoint directly got the check down to half a second. It also
-got me `403 SUBSCRIPTION_REQUIRED`.
-
-I had a subscription.
-
-What I didn't have was `User-Agent: antigravity/cli/...`, which is apparently what
-routes a consumer login to its subscription quota.
-
-At 10:30 on Tuesday night, eight releases after I'd started, I finally had three neat
-little bars in my terminal.
+Calling Google's quota endpoint directly cut the check down to half a second, and
+immediately returned `403 SUBSCRIPTION_REQUIRED` even though I had a paid subscription.
+What I was missing was `User-Agent: antigravity/cli/...`, which is apparently what routes
+a consumer login to its subscription quota. By 10:30 Tuesday night, eight releases later,
+I finally had all three bars sitting cleanly in my terminal.
 
 ## Read-only, apparently
 
-I also wanted Gemini sessions to show up in [Temple](https://github.com/ramsrib/temple),
-where I watch live agents across machines, and
-[recall](https://github.com/ramsrib/recall-cli), where I search past conversations.
+Next, I wanted Gemini sessions to show up alongside Claude and Codex inside
+[Temple](https://github.com/ramsrib/temple) (where I watch live agents across machines)
+and [recall](https://github.com/ramsrib/recall-cli) (where I search past conversations).
 
 Claude and Codex gave me variations on JSONL. Antigravity gave me a SQLite database per
-conversation packed with undocumented protobuf blobs, plus a separate summary database
-I could index cleanly without reverse-engineering them.
-
-By Wednesday morning I was opening those databases over SSH and learning something new
-about SQLite.
-
-Opening a database with `mode=ro` can still create `-wal` and `-shm` sidecar files on
-Linux, and still drops a `-shm` file beside a crashed writer's log even on macOS.
-
-So now, when I want to read a database without touching it, I make a copy.
+conversation packed with undocumented protobuf blobs, plus a separate summary database I
+could index cleanly without reverse-engineering them. By Wednesday morning, opening those
+databases over SSH taught me something unpleasant about SQLite: even opening a database
+with `mode=ro` can still create `-wal` and `-shm` sidecar files on Linux, and drops a
+`-shm` file beside a crashed writer's log on macOS. So whenever I want to read an
+Antigravity database without touching it, I copy it to a temp directory first.
 
 ## Which one do I use?
 
@@ -131,6 +115,5 @@ By Thursday I ran a three-model review on a Temple feature, putting Gemini 4 Neo
 alongside GPT-6.2 Sol and GPT-6.2 Astra. By Saturday Neon was helping me audit my own
 setup and spotting gaps I'd missed.
 
-Next week I'm putting it up against Claude Opus in a blind evaluation.
-
-I'd quite like to know how much that first prompt is worth.
+Next week I'm putting it up against Claude Opus in a blind evaluation. I want to see how
+much that first impression is actually worth.

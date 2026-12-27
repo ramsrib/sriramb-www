@@ -7,10 +7,11 @@ draft: false
 tags: ["vapi", "esp32", "voice", "hardware"]
 ---
 
-[Vapi](https://vapi.ai) runs voice agents. I wanted one living in a physical button instead
-of a browser tab: press it, talk, press again to hang up. The hardware is a $20 M5Stack
-AtomS3R with a speaker-and-mic board clipped underneath. That board is called the Atomic
-Echo Base. Hold that thought.
+[Vapi](https://vapi.ai) runs voice agents. I first built a WebRTC version of this ESP32
+voice badge back in 2025 for a VapiCon hardware workshop, and this week I revisited it to
+see how much cleaner it gets over WebSockets instead: press a physical button, talk, press
+again to hang up. The hardware is a $20 M5Stack AtomS3R with a speaker-and-mic board
+clipped underneath. That board is called the Atomic Echo Base. Hold that thought.
 
 <figure>
   <picture>
@@ -25,17 +26,18 @@ and into a voice API is the bit with protocols in it, and protocols are where af
 
 The transport was fine. Then the assistant started talking to itself.
 
-## There is no WebRTC path, which turned out to be good news
+## Skipping WebRTC turned out to be good news
 
-Everyone's mental model of a voice device is a WebRTC client, so that's where I started.
-Vapi's WebRTC transport is Daily, and Daily has no embedded client: the SDKs are JS, Swift,
-Kotlin, Python and Rust, and the core ships as a closed binary. There's no C client and no
-protocol document to write one from.
+Everyone's mental model of a voice device is a WebRTC client, which is how I built the
+2025 workshop badge. On a microcontroller, though, WebRTC drags in a lot of machinery,
+and Vapi's default Daily WebRTC transport has no embedded C client anyway (the SDKs are JS,
+Swift, Kotlin, Python and Rust, with a closed binary core).
 
-What's left is the `vapi.websocket` transport. One HTTPS POST creates the call and returns
-a websocket URL; after that, binary frames carry raw 16 kHz PCM in both directions and text
-frames carry JSON. No ICE, no DTLS, no SDP, no peer connection. Uncompressed PCM runs
-256 kbit/s each way, about 16x what Opus would cost. On WiFi that's nothing.
+So this time I went straight for the `vapi.websocket` transport. One HTTPS POST creates
+the call and returns a websocket URL; after that, binary frames carry raw 16 kHz PCM in
+both directions and text frames carry JSON. No ICE, no DTLS, no SDP, no peer connection.
+Uncompressed PCM runs 256 kbit/s each way, about 16x what Opus would cost. On WiFi that's
+nothing.
 
 The whole transport is one file, and it worked on the first real call: `POST /call` came
 back 201, the socket opened in 470 ms, the first audio landed at 570 ms, and every inbound

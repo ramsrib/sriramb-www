@@ -10,9 +10,9 @@ Less than three weeks after I ended [my last post](/posts/i-open-cursor-from-cla
 complaining that I couldn't keep track of my terminal tabs, I had a different problem:
 every fresh Claude Code session still woke up with amnesia.
 
-After spending a weekend giving my project's root agent memory and identity in plain
-markdown files, I opened a fresh session at 8:30 on a Sunday night to wake it up for the
-first time. Borrowing the summoning line from *Solo Leveling*, I typed one word:
+After spending the weekend giving my project's root agent memory and identity in plain
+markdown files, I opened a fresh session at 8:30 this past Sunday night to wake it up for
+the first time. Borrowing the summoning line from *Solo Leveling*, I typed one word:
 
 ```text
 Arise
@@ -37,7 +37,7 @@ uninstalled five days earlier.
 
 ## I uninstalled OpenClaw before I understood it
 
-Somewhere in the middle of that twelve-hour Sunday with Claude Code back in January, I
+Somewhere in the middle of that twelve-hour Sunday with Claude Code last month, I
 also installed Clawdbot, which later became OpenClaw. Two days later I wrote a line in my
 notes that stuck with me: *"Like Clawd Bot, I want to build a memory system that captures
 everything."* Right next to it, I wrote *"no sqlite - needs to be AI friendly."*
@@ -153,8 +153,11 @@ On Monday, I realized I'd just spent a good part of Sunday using Codex to help m
 something that only Claude Code knew how to use.
 
 Most of the instructions for finding the files and using the task queue lived inside
-`.claude/`. I could open Codex in the exact same directory and it wouldn't know where to
-start.
+`.claude/`, including the skills I'd already started writing for repeatable jobs like
+deploys and calling the task CLI. In my head, skills were for *how* to do a procedure,
+while the four root files were for *who* the agent was and what it knew. Either way,
+putting them inside `.claude/` meant I could open Codex in the exact same directory and
+it wouldn't know where to start.
 
 I started thinking of the four markdown files as the agent's soul. The model was its mind,
 and the program running it was its body. I wanted to be able to swap the last two without
@@ -172,6 +175,17 @@ The fix wasn't a new framework. It was refusing to hide anything important insid
 runtime-specific folders. The four markdown files at the project root and the plain CLI
 became the source of truth; `.claude/` (or an `AGENTS.md` pointer for Codex) stayed a thin
 adapter.
+
+Around the same time, Claude Code has been rolling out its own built-in auto-memory,
+saving notes locally under `~/.claude/projects/<project>/memory/`. I haven't been
+following those experiments closely, and even after noticing a few of those files quietly
+showing up on my Mac, they run straight into the exact problem I just hit on Monday:
+tool-private memory lives inside Claude's own folder on a single machine, invisible to
+Codex, out of version control, and stranded whenever I switch to a different machine
+where the repo is checked out. Keeping `SOUL.md`, `MEMORY.md`, `RESPONSIBILITY.md`, and
+`PRINCIPLES.md` in plain git-tracked markdown at the project root means every machine,
+every harness, and I are all looking at the same memory instead of separate private
+notebooks.
 
 Three days later, I tried the exact same four-file layout in a completely separate domain
 to see if it was a one-off trick. Even the growth section inside `PRINCIPLES.md` carried

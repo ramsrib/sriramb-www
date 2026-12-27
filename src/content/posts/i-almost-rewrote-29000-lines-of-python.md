@@ -11,21 +11,20 @@ tags: ["voice", "go", "python", "webrtc", "architecture"]
   <figcaption>Ninety minutes into a conversation with myself.</figcaption>
 </figure>
 
-One Friday morning in March, I woke up convinced I should rewrite 29,000 lines of Python
-in Go.
+Last Friday morning, I woke up convinced I should rewrite 29,000 lines of Python in Go.
 
-I'd built a voice service in Go the previous week, and I liked working in it a little too
+I'd built a voice service in Go the week before, and I liked working in it a little too
 much.
 
-I also had a fairly short memory. The previous Friday, I'd spent ninety minutes trying to
-get that same Go service to say hello.
+I also had a fairly short memory. The Friday before that, I'd spent ninety minutes trying
+to get that same Go service to say hello.
 
 Then I added up the milliseconds. Out of roughly 800, Python was accounting for less than
 two.
 
 ## I wanted to talk, not type
 
-In February, I wanted to be able to ramble at my personal second-brain project. Half a
+Last month, I wanted to be able to ramble at my personal second-brain project. Half a
 thought, three tangents, a bunch of ums, and somewhere in there an idea worth keeping.
 
 I particularly wanted this in the shower.
@@ -34,7 +33,8 @@ To get something working fast, I built the first version on Pipecat. It got me f
 empty directory to a working live voice call in about fourteen hours.
 
 It worked beautifully on my home Wi-Fi. On a corporate network, I could sit there for a
-full minute listening to absolutely nothing.
+full minute listening to absolutely nothing. Debugging Pipecat's WebRTC integration turned
+out to be harder than just implementing the spec myself.
 
 On my iPhone, the assistant could hear its own voice coming out of the speaker and would
 interrupt itself.
@@ -133,6 +133,15 @@ I'd spent a week getting it to speak.
 
 ## "Did you finish the story?"
 
+Walking away from Pipecat and keeping Go on the audio gave me full control. A pre-built
+framework gets you running in fourteen hours, right up until you have to bend your
+project around someone else's abstractions. I prefer breaking things down from first
+principles and tailoring the solution to my own problem instead of fitting into a generic
+one.
+
+The catch is that building from scratch opens Pandora's box: you immediately start
+running into all the subtle edge cases the framework had already solved for you.
+
 A week later, I asked my assistant to tell me a story.
 
 Halfway through, I interrupted it.
@@ -148,10 +157,13 @@ I was sitting there with half a story.
   <figcaption>I was still waiting for the ending.</figcaption>
 </figure>
 
-When I interrupted, Go had thrown away the audio still waiting to play on my phone. Python
-had already saved the entire generated reply into the conversation history. As far as my
+When I interrupted, Go threw away the audio still waiting to play on my phone, while the
+conversation history had already saved the entire generated reply. As far as my
 assistant's memory was concerned, I'd heard every word.
 
-I changed the way I saved interrupted replies so it would remember I'd cut it off.
+None of the real problems in a voice assistant were hiding inside Python's two
+milliseconds. They were sitting in the phone's audio session, the turn detector, and the
+gap between what a model generates and what actually comes out of a speaker.
 
-I still have all 29,000 lines of Python.
+Getting my phone to say hello wasn't the finish line. It was just the beginning of a new
+journey. And I still have all 29,000 lines of Python.

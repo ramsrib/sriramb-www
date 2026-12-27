@@ -11,7 +11,7 @@ from `bge-m3` to `qwen3-embedding:0.6b`. That call rested on 22 queries across a
 sessions and 11,000 chunks. At the end of that post I admitted the set was tiny and said
 I'd re-test on a larger set of real logged queries later.
 
-By December, `recall` had picked up Google Antigravity as a third source alongside Claude
+By now, `recall` has picked up Google Antigravity as a third source alongside Claude
 Code and Codex, and the SQLite database had swelled to **2,330 MB and 314,194 embedded
 chunks**. Hybrid search still found the right session most of the time. It just took
 **12.1 seconds** to do it.
@@ -205,7 +205,7 @@ command (`recall index --model embeddinggemma`). Upgrading, re-indexing, and run
 Fifty-eight queries is much better than twenty-two, and it is still fifty-eight queries from
 one person's sessions. The top of the hybrid table is one or two queries trading places
 between rank 1 and rank 2. Nobody else can reproduce these scores against my private
-transcripts, and December's timings came from a Linux box with an RTX 3060 rather than the
+transcripts, and the new timings came from a Linux box with an RTX 3060 rather than the
 Mac in May's post.
 
 I also still haven't measured how curated `memory` notes and cached summaries rank against

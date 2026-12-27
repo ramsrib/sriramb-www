@@ -11,7 +11,7 @@ tags: ["esp32", "hardware", "claude-code", "ux"]
   <figcaption>My newest colleague takes the job very seriously.</figcaption>
 </figure>
 
-On a Friday evening in October, I plugged a tiny two-servo desk robot into my Mac.
+This past Friday evening, I plugged a tiny two-servo desk robot into my Mac.
 
 It's an [M5Stack Stack-chan](https://github.com/m5stack/StackChan), a two-inch
 touchscreen head sitting on a motorized body. I bought it as a weekend toy.
@@ -58,7 +58,7 @@ That sounds simple until you remember how many sessions are open. With five sess
 going, if a robot on my desk chimed every time one paused, I'd unplug the thing before
 lunch.
 
-## One bo-ip is enough
+## One chime is enough
 
 Most of the real work wasn't connecting Claude Code to the robot. It was teaching both
 sides when to stay quiet.
@@ -73,8 +73,8 @@ I even had to teach it to ignore question marks inside fenced code blocks.
 On the robot side, the rule was simple: **announce once, never nag.**
 
 When a question came in, the robot lifted its head twelve degrees, put up a speech
-bubble for ten seconds, and went *bo-ip* with a soft two-note chime I synthesized
-directly into memory. Between 10 PM and 8 AM, it skipped the chime completely.
+bubble for ten seconds, and played a soft two-note chime I synthesized directly into
+memory. Between 10 PM and 8 AM, it skipped the chime completely.
 
 Once.
 
@@ -137,8 +137,8 @@ of actually sharing a desk with the thing.
 
 ## Three days later
 
-On Tuesday night, a routine check of my dotfiles flagged seven unmanaged hooks in my
-Claude settings. All seven pointed to a local experimental folder.
+Tonight, a routine check of my dotfiles flagged seven unmanaged hooks in my Claude
+settings. All seven pointed to a local experimental folder.
 
 I looked at the robot sitting quietly on my desk, smiled, and told the check to clean
 them out.

@@ -23,11 +23,10 @@ About ten minutes later, I had a little Python script running `parakeet-mlx` on 
 inside `Terminal.app`.
 
 I held down a key, said something, and let go. A quarter of a second later the text was in
-my clipboard.
+my clipboard, completely offline.
 
-Completely offline.
-
-Well, that was a problem. Now I had to finish it.
+It worked so well on the first try that I couldn't just leave it as a throwaway script.
+Now I actually had to turn it into a real Mac app.
 
 I called it **Abra**. I'd come across the Aramaic phrase *avra kehdabra*, loosely
 translated as *"I create as I speak,"* and it was too good to pass up.
@@ -127,7 +126,7 @@ That's enough to keep it warm.
   <figcaption>Once a minute, if I'm not talking.</figcaption>
 </figure>
 
-By Sunday evening I'd signed Abra, notarized it, and tested it on a second Mac. It's on
+By this evening I'd signed Abra, notarized it, and tested it on a second Mac. It's on
 [GitHub](https://github.com/ramsrib/abra) and Homebrew (`brew install ramsrib/tap/abra` on
 Apple Silicon).
 
@@ -135,4 +134,4 @@ I can talk to my coding agents as much as I like now. Nothing I say leaves my Ma
 
 I spent Thursday trying to figure out why my terminal was recording silence.
 
-By Sunday I was feeding the model silence on purpose, once a minute.
+By tonight I'm feeding the model silence on purpose, once a minute.

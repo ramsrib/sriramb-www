@@ -120,7 +120,7 @@ thinking, I typed:
 
 For almost two years, I'd been opening a terminal inside Cursor.
 
-Now I was opening Cursor from inside Claude Code.
+Now I'm opening Cursor from inside Claude Code.
 
 I keep thinking back to that note I wrote in December. I sent Claude more than a hundred
 prompts that Sunday. By my own theory, I should have been bored out of my mind.

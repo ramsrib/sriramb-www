@@ -26,9 +26,12 @@ Warp simply felt more modern to live in all day.
 In late April, the Warp team open-sourced the client under AGPLv3 and MIT. I'm genuinely
 grateful they did. Opening a codebase that big is rare, and the only reason I could keep
 the terminal I love instead of starting from scratch is because they put it in the open.
-The thought sat in the back of my head for weeks. On a Friday afternoon in early June, I
-forked it, peeled off the layers I didn't want, and called the result **Tarp**. Plain,
-practical, waterproof, and stripped back.
+The thought sat in the back of my head for weeks. Near the end of May, I had already
+switched my code reading over to Gram (an AI-free fork of Zed) just to have an editor
+that stayed out of my way. Then I noticed Warp silently injecting a plugin hook into
+Claude Code's session startup. Two Fridays ago, I forked it, peeled off the layers I
+didn't want, and called the result **Tarp**. Plain, practical, waterproof, and stripped
+back.
 
 <figure>
   <img src="/images/tarp/tarp-banner.webp" width="1344" height="756" alt="Watercolour banner for Tarp, a plain, modern terminal. A green tarp pitched as a tent has the shape of a prompt's angle bracket, and an orange log beside it is the underscore. Inside, a small orange robot reads by lantern light." />

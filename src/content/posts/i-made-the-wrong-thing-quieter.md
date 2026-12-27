@@ -1,6 +1,6 @@
 ---
 title: "I made the wrong thing quieter"
-description: "I hated meeting bots, so I built my own Mac recorder. Then I got 412 appearances of Speaker 1 and made myself nearly inaudible on a real call."
+description: "I wanted full meeting transcripts without a bot joining the call, so I built my own Mac recorder. Then I got 412 appearances of Speaker 1 and made myself nearly inaudible."
 pubDatetime: 2026-08-30T18:00:00-07:00
 draft: false
 tags: ["tape", "audio", "macos", "swift", "open-source"]
@@ -11,32 +11,46 @@ tags: ["tape", "audio", "macos", "swift", "open-source"]
   <figcaption>Technically, it did get quieter.</figcaption>
 </figure>
 
-I hate meeting bots. Nothing drains the warmth out of a conversation faster than
-"Sri's Notetaker has joined the meeting" sitting silently in the corner of a call.
+For months I tried living with off-the-shelf meeting notetakers, and even built
+integrations for both **Fathom** and **Granola**.
 
-The bot-free Mac recorders I tried had a different problem. They wanted Screen Recording
-permission.
+I liked Fathom's transcription quality, except I couldn't stand the bot. Nothing drains
+the warmth out of a conversation faster than "Sri's Notetaker has joined the meeting"
+sitting silently in the corner of a call. Worse, the bot often joined a few minutes late,
+I didn't want to wait around for a bot just to start talking, and a calendar bot doesn't
+work cleanly across everything I use (Google Meet, Zoom, Slack Huddles, ad-hoc calls).
 
-I wanted to record a conversation. Why did my notetaker need to see my screen?
+So I tried Granola. No bot, which was great, except it doesn't give you the exact full
+transcript. Relying on its summary meant throwing away the raw conversation data and
+being at the mercy of its summary model to decide what mattered, and it still didn't fit
+cleanly into my local workflow.
 
-So in late August I built [Tape](https://github.com/ramsrib/tape), a menu-bar meeting
-recorder for macOS.
+Meanwhile, plenty of the other bot-free Mac recorders I looked at use `ScreenCaptureKit`,
+which asks for full Screen Recording permission just to capture system audio. I wanted to
+record a conversation, not give a notetaker access to my screen. They were also rigid
+about what happened next, whereas I wanted full control over how my meeting transcripts
+get processed and wired into the rest of my workflow.
+
+So last week I built [Tape](https://github.com/ramsrib/tape), a menu-bar meeting
+recorder for macOS that works across whatever call app I'm using, keeps the raw audio and
+full transcript locally, and lets me process my own notes however I want.
 
 ## Two channels, no Screen Recording
 
-macOS 15 has a lovely little permission called "System Audio Recording Only." Using Core
-Audio process taps, I could record what my Mac was playing without ever asking to see my
-screen.
+macOS 15 has a separate permission called "System Audio Recording Only." Using Core
+Audio process taps (`AudioHardwareCreateProcessTap`), Tape captures whatever my Mac is
+playing across Zoom, Meet, or a Slack Huddle without ever asking to see my screen.
 
 I recorded my microphone separately. I called the two tracks `me` and `them`.
 
 After [Abra](/posts/i-got-throttled-for-talking-too-much/), I'd had enough of keeping
-transcription servers awake. Tape records the audio locally, keeps it around for seven
-days, and sends it off for transcription after I hang up. If that fails, the raw
-recording is still sitting safely on disk.
+local transcription servers awake. Tape records the audio locally, keeps it around for
+seven days, and sends it off to Deepgram for transcription (with speaker diarization)
+after I hang up. If that fails, the raw recording is still sitting safely on disk.
 
-Writing the recorder took a weekend. Discovering all the ways macOS audio and real
-meetings break it took the rest of the week.
+I figured capturing audio between macOS and a call app was a well-established, solved
+problem by now. Writing the recorder took a weekend. Discovering all the ways macOS audio
+and real meetings break it took the rest of the week.
 
 ## I hid the Dock icon and broke paste
 
@@ -123,14 +137,14 @@ for the tiny delay between the laptop speakers and the microphone, and uses the 
 On my test recording, that knocked the echo down by nearly 40 dB. My own voice changed
 by 0.05 dB.
 
-Nothing had to touch my live microphone anymore.
+Nothing has to touch my live microphone anymore.
 
-Along the way, I also noticed I was slowly accumulating clean, separated recordings of
-my own mixed accent, right beside everyone else on the call. I jotted down a few ideas
-about what to do with those.
+I started building Tape so I could capture full transcripts without a bot getting in the
+way, and nearly muted myself in the process. Now it sits quietly in my menu bar across
+Zoom, Google Meet, and Slack Huddles, never asks for Screen Recording, lets the echo wait
+until after I hang up, and drops clean local transcripts straight into my own workflow.
 
-I started building Tape because I hated seeing "Sri's Notetaker has joined the meeting."
-
-A week later, I was nearly the one who couldn't participate in it.
-
-These days I let the echo sit there for the entire call. I deal with it after I hang up.
+As an unexpected bonus, between Abra saving every voice-typing clip locally and Tape
+capturing clean, separated recordings of my voice in real conversations, I'm quietly
+building a local dataset of my own mixed accent. I already have a few ideas for what to
+do with that.

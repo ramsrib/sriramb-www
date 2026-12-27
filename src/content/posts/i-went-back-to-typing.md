@@ -11,7 +11,7 @@ tags: ["abra", "mlx", "voice", "lora", "macos", "open-source"]
   <figcaption>It was still waiting for me to say something.</figcaption>
 </figure>
 
-On December 13, I realized I had quietly gone back to typing.
+This past Sunday, I realized I had quietly gone back to typing.
 
 Five months earlier, I'd built [Abra](/posts/i-got-throttled-for-talking-too-much/) so I
 could dictate long prompts to coding agents locally on my Mac.
@@ -64,7 +64,7 @@ I speak.
 
 I did, however, have over a thousand recordings of one particularly relevant Indian.
 
-In December, I wrote down twenty-seven ideas for fixing Abra and asked `gpt-6.3-astra`
+On Sunday night, I wrote down twenty-seven ideas for fixing Abra and asked `gpt-6.3-astra`
 to tear them apart.
 
 I got a **C+**.
@@ -145,7 +145,7 @@ hit `A` to approve, `E` to edit, or `R` to reject.
 
 ## The first run got worse
 
-By the morning of December 16, I had 84 verified clips.
+By this morning, I had 84 verified clips.
 
 I put 69 aside for training and kept 15 out of reach of the trainer. Those fifteen clips
 contained 195 words.

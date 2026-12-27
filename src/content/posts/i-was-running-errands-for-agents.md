@@ -1,6 +1,6 @@
 ---
 title: "I was running errands for agents"
-description: "I spent July teaching my terminal to paste screenshots, deleting a scheduler that lost half my reminders, and piping sleep into an auth command."
+description: "I could leave a coding agent alone with a hard problem and still spend my week carrying screenshots, checking quota, and chasing lost reminders. So in July I built five tiny tools."
 pubDatetime: 2026-07-30T10:00:00-07:00
 draft: false
 tags: ["workflow", "agents", "open-source", "go", "swift"]
@@ -11,50 +11,50 @@ tags: ["workflow", "agents", "open-source", "go", "swift"]
   <figcaption>It can write the fix. It can't see the bug.</figcaption>
 </figure>
 
-In July I added double-clicking to my Markdown reader and broke single-clicking.
+I can leave a coding agent alone with a pretty complicated programming problem, and still
+spend half my week running tiny errands for it.
 
-Every time I clicked a sidebar row or a tab, my Mac waited about a second to see if I
-meant it.
+Opening the Markdown plans and audits it writes to disk. Carrying a screenshot from my
+laptop over to a remote SSH terminal. Checking whether I have enough quota or context
+window left to kick off a new task. Remembering a follow-up three days after a session
+closes. Waking up a local script that needs my Mac's Keychain.
 
-I had written a Markdown reader in the first place because my relationship with Markdown
-had gotten a little backwards. My agents wrote most of it: plans, audits, design notes,
-investigation reports. I mostly read it.
+So this month I built five small open-source tools to stop doing those errands by hand.
+Every single one of them bit me in a weirdly specific way.
 
-A surprising amount of my July went into things like this. I could leave an agent alone
-with a fairly complicated programming problem, and still find myself figuring out how to
-paste it a screenshot.
+## Reading what they write
 
-I built [Folio](https://github.com/ramsrib/folio) because every Markdown app I tried
-assumed I was there to write. I wanted to open a plan, jump to the investigation that led
-to it, and search both while an agent might still be rewriting either file on disk. That
-meant skipping a persistent search index that could quietly go stale and scanning files
-in memory instead.
+My relationship with Markdown has flipped backwards. My agents write most of it now
+(plans, audits, design notes, investigation reports), and I mostly read it.
 
-It also meant paying the usual native macOS tax. Adding SwiftUI's double-tap gesture to
+Every Markdown app I tried assumed I was there to write. So I built
+[Folio](https://github.com/ramsrib/folio) as a read-first native Mac app where I can open
+a plan, jump to the investigation that led to it, and search across files while an agent
+might still be rewriting them on disk (skipping a persistent search index that could
+quietly go stale and scanning in memory instead).
+
+Naturally, native macOS still collected its tax: adding a SwiftUI double-tap gesture to
 pin tabs made every single click hesitate for the system double-click interval until I
-ripped it out and checked click timestamps by hand.
+ripped it out and checked click timestamps myself.
 
-I also managed to write a release script that warned me whenever I shipped a correctly
-signed app. `grep -q` found the signature, exited early, and gave `codesign` a `SIGPIPE`
-under `pipefail`. I had successfully detected the signature and interpreted that as
-evidence it was missing.
+## Pasting a screenshot over SSH
 
-Getting text out of an agent was relatively easy. Getting a picture into one took a small
-detour through SSH.
+Getting text out of an agent is easy. Getting a picture into one took a detour through
+SSH.
 
 When I run a coding agent inside `tmux` on a remote box and take a screenshot of a bug on
 my laptop, hitting paste reads the remote clipboard, which is empty. SSH does not forward
-image clipboards. [Clipwire](https://github.com/ramsrib/clipwire) forwards a little Unix
-socket over SSH so my remote `tmux` session can ask my laptop for the screenshot and drop
-the path straight into my prompt.
+image clipboards. So I built [Clipwire](https://github.com/ramsrib/clipwire), a tiny tool
+that forwards a Unix socket over SSH so my remote `tmux` session can ask my laptop for the
+screenshot and drop the file path straight into my prompt.
 
 It broke on its first real use. A killed SSH connection left a stale socket behind on the
 remote box, the next connection silently failed to bind the forward, and SSH
 `ControlMaster` happily reused that tunnel-less master across every new tab. Putting
 `StreamLocalBindUnlink yes` in my client SSH config turned out to be a silent no-op; it
 had to go on the server instead. I deliberately left `ExitOnForwardFailure` turned off. I
-decided I could live with a broken paste shortcut. Getting locked out of my own shell by
-a clipboard utility felt like a worse trade.
+can live with a broken paste shortcut; getting locked out of my own shell by a clipboard
+utility felt like a worse trade.
 
 ## Do I have room to start this?
 
@@ -67,36 +67,32 @@ how close the active session is to running out of context. I built
 TypeScript so it runs straight on Bun or stock Node without turning a one-off CLI command
 into a daemon.
 
-Then three real bugs landed in three days. On July 11, macOS Keychain handed back an
-empty token stub left behind by Claude Code, so `ccmeter` insisted I was logged out right
-next to a working session until I enumerated the whole keychain. The very next morning,
-OpenAI temporarily suspended Codex's five-hour cap mid-session, shifting the weekly field
-into the first slot so `ccmeter` calmly told me I had a five-hour window resetting in six
-days and twelve hours. And the day after that, Anthropic's jittering reset clock kept
-flipping between `11:29 PM` and `11:30 PM` on back-to-back runs until I rounded to the
-nearest minute.
+Then three real bugs landed in three days. On July 11, macOS Keychain handed back an empty
+token stub left behind by Claude Code, so `ccmeter` insisted I was logged out right next
+to a working session until I enumerated the whole keychain. The very next morning, OpenAI
+temporarily suspended Codex's five-hour cap mid-session, shifting the weekly field into
+the first slot so `ccmeter` calmly told me I had a five-hour window resetting in six days
+and twelve hours. And the day after that, Anthropic's jittering reset clock kept flipping
+between `11:29 PM` and `11:30 PM` on back-to-back runs until I rounded to the nearest
+minute.
 
 ## Deleting a scheduler, then writing another one
 
 Coding-agent sessions wake up with amnesia. An agent finishes a fix and knows something
-worth checking three days later, and the moment the session closes, that thought
-vanishes.
+worth checking three days later, and the moment the session closes, that thought vanishes.
 
 My earlier setup used Python and Unix `at(1)` to fire reminders into per-project
-mailboxes. On July 18 I audited it. I had scheduled four real reminders. I had lost two.
-
-A 50% failure rate. Both overdue reminders sat stranded in staging folders because
-`atrun` had skipped them while my laptop was asleep.
+mailboxes. On July 18 I audited it: I had scheduled four real reminders, and lost two.
+Both overdue reminders sat stranded in staging folders because `atrun` had skipped them
+while my laptop was asleep.
 
 Then it hit me that `at` wasn't doing any useful work. Even if a reminder fired at 3 PM
 Tuesday, nobody saw it until I typed a prompt on Thursday morning.
 
-So I deleted the scheduler. [later](https://github.com/ramsrib/later) keeps a single
-JSONL file of reminders and checks `now >= not_before` lazily whenever I submit a prompt
-in that project. If something is due, the agent gets a compact one-line pointer instead
-of a wall of text.
-
-My laptop can sleep through Tuesday. Thursday still works. Running `later migrate`
+So I deleted the scheduler and built [later](https://github.com/ramsrib/later). It keeps a
+single JSONL file of reminders and checks `now >= not_before` lazily whenever I submit a
+prompt in that project, handing the agent a compact one-line pointer if something is due.
+My laptop can sleep through Tuesday, and Thursday still works. Running `later migrate`
 immediately resurrected both lost reminders.
 
 <figure>
@@ -104,31 +100,28 @@ immediately resurrected both lost reminders.
   <figcaption>It can wait until Thursday.</figcaption>
 </figure>
 
+## Running chores while I'm away
+
 Having deleted one scheduler on July 18, I promptly found a use for another one four days
 later.
 
 `later` deliberately never runs anything. Yet living with agents left me with recurring
-local chores, like refreshing an auth token or running a morning health check, that
-needed my Mac's keychain and browser session instead of a cloud sandbox. So I wrote
-[routines](https://github.com/ramsrib/routines), a small runner that `launchd` wakes
-every fifteen minutes to check a manifest of schedules, time windows, and shell guards.
+local chores, like refreshing an auth token or running a morning health check, that needed
+my Mac's Keychain and browser session instead of a cloud sandbox. So I built
+[routines](https://github.com/ramsrib/routines), a small runner that `launchd` wakes every
+fifteen minutes to check a manifest of schedules, time windows, and shell guards.
 
 At 5:02 one morning, right after a morning window opened at 5 AM, an auth command that
-worked perfectly in my terminal died after one second under `launchd`.
+worked perfectly in my terminal died after one second under `launchd`. The command was
+waiting for either a browser callback or input from `stdin`. Under `launchd`, `stdin` is
+closed and immediately returned `EOF`, so the browser never stood a chance.
 
-The command was waiting for either a browser callback or input from `stdin`. Under
-`launchd`, `stdin` is closed and immediately returned `EOF`. The browser never stood a
-chance.
+My fix was to pipe `sleep` into it: a process whose entire job is to sit there saying
+nothing, holding `stdin` open until the browser finishes or the timer runs out.
 
-My fix was to pipe `sleep` into it.
+Now the two tools split the job cleanly: `later` surfaces reminders and never runs
+anything, while `routines` runs things and never reminds me. When a routine finds
+something worth flagging, it calls `later add` and gets out of the way.
 
-I needed a process whose entire job was to sit there and say nothing, holding `stdin`
-open until the browser finished or the timer ran out.
-
-`later` surfaces things and never runs them. `routines` runs things and never reminds me.
-
-When a routine finds something worth mentioning, it calls `later add` and goes away.
-
-I spent a surprisingly long time figuring out how to tell when I was back at my keyboard.
-
-I had just typed something.
+None of these five tools is glamorous on its own. Together, they're the glue that lets me
+stop carrying paper between my agents and get back to the actual work.
