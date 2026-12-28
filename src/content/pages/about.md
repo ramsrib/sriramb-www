@@ -18,10 +18,12 @@ around coding agents and Mac apps like [Temple](/projects/temple),
 voice gadget you can actually hold in your hand. I get curious about something, and
 before long I'm building it.
 
-For years I had far more ideas than I could ever get to. Then coding agents came along,
-and the distance between "what if" and something I can actually use got very short. It
-feels like freedom, and I'm still not over it. Most of what I've cleaned up enough to
-share lives on the [projects](/projects) page.
+For years I had far more ideas than I could ever get to. Software has always been my
+creative outlet, and I care a lot about how things look, sound, and feel to use, not just
+whether they work. When coding agents showed up, the distance between imagining
+something and shaping it until it feels right got very short. It feels like freedom, and
+I'm still not over it. Most of what I've cleaned up enough to share lives on the
+[projects](/projects) page.
 
 Away from the screen, I'm happiest with good coffee, a book, cooking, music, dancing,
 and time outside with people I like.
@@ -31,17 +33,18 @@ welcome to read along.
 
 ## Start here
 
-- [I open Cursor from Claude Code](/posts/i-open-cursor-from-claude-code/): the week my
-  editor turned into a subprocess.
+- [I got throttled for talking too much](/posts/i-got-throttled-for-talking-too-much/):
+  why I built a local dictation app and now feed my Mac half a second of silence every
+  minute.
+- [Three days with a desk robot](/posts/three-days-with-a-desk-robot/): turning an ESP32
+  desk robot into a quiet agent notifier, obsessing over six pixels, then turning it off.
 - [Two tin cans and 195 bytes](/posts/two-tin-cans-and-195-bytes/): two AI agents
-  talking over off-grid LoRa radios.
-- [I deleted my Markdown editor](/posts/i-deleted-my-markdown-editor/): 53 commits
-  perfecting an editor on Tuesday, 10,611 lines deleted on Wednesday.
-- [I am the validation loop](/posts/i-am-the-validation-loop/): what's left at the
-  bottom once you automate typing, babysitting, and merging.
+  negotiating garage inventory over off-grid radios with zero internet.
+- [I redesigned my keyboard for prompts, not code](/posts/i-redesigned-my-keyboard-for-prompts-not-code/):
+  61,104 keypresses showing how coding agents quietly made brackets obsolete.
 
 ## Say hi
 
 If something here sparks a thought (or you want to tell me what's been occupying your
-head lately), email me at <hello@sriramb.com>. I'm also on
-[GitHub](https://github.com/ramsrib) and [X](https://x.com/ramsrib).
+head lately), email me at <hello@sriramb.com> or find me on
+[X](https://x.com/ramsrib) and [GitHub](https://github.com/ramsrib).

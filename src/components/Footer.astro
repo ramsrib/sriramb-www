@@ -26,11 +26,14 @@ const currentYear = new Date().getFullYear();
         type="button"
         class="weather-btn"
         data-weather-toggle
-        aria-label="Weather"
-        title="Weather on or off"
+        aria-label="Toggle weather (data by Open-Meteo)"
+        title="Weather on or off (data by Open-Meteo)"
       >
         <IconUmbrella />
       </button>
+      <a href="https://open-meteo.com/" class="sr-only">
+        Weather data by Open-Meteo
+      </a>
       <Socials />
     </div>
     <div class="my-2 flex flex-col items-center whitespace-nowrap md:flex-row">
@@ -39,10 +42,6 @@ const currentYear = new Date().getFullYear();
       </span>
       <span class="hidden md:inline">&nbsp;|&nbsp;</span>
       <span>{t.footer.allRightsReserved}</span>
-      <span class="hidden md:inline">&nbsp;|&nbsp;</span>
-      <a href="https://open-meteo.com/" class="hover:underline">
-        Weather by Open-Meteo
-      </a>
     </div>
   </div>
 </footer>

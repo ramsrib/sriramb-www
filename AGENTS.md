@@ -152,7 +152,8 @@ hand lettering, ruled panels. Everything of ours is in `src/custom/`; colours ar
 - The weather is the real one near each visitor: `api/weather.ts` (a Vercel function, the only
   server code here) asks Open-Meteo about their rough area, and `src/custom/Weather.astro` draws it.
   Under `pnpm dev` there is no function, so it shows the season; try `?weather=rain`, `snow`,
-  `leaves`, `petals` or `wind` (a dry day). Keep the Open-Meteo credit in the footer: its licence asks for it.
+  `leaves`, `petals` or `wind` (a dry day). Open-Meteo attribution stays tucked in the umbrella
+  button tooltip and `sr-only` link in `Footer.astro` (never visible text in the footer bar).
 - No blue anywhere.
 
 ## Conventions
