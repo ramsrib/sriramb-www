@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "An engineer in San Francisco building a personal second brain, a software factory, and occasional hardware side quests."
+description: "Sri in San Francisco: infrastructure, a personal second brain, a software factory, personal tools, and small hardware side quests."
 ---
 
 <figure>
@@ -8,14 +8,15 @@ description: "An engineer in San Francisco building a personal second brain, a s
   <figcaption>At least two of us are working.</figcaption>
 </figure>
 
-I'm Sri, an infrastructure engineer in San Francisco.
+I'm Sri. I live in San Francisco.
 
 I like taking things apart to see what actually holds up once the demo wears off. This
 site is my notebook in public: I write mostly for myself, to work out why something
 caught my attention, what almost broke along the way, and what I actually learned from
 chasing it.
 
-Most of my building outside work falls into three areas:
+By day I spend a lot of time on infrastructure. Outside work, most of my building falls
+into three areas:
 
 - **A personal second brain:** a structured system that offloads my thinking, planning,
   and day-to-day mental overhead so everything doesn't have to live in my head.
