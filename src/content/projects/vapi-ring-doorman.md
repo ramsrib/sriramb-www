@@ -5,7 +5,7 @@ description: "Ring Doorman bridges a Ring live call to a Vapi voice assistant ov
 repo: "https://github.com/ramsrib/vapi-ring-doorman"
 language: "TypeScript"
 status: "experiment"
-order: 10
+order: 11
 ---
 
 A doorbell is a voice interface that nobody thought to connect to anything.

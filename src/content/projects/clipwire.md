@@ -6,7 +6,7 @@ repo: "https://github.com/ramsrib/clipwire"
 language: "Go"
 status: "active"
 install: "brew install ramsrib/tap/clipwire"
-order: 9
+order: 10
 ---
 
 A program can only read the clipboard of the machine it runs on. So when your coding

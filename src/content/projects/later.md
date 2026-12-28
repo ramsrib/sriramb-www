@@ -6,7 +6,7 @@ repo: "https://github.com/ramsrib/later"
 language: "Go"
 status: "active"
 install: "brew install ramsrib/tap/later"
-order: 7
+order: 8
 ---
 
 Agent sessions are amnesiac. Something worth remembering surfaces mid-session — a

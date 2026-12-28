@@ -1,24 +1,23 @@
 ---
 title: "Folio"
-tagline: "A read-optimized Markdown app for macOS that opens your existing files in place."
-description: "Folio is a fast, calm Markdown reader for macOS — built for reading the docs your agents write."
+tagline: "A read-only, git-aware Markdown and HTML reader for macOS."
+description: "Folio is a calm, read-only Markdown reader for macOS with lock-free git worktrees, inline diffs, and quote citations built for reviewing docs your agents write."
 repo: "https://github.com/ramsrib/folio"
 language: "Swift"
-status: "early"
+status: "active"
 install: "brew install --cask ramsrib/tap/folio"
 order: 2
 ---
 
-Agents now write most of the documents in my projects. I mostly read them. Every
-Markdown app I tried was built the other way around — authoring first, reading as an
+Agents now write most of the documents in my repositories. I mostly read them. Every
+Markdown app I tried was built the other way around: authoring first, reading as an
 afterthought.
 
-Folio inverts that. It opens your existing `.md` files in place, with files on disk as
-the source of truth, and optimizes every interaction around reading: browsing a
-project's docs, searching across them, moving between them quickly. Think Obsidian,
-tuned for absorbing a codebase's documentation rather than composing it.
+Folio started with an editor too, until I [deleted it](/posts/i-deleted-my-markdown-editor/).
+Now it is 100% read-only, so it can never fight an agent over autosaves or file locks.
+It opens git repositories and agent worktrees in place, renders wide tables, Mermaid
+diagrams, and local HTML reports cleanly, shows inline diffs (`⌘D`) against what the
+agent just rewrote, and copies selected quotes with exact `file:line` references
+(`⇧⌘C`) straight back into an agent prompt.
 
-Writing works too. It just isn't the default, and it isn't what the polish went into.
-
-Native Swift and SwiftUI. macOS is the built target and is usable day to day; iOS
-exists but is further behind.
+If I actually want to edit a file by hand, `⌘E` hands it to my external editor.

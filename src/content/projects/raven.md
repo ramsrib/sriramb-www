@@ -6,7 +6,7 @@ repo: "https://github.com/ramsrib/raven"
 language: "Go"
 status: "active"
 install: "brew install ramsrib/tap/raven"
-order: 6
+order: 7
 ---
 
 Odin's ravens flew out each day and came back to whisper reports of everything they'd
