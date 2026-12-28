@@ -8,15 +8,15 @@ description: "Hi, I'm Sri. Local Mac apps, agent tooling, small models, ESP32 ga
   <figcaption>At least two of us are working.</figcaption>
 </figure>
 
-Hi, I'm Sri.
+Hi, I'm Sri. Glad you stopped by.
 
-I like building simple, local tools tailored to how I actually work, cutting out the
-extra noise and bloat so they fit my own workflow cleanly. Lately that has meant tools
-around coding agents and Mac apps like [Temple](/projects/temple),
-[Recall](/projects/recall), [Folio](/projects/folio), [Tape](/projects/tape), and
-[Abra](/projects/abra) (which learns my voice on-device), plus the occasional ESP32
-voice gadget you can actually hold in your hand. I get curious about something, and
-before long I'm building it.
+I like building things, and I like them simple. Whenever a tool gets in my way, I end
+up stripping out the noise and making a quieter local version that fits how I actually
+work. Lately that has meant Mac apps and tools around coding agents like
+[Temple](/projects/temple), [Recall](/projects/recall), [Folio](/projects/folio),
+[Tape](/projects/tape), and [Abra](/projects/abra) (which learns my voice on-device),
+plus the occasional ESP32 voice gadget you can actually hold in your hand. I get curious
+about something, and before long I'm building it.
 
 For years I had far more ideas than I could ever get to. Software has always been my
 creative outlet, and I care a lot about how things look, sound, and feel to use, not just
